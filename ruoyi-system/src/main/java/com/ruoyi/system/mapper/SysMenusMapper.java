@@ -2,6 +2,7 @@ package com.ruoyi.system.mapper;
 
 import java.util.List;
 import com.ruoyi.common.core.domain.entity.SysMenus;
+import io.lettuce.core.dynamic.annotation.Param;
 
 /**
  * 【请填写功能名称】Mapper接口
@@ -69,9 +70,26 @@ public interface SysMenusMapper
      * 根据角色ID查询菜单树信息
      *
      * @param roleId 角色ID
-     * @param menuCheckStricctly 菜单树选择项是否关联显示
+     * @param menuCheckStrictly 菜单树选择项是否关联显示
      * @return 选中菜单列表
      */
+    public List<Long> selectSysMenusListByRoleId(@Param("roleId") Long roleId, @Param("menuCheckStrictly") boolean menuCheckStrictly);
+
+    /**
+     * 根据菜单ID查询信息
+     *
+     * @param menuId 菜单ID
+     * @return 菜单信息
+     */
+    public SysMenus selectSysMenusById(Long menuId);
+
+    /**
+     * 是否存在菜单子节点
+     *
+     * @param menuId 菜单ID
+     * @return 结果
+     */
+    public int hasChildByMenuId(Long menuId);
 
     /**
      * 查询【请填写功能名称】列表
