@@ -73,7 +73,7 @@ public interface SysMenusMapper
      * @param menuCheckStrictly 菜单树选择项是否关联显示
      * @return 选中菜单列表
      */
-    public List<Long> selectSysMenusListByRoleId(@Param("roleId") Long roleId, @Param("menuCheckStrictly") boolean menuCheckStrictly);
+    public List<Long> selectSysMenusListByRoleId(@Param("roleId") Long roleId);
 
     /**
      * 根据菜单ID查询信息
@@ -90,6 +90,15 @@ public interface SysMenusMapper
      * @return 结果
      */
     public int hasChildByMenuId(Long menuId);
+
+    /**
+     * 校验菜单名称是否唯一
+     *
+     * @param menuName 菜单名称
+     * @param parentId 父菜单ID
+     * @return 结果
+     */
+    public SysMenus checkSysMenusNameUnique(@Param("menuName") String menuName, @Param("parentId") Long parentId);
 
     /**
      * 查询【请填写功能名称】列表

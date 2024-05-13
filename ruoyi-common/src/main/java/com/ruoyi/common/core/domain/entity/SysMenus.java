@@ -51,6 +51,9 @@ public class SysMenus extends BaseEntity
     /** 权限字符串 */
     private String perms;
 
+    /** 组件路径 */
+    private String component;
+
     /** 子菜单 */
     private List<SysMenus> children = new ArrayList<>();
 
@@ -154,6 +157,15 @@ public class SysMenus extends BaseEntity
     public String getICON()
     {
         return ICON;
+    }
+
+    @Size(min = 0,max = 200,message = "组件路径长度不能超过200个字符")
+    public String getComponent() {
+        return component;
+    }
+
+    public void setComponent(String component) {
+        this.component = component;
     }
 
     @Override
