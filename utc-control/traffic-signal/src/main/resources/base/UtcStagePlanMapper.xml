@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.UtcStagePlanMapper">
+    
+    <resultMap type="com.ruoyi.domain.UtcStagePlan" id="UtcStagePlanResult">
+        <result property="stageplanId"    column="STAGEPLAN_ID"    />
+        <result property="stageId"    column="STAGE_ID"    />
+        <result property="stageSn"    column="STAGE_SN"    />
+        <result property="stageTime"    column="STAGE_TIME"    />
+        <result property="shieldFlag"    column="SHIELD_FLAG"    />
+        <result property="forbidFlag"    column="FORBID_FLAG"    />
+    </resultMap>
+
+    <sql id="selectUtcStagePlanVo">
+        select STAGEPLAN_ID, STAGE_ID, STAGE_SN, STAGE_TIME, SHIELD_FLAG, FORBID_FLAG from utc_stage_plan
+    </sql>
+
+    <select id="selectUtcStagePlanList" parameterType="UtcStagePlan" resultMap="UtcStagePlanResult">
+        <include refid="selectUtcStagePlanVo"/>
+        <where>  
+            <if test="stageSn != null "> and STAGE_SN = #{stageSn}</if>
+            <if test="stageTime != null "> and STAGE_TIME = #{stageTime}</if>
+            <if test="shieldFlag != null "> and SHIELD_FLAG = #{shieldFlag}</if>
+            <if test="forbidFlag != null "> and FORBID_FLAG = #{forbidFlag}</if>
+        </where>
+    </select>
+    
+    <select id="selectUtcStagePlanByStageplanId" parameterType="Long" resultMap="UtcStagePlanResult">
+        <include refid="selectUtcStagePlanVo"/>
+        where STAGEPLAN_ID = #{stageplanId}
+    </select>
+        
+    <insert id="insertUtcStagePlan" parameterType="UtcStagePlan">
+        insert into utc_stage_plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="stageplanId != null">STAGEPLAN_ID,</if>
+            <if test="stageId != null">STAGE_ID,</if>
+            <if test="stageSn != null">STAGE_SN,</if>
+            <if test="stageTime != null">STAGE_TIME,</if>
+            <if test="shieldFlag != null">SHIELD_FLAG,</if>
+            <if test="forbidFlag != null">FORBID_FLAG,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="stageplanId != null">#{stageplanId},</if>
+            <if test="stageId != null">#{stageId},</if>
+            <if test="stageSn != null">#{stageSn},</if>
+            <if test="stageTime != null">#{stageTime},</if>
+            <if test="shieldFlag != null">#{shieldFlag},</if>
+            <if test="forbidFlag != null">#{forbidFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUtcStagePlan" parameterType="UtcStagePlan">
+        update utc_stage_plan
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="stageId != null">STAGE_ID = #{stageId},</if>
+            <if test="stageSn != null">STAGE_SN = #{stageSn},</if>
+            <if test="stageTime != null">STAGE_TIME = #{stageTime},</if>
+            <if test="shieldFlag != null">SHIELD_FLAG = #{shieldFlag},</if>
+            <if test="forbidFlag != null">FORBID_FLAG = #{forbidFlag},</if>
+        </trim>
+        where STAGEPLAN_ID = #{stageplanId}
+    </update>
+
+    <delete id="deleteUtcStagePlanByStageplanId" parameterType="Long">
+        delete from utc_stage_plan where STAGEPLAN_ID = #{stageplanId}
+    </delete>
+
+    <delete id="deleteUtcStagePlanByStageplanIds" parameterType="String">
+        delete from utc_stage_plan where STAGEPLAN_ID in 
+        <foreach item="stageplanId" collection="array" open="(" separator="," close=")">
+            #{stageplanId}
+        </foreach>
+    </delete>
+</mapper>

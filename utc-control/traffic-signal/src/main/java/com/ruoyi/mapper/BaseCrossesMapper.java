@@ -1,0 +1,62 @@
+package com.ruoyi.mapper;
+
+import com.ruoyi.domain.BaseCrosses;
+
+import java.util.List;
+
+/**
+ * 路口信息Mapper接口
+ * 
+ * @author ruoyi
+ * @date 2024-05-14
+ */
+public interface BaseCrossesMapper 
+{
+    /**
+     * 查询路口信息
+     * 
+     * @param ID 路口信息主键
+     * @return 路口信息
+     */
+    public BaseCrosses selectBaseCrossesByID(String ID);
+
+    /**
+     * 查询路口信息列表
+     * 
+     * @param baseCrosses 路口信息
+     * @return 路口信息集合
+     */
+    public List<BaseCrosses> selectBaseCrossesList(BaseCrosses baseCrosses);
+
+    /**
+     * 新增路口信息
+     * 
+     * @param baseCrosses 路口信息
+     * @return 结果
+     */
+    public int insertBaseCrosses(BaseCrosses baseCrosses);
+
+    /**
+     * 修改路口信息
+     * 
+     * @param baseCrosses 路口信息
+     * @return 结果
+     */
+    public int updateBaseCrosses(BaseCrosses baseCrosses);
+
+    /**
+     * 删除路口信息
+     * 
+     * @param ID 路口信息主键
+     * @return 结果
+     */
+    public int deleteBaseCrossesByID(String ID);
+
+    /**
+     * 批量删除路口信息
+     * 
+     * @param IDs 需要删除的数据主键集合
+     * @return 结果
+     */
+    public int deleteBaseCrossesByIDs(String[] IDs);
+}

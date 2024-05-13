@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.BaseCrossesMapper">
+    
+    <resultMap type="com.ruoyi.domain.BaseCrosses" id="BaseCrossesResult">
+        <result property="ID"    column="ID"    />
+        <result property="regionId"    column="REGION_ID"    />
+        <result property="tsControlerId"    column="TS_CONTROLER_ID"    />
+        <result property="crossName"    column="CROSS_NAME"    />
+        <result property="FEATURE"    column="FEATURE"    />
+        <result property="isKey"    column="IS_KEY"    />
+        <result property="LAT"    column="LAT"    />
+        <result property="LON"    column="LON"    />
+        <result property="IMAGE"    column="IMAGE"    />
+        <result property="VECTOGRAM"    column="VECTOGRAM"    />
+    </resultMap>
+
+    <sql id="selectBaseCrossesVo">
+        select ID, REGION_ID, TS_CONTROLER_ID, CROSS_NAME, FEATURE, IS_KEY, LAT, LON, IMAGE, VECTOGRAM from base_crosses
+    </sql>
+
+    <select id="selectBaseCrossesList" parameterType="BaseCrosses" resultMap="BaseCrossesResult">
+        <include refid="selectBaseCrossesVo"/>
+        <where>  
+            <if test="regionId != null  and regionId != ''"> and REGION_ID = #{regionId}</if>
+            <if test="tsControlerId != null  and tsControlerId != ''"> and TS_CONTROLER_ID = #{tsControlerId}</if>
+            <if test="crossName != null  and crossName != ''"> and CROSS_NAME like concat('%', #{crossName}, '%')</if>
+            <if test="FEATURE != null  and FEATURE != ''"> and FEATURE = #{FEATURE}</if>
+            <if test="isKey != null "> and IS_KEY = #{isKey}</if>
+            <if test="LAT != null "> and LAT = #{LAT}</if>
+            <if test="LON != null "> and LON = #{LON}</if>
+            <if test="IMAGE != null  and IMAGE != ''"> and IMAGE = #{IMAGE}</if>
+            <if test="VECTOGRAM != null  and VECTOGRAM != ''"> and VECTOGRAM = #{VECTOGRAM}</if>
+        </where>
+    </select>
+    
+    <select id="selectBaseCrossesByID" parameterType="String" resultMap="BaseCrossesResult">
+        <include refid="selectBaseCrossesVo"/>
+        where ID = #{ID}
+    </select>
+        
+    <insert id="insertBaseCrosses" parameterType="BaseCrosses">
+        insert into base_crosses
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="regionId != null">REGION_ID,</if>
+            <if test="tsControlerId != null">TS_CONTROLER_ID,</if>
+            <if test="crossName != null">CROSS_NAME,</if>
+            <if test="FEATURE != null">FEATURE,</if>
+            <if test="isKey != null">IS_KEY,</if>
+            <if test="LAT != null">LAT,</if>
+            <if test="LON != null">LON,</if>
+            <if test="IMAGE != null">IMAGE,</if>
+            <if test="VECTOGRAM != null">VECTOGRAM,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="regionId != null">#{regionId},</if>
+            <if test="tsControlerId != null">#{tsControlerId},</if>
+            <if test="crossName != null">#{crossName},</if>
+            <if test="FEATURE != null">#{FEATURE},</if>
+            <if test="isKey != null">#{isKey},</if>
+            <if test="LAT != null">#{LAT},</if>
+            <if test="LON != null">#{LON},</if>
+            <if test="IMAGE != null">#{IMAGE},</if>
+            <if test="VECTOGRAM != null">#{VECTOGRAM},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseCrosses" parameterType="BaseCrosses">
+        update base_crosses
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="regionId != null">REGION_ID = #{regionId},</if>
+            <if test="tsControlerId != null">TS_CONTROLER_ID = #{tsControlerId},</if>
+            <if test="crossName != null">CROSS_NAME = #{crossName},</if>
+            <if test="FEATURE != null">FEATURE = #{FEATURE},</if>
+            <if test="isKey != null">IS_KEY = #{isKey},</if>
+            <if test="LAT != null">LAT = #{LAT},</if>
+            <if test="LON != null">LON = #{LON},</if>
+            <if test="IMAGE != null">IMAGE = #{IMAGE},</if>
+            <if test="VECTOGRAM != null">VECTOGRAM = #{VECTOGRAM},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteBaseCrossesByID" parameterType="String">
+        delete from base_crosses where ID = #{ID}
+    </delete>
+
+    <delete id="deleteBaseCrossesByIDs" parameterType="String">
+        delete from base_crosses where ID in 
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

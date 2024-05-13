@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="7e07d0d9-05ae-4944-b1a0-c9061d6a1016" name="Changes" comment="基础代码">
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utc-control/traffic-hyperbrain/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utc-control/traffic-hyperbrain/src/main/java/com/zkla/domain/UtcStagePlan.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utc-control/traffic-hyperbrain/src/main/resources/mapper/UtcStagePlanMapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utc-control/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/utc-control/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utc-control/ruoyi-admin/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/utc-control/ruoyi-admin/pom.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="localRepository" value="D:\repository_new" />
+        <option name="mavenHome" value="D:/maven/apache-maven-3.6.1" />
+        <option name="userSettingsFile" value="D:\maven\apache-maven-3.6.1\conf\sets\settings.xml" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectId" id="2gOdP60AohcdAR1urgkPajOiF21" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/utc-control" />
+    <property name="settings.editor.selected.configurable" value="MavenSettings" />
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="7e07d0d9-05ae-4944-b1a0-c9061d6a1016" name="Changes" comment="" />
+      <created>1715572531634</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1715572531634</updated>
+      <workItem from="1715572534306" duration="1082000" />
+      <workItem from="1715573641520" duration="70000" />
+      <workItem from="1715573875463" duration="2103000" />
+    </task>
+    <task id="LOCAL-00001" summary="基础代码">
+      <created>1715572891339</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1715572891339</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="oldMeFiltersMigrated" value="true" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="基础代码" />
+    <option name="LAST_COMMIT_MESSAGE" value="基础代码" />
+  </component>
+</project>
