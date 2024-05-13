@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysUsersMapper">
+    
+    <resultMap type="SysUsers" id="SysUsersResult">
+        <result property="ID"    column="ID"    />
+        <result property="loginName"    column="LOGIN_NAME"    />
+        <result property="PASSWORD"    column="PASSWORD"    />
+        <result property="NAME"    column="NAME"    />
+        <result property="PHONE"    column="PHONE"    />
+        <result property="EMAIL"    column="EMAIL"    />
+        <result property="ENABLED"    column="ENABLED"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+    </resultMap>
+
+    <sql id="selectSysUsersVo">
+        select ID, LOGIN_NAME, PASSWORD, NAME, PHONE, EMAIL, ENABLED, UPDATE_TIME from sys_users
+    </sql>
+
+    <select id="selectSysUsersList" parameterType="SysUsers" resultMap="SysUsersResult">
+        <include refid="selectSysUsersVo"/>
+        <where>  
+            <if test="loginName != null  and loginName != ''"> and LOGIN_NAME like concat('%', #{loginName}, '%')</if>
+            <if test="PASSWORD != null  and PASSWORD != ''"> and PASSWORD = #{PASSWORD}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="PHONE != null  and PHONE != ''"> and PHONE = #{PHONE}</if>
+            <if test="EMAIL != null  and EMAIL != ''"> and EMAIL = #{EMAIL}</if>
+            <if test="ENABLED != null "> and ENABLED = #{ENABLED}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysUsersByID" parameterType="Long" resultMap="SysUsersResult">
+        <include refid="selectSysUsersVo"/>
+        where ID = #{ID}
+    </select>
+        
+    <insert id="insertSysUsers" parameterType="SysUsers">
+        insert into sys_users
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="loginName != null and loginName != ''">LOGIN_NAME,</if>
+            <if test="PASSWORD != null and PASSWORD != ''">PASSWORD,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="PHONE != null">PHONE,</if>
+            <if test="EMAIL != null">EMAIL,</if>
+            <if test="ENABLED != null">ENABLED,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="loginName != null and loginName != ''">#{loginName},</if>
+            <if test="PASSWORD != null and PASSWORD != ''">#{PASSWORD},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="PHONE != null">#{PHONE},</if>
+            <if test="EMAIL != null">#{EMAIL},</if>
+            <if test="ENABLED != null">#{ENABLED},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysUsers" parameterType="SysUsers">
+        update sys_users
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="loginName != null and loginName != ''">LOGIN_NAME = #{loginName},</if>
+            <if test="PASSWORD != null and PASSWORD != ''">PASSWORD = #{PASSWORD},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="PHONE != null">PHONE = #{PHONE},</if>
+            <if test="EMAIL != null">EMAIL = #{EMAIL},</if>
+            <if test="ENABLED != null">ENABLED = #{ENABLED},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteSysUsersByID" parameterType="Long">
+        delete from sys_users where ID = #{ID}
+    </delete>
+
+    <delete id="deleteSysUsersByIDs" parameterType="String">
+        delete from sys_users where ID in 
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.UtcSchedulPlanMapper">
+    
+    <resultMap type="UtcSchedulPlan" id="UtcSchedulPlanResult">
+        <result property="ID"    column="ID"    />
+        <result property="planName"    column="PLAN_NAME"    />
+        <result property="signalId"    column="SIGNAL_ID"    />
+        <result property="planMonth"    column="PLAN_MONTH"    />
+        <result property="planWeek"    column="PLAN_WEEK"    />
+        <result property="planDay"    column="PLAN_DAY"    />
+        <result property="intervalId"    column="INTERVAL_ID"    />
+        <result property="schedulNo"    column="SCHEDUL_NO"    />
+    </resultMap>
+
+    <sql id="selectUtcSchedulPlanVo">
+        select ID, PLAN_NAME, SIGNAL_ID, PLAN_MONTH, PLAN_WEEK, PLAN_DAY, INTERVAL_ID, SCHEDUL_NO from utc_schedul_plan
+    </sql>
+
+    <select id="selectUtcSchedulPlanList" parameterType="UtcSchedulPlan" resultMap="UtcSchedulPlanResult">
+        <include refid="selectUtcSchedulPlanVo"/>
+        <where>  
+            <if test="planName != null  and planName != ''"> and PLAN_NAME like concat('%', #{planName}, '%')</if>
+            <if test="signalId != null "> and SIGNAL_ID = #{signalId}</if>
+            <if test="planMonth != null "> and PLAN_MONTH = #{planMonth}</if>
+            <if test="planWeek != null "> and PLAN_WEEK = #{planWeek}</if>
+            <if test="planDay != null "> and PLAN_DAY = #{planDay}</if>
+            <if test="intervalId != null "> and INTERVAL_ID = #{intervalId}</if>
+            <if test="schedulNo != null "> and SCHEDUL_NO = #{schedulNo}</if>
+        </where>
+    </select>
+    
+    <select id="selectUtcSchedulPlanByID" parameterType="Long" resultMap="UtcSchedulPlanResult">
+        <include refid="selectUtcSchedulPlanVo"/>
+        where ID = #{ID}
+    </select>
+        
+    <insert id="insertUtcSchedulPlan" parameterType="UtcSchedulPlan">
+        insert into utc_schedul_plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="planName != null">PLAN_NAME,</if>
+            <if test="signalId != null">SIGNAL_ID,</if>
+            <if test="planMonth != null">PLAN_MONTH,</if>
+            <if test="planWeek != null">PLAN_WEEK,</if>
+            <if test="planDay != null">PLAN_DAY,</if>
+            <if test="intervalId != null">INTERVAL_ID,</if>
+            <if test="schedulNo != null">SCHEDUL_NO,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="planName != null">#{planName},</if>
+            <if test="signalId != null">#{signalId},</if>
+            <if test="planMonth != null">#{planMonth},</if>
+            <if test="planWeek != null">#{planWeek},</if>
+            <if test="planDay != null">#{planDay},</if>
+            <if test="intervalId != null">#{intervalId},</if>
+            <if test="schedulNo != null">#{schedulNo},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUtcSchedulPlan" parameterType="UtcSchedulPlan">
+        update utc_schedul_plan
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="planName != null">PLAN_NAME = #{planName},</if>
+            <if test="signalId != null">SIGNAL_ID = #{signalId},</if>
+            <if test="planMonth != null">PLAN_MONTH = #{planMonth},</if>
+            <if test="planWeek != null">PLAN_WEEK = #{planWeek},</if>
+            <if test="planDay != null">PLAN_DAY = #{planDay},</if>
+            <if test="intervalId != null">INTERVAL_ID = #{intervalId},</if>
+            <if test="schedulNo != null">SCHEDUL_NO = #{schedulNo},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteUtcSchedulPlanByID" parameterType="Long">
+        delete from utc_schedul_plan where ID = #{ID}
+    </delete>
+
+    <delete id="deleteUtcSchedulPlanByIDs" parameterType="String">
+        delete from utc_schedul_plan where ID in 
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

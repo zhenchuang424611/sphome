@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.EmsTsControlerTypesMapper">
+    
+    <resultMap type="EmsTsControlerTypes" id="EmsTsControlerTypesResult">
+        <result property="ID"    column="ID"    />
+        <result property="CODE"    column="CODE"    />
+        <result property="NAME"    column="NAME"    />
+        <result property="COMMENTS"    column="COMMENTS"    />
+        <result property="emsId"    column="EMS_ID"    />
+    </resultMap>
+
+    <sql id="selectEmsTsControlerTypesVo">
+        select ID, CODE, NAME, COMMENTS, EMS_ID from ems_ts_controler_types
+    </sql>
+
+    <select id="selectEmsTsControlerTypesList" parameterType="EmsTsControlerTypes" resultMap="EmsTsControlerTypesResult">
+        <include refid="selectEmsTsControlerTypesVo"/>
+        <where>  
+            <if test="CODE != null  and CODE != ''"> and CODE = #{CODE}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="COMMENTS != null  and COMMENTS != ''"> and COMMENTS = #{COMMENTS}</if>
+            <if test="emsId != null "> and EMS_ID = #{emsId}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsTsControlerTypesByID" parameterType="Long" resultMap="EmsTsControlerTypesResult">
+        <include refid="selectEmsTsControlerTypesVo"/>
+        where ID = #{ID}
+    </select>
+        
+    <insert id="insertEmsTsControlerTypes" parameterType="EmsTsControlerTypes">
+        insert into ems_ts_controler_types
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="CODE != null">CODE,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="COMMENTS != null">COMMENTS,</if>
+            <if test="emsId != null">EMS_ID,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="CODE != null">#{CODE},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="COMMENTS != null">#{COMMENTS},</if>
+            <if test="emsId != null">#{emsId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsTsControlerTypes" parameterType="EmsTsControlerTypes">
+        update ems_ts_controler_types
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="CODE != null">CODE = #{CODE},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="COMMENTS != null">COMMENTS = #{COMMENTS},</if>
+            <if test="emsId != null">EMS_ID = #{emsId},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteEmsTsControlerTypesByID" parameterType="Long">
+        delete from ems_ts_controler_types where ID = #{ID}
+    </delete>
+
+    <delete id="deleteEmsTsControlerTypesByIDs" parameterType="String">
+        delete from ems_ts_controler_types where ID in 
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

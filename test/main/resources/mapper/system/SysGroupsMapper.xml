@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysGroupsMapper">
+    
+    <resultMap type="SysGroups" id="SysGroupsResult">
+        <result property="ID"    column="ID"    />
+        <result property="CODE"    column="CODE"    />
+        <result property="NAME"    column="NAME"    />
+        <result property="COMMENT"    column="COMMENT"    />
+    </resultMap>
+
+    <sql id="selectSysGroupsVo">
+        select ID, CODE, NAME, COMMENT from sys_groups
+    </sql>
+
+    <select id="selectSysGroupsList" parameterType="SysGroups" resultMap="SysGroupsResult">
+        <include refid="selectSysGroupsVo"/>
+        <where>  
+            <if test="CODE != null  and CODE != ''"> and CODE = #{CODE}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="COMMENT != null  and COMMENT != ''"> and COMMENT = #{COMMENT}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysGroupsByID" parameterType="Long" resultMap="SysGroupsResult">
+        <include refid="selectSysGroupsVo"/>
+        where ID = #{ID}
+    </select>
+        
+    <insert id="insertSysGroups" parameterType="SysGroups">
+        insert into sys_groups
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="CODE != null">CODE,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="COMMENT != null">COMMENT,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="CODE != null">#{CODE},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="COMMENT != null">#{COMMENT},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysGroups" parameterType="SysGroups">
+        update sys_groups
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="CODE != null">CODE = #{CODE},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="COMMENT != null">COMMENT = #{COMMENT},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteSysGroupsByID" parameterType="Long">
+        delete from sys_groups where ID = #{ID}
+    </delete>
+
+    <delete id="deleteSysGroupsByIDs" parameterType="String">
+        delete from sys_groups where ID in 
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

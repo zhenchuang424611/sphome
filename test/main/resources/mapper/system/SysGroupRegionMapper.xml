@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysGroupRegionMapper">
+    
+    <resultMap type="SysGroupRegion" id="SysGroupRegionResult">
+        <result property="regionId"    column="REGION_ID"    />
+        <result property="groupId"    column="GROUP_ID"    />
+    </resultMap>
+
+    <sql id="selectSysGroupRegionVo">
+        select REGION_ID, GROUP_ID from sys_group_region
+    </sql>
+
+    <select id="selectSysGroupRegionList" parameterType="SysGroupRegion" resultMap="SysGroupRegionResult">
+        <include refid="selectSysGroupRegionVo"/>
+        <where>  
+        </where>
+    </select>
+    
+    <select id="selectSysGroupRegionByRegionId" parameterType="String" resultMap="SysGroupRegionResult">
+        <include refid="selectSysGroupRegionVo"/>
+        where REGION_ID = #{regionId}
+    </select>
+        
+    <insert id="insertSysGroupRegion" parameterType="SysGroupRegion">
+        insert into sys_group_region
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="regionId != null">REGION_ID,</if>
+            <if test="groupId != null">GROUP_ID,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="regionId != null">#{regionId},</if>
+            <if test="groupId != null">#{groupId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysGroupRegion" parameterType="SysGroupRegion">
+        update sys_group_region
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="groupId != null">GROUP_ID = #{groupId},</if>
+        </trim>
+        where REGION_ID = #{regionId}
+    </update>
+
+    <delete id="deleteSysGroupRegionByRegionId" parameterType="String">
+        delete from sys_group_region where REGION_ID = #{regionId}
+    </delete>
+
+    <delete id="deleteSysGroupRegionByRegionIds" parameterType="String">
+        delete from sys_group_region where REGION_ID in 
+        <foreach item="regionId" collection="array" open="(" separator="," close=")">
+            #{regionId}
+        </foreach>
+    </delete>
+</mapper>

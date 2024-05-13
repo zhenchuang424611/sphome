@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.EmsTsControlersMapper">
+    
+    <resultMap type="EmsTsControlers" id="EmsTsControlersResult">
+        <result property="ID"    column="ID"    />
+        <result property="emsId"    column="EMS_ID"    />
+        <result property="typeId"    column="TYPE_ID"    />
+        <result property="protocolVerid"    column="PROTOCOL_VERID"    />
+        <result property="serialNo"    column="SERIAL_NO"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+    </resultMap>
+
+    <sql id="selectEmsTsControlersVo">
+        select ID, EMS_ID, TYPE_ID, PROTOCOL_VERID, SERIAL_NO, UPDATE_TIME from ems_ts_controlers
+    </sql>
+
+    <select id="selectEmsTsControlersList" parameterType="EmsTsControlers" resultMap="EmsTsControlersResult">
+        <include refid="selectEmsTsControlersVo"/>
+        <where>  
+            <if test="emsId != null "> and EMS_ID = #{emsId}</if>
+            <if test="typeId != null "> and TYPE_ID = #{typeId}</if>
+            <if test="protocolVerid != null "> and PROTOCOL_VERID = #{protocolVerid}</if>
+            <if test="serialNo != null  and serialNo != ''"> and SERIAL_NO = #{serialNo}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsTsControlersByID" parameterType="String" resultMap="EmsTsControlersResult">
+        <include refid="selectEmsTsControlersVo"/>
+        where ID = #{ID}
+    </select>
+        
+    <insert id="insertEmsTsControlers" parameterType="EmsTsControlers">
+        insert into ems_ts_controlers
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="emsId != null">EMS_ID,</if>
+            <if test="typeId != null">TYPE_ID,</if>
+            <if test="protocolVerid != null">PROTOCOL_VERID,</if>
+            <if test="serialNo != null">SERIAL_NO,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="emsId != null">#{emsId},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="protocolVerid != null">#{protocolVerid},</if>
+            <if test="serialNo != null">#{serialNo},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsTsControlers" parameterType="EmsTsControlers">
+        update ems_ts_controlers
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="emsId != null">EMS_ID = #{emsId},</if>
+            <if test="typeId != null">TYPE_ID = #{typeId},</if>
+            <if test="protocolVerid != null">PROTOCOL_VERID = #{protocolVerid},</if>
+            <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteEmsTsControlersByID" parameterType="String">
+        delete from ems_ts_controlers where ID = #{ID}
+    </delete>
+
+    <delete id="deleteEmsTsControlersByIDs" parameterType="String">
+        delete from ems_ts_controlers where ID in 
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

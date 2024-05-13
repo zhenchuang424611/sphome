@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysUsersMapper">
+
+    <resultMap type="SysUsers" id="SysUsersResult">
+        <id property="ID"    column="ID"    />
+        <result property="groupID" column="ID" />
+        <result property="loginName"    column="LOGIN_NAME"    />
+        <result property="PASSWORD"    column="PASSWORD"    />
+        <result property="NAME"    column="NAME"    />
+        <result property="PHONE"    column="PHONE"    />
+        <result property="EMAIL"    column="EMAIL"    />
+        <result property="ENABLED"    column="ENABLED"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+        <result property="loginIp" column="LOGIN_IP" />
+        <result property="loginTime" column="LOGIN_TIME" />
+        <association property="baseRegions" javaType="BaseRegions" resultMap="BaseRegionResult" />
+        <collection property="roles" javaType="java.util.List" resultMap="SysRolesResult" />
+    </resultMap>
+
+    <resultMap id="BaseRegionResult" type="BaseRegions">
+        <id property="ID" column="ID"/>
+        <result property="parentId" column="PARENT_ID" />
+        <result property="regionName" column="REGION_NAME" />
+    </resultMap>
+
+    <resultMap id="SysRolesResult" type="SysRoles">
+        <id property="ID" column="ID" />
+        <result property="CODE" column="CODE" />
+        <result property="NAME" column="NAME" />
+        <result property="COMMENT" column="COMMENT" />
+    </resultMap>
+
+    <sql id="selectSysUsersVo">
+        select u.ID, u.LOGIN_NAME, u.PASSWORD, u.NAME, u.PHONE, u.EMAIL, u.ENABLED, u.UPDATE_TIME , u.LOGIN_IP , u,LOGIN_DATE ,
+        br.ID , br.PARENT_ID , br.REGION_NAME as region_status,
+        r.ID , r.CODE , r.NAME , r.COMMENT as role_status
+        from sys_users u
+        left join sys_users_roles ur on ur.USER_ID = u.ID
+        left join sys_roles r on r.ID = ur.ROLE_ID
+        left join sys_user_group ug on u.ID = ug.USER_ID
+        left join sys_group_region gr on gr.GROUP_ID = ug.GROUP_ID
+        left join base_regions br on br.ID = ug.REGION_ID
+    </sql>
+
+    <select id="selectSysUsersList" parameterType="SysUsers" resultMap="SysUsersResult">
+        select u.ID , u.LOGIN_NAME , u.NAME , u.PHONE , u.EMAIL , u.ENABLED , u.UPDATE_TIME , u.LOGIN_IP , u.LOGIN_DATE , br.REGION_NAME  from sys_users u
+           left join sys_users_roles ur on ur.USER_ID = u.ID
+           left join sys_roles r on r.ID = ur.ROLE_ID
+           left join sys_user_group ug on u.ID = ug.USER_ID
+           left join sys_group_region gr on gr.GROUP_ID = ug.GROUP_ID
+           left join base_regions br on br.ID = ug.REGION_ID
+        where u.ENABLED = 1
+        <if test="ID != null and ID != 0">
+            AND u.ID = #{ID}
+        </if>
+        <if test="loginName != null and loginName != ''">
+            AND u.LOGIN_NAME like concat('%', #{loginName}, '%')
+        </if>
+        <if test="PHONE != null and PHONE != ''">
+            AND u.PHONE like concat('%', #{PHONE}, '%')
+        </if>
+        <if test="params.beginTime != null and params.beginTime != ''">
+            AND date_format(u.UPDATE_TIME,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')
+        </if>
+        <if test="params.endTime != null and params.endTime != ''">
+            AND date_format(u.UPDATE_TIME,'%y%m%d') &lt;= date_format(#{params.endTime},'%y%m%d')
+        </if>
+        <if test="groupID != null and groupID != 0">
+            AND ug.GROUP_ID = #{groupID}
+        </if>
+        ${params.dataScope}
+    </select>
+
+    <select id="selectSysUsersByLoginName" parameterType="String" resultMap="SysUsersResult">
+        <include refid="selectSysUsersVo"/>
+        where u.LOGIN_NAME = #{loginName} and u.ENABLED = 1
+    </select>
+
+    <select id="selectAllocatedList" parameterType="SysUsers" resultMap="SysUsersResult">
+        select distinct u.ID , u.LOGIN_NAME , u.NAME , u.PHONE , u.EMAIL , u.ENABLED , u.UPDATE_TIME
+        from sys_users u
+        left join sys_users_roles ur on ur.USER_ID = u.ID
+        left join sys_roles r on r.ID = ur.ROLE_ID
+        left join sys_user_group ug on u.ID = ug.USER_ID
+        left join sys_group_region gr on gr.GROUP_ID = ug.GROUP_ID
+        left join base_regions br on br.ID = ug.REGION_ID
+        where u.ENABLED = 1 and r.ID = #{roleId}
+        <if test="loginName != null and loginName != ''">
+            AND u.LOGIN_NAME like concat('%', #{loginName}, '%')
+        </if>
+        <if test="PHONE != null and PHONE !=''">
+            AND u.PHONE like concat('%', #{PHONE}, '%')
+        </if>
+        ${params.dataScope}
+    </select>
+
+    <select id="selectUnallocatedList" parameterType="SysUsers" resultMap="SysUsersResult">
+        select distinct u.ID, u.LOGIN_NAME , u.NAME , u.PHONE , u.EMAIL , u.ENABLED , u.UPDATE_TIME
+        from sys_users u
+                 left join sys_users_roles ur on ur.USER_ID = u.ID
+                 left join sys_roles r on r.ID = ur.ROLE_ID
+                 left join sys_user_group ug on u.ID = ug.USER_ID
+                 left join sys_group_region gr on gr.GROUP_ID = ug.GROUP_ID
+                 left join base_regions br on br.ID = ug.REGION_ID
+        where u.ENABLED = 1 and (r.ID != #{roleId} or r.ID is null)
+        and u.ID not in (select u.ID from sys_users u inner join sys_users_roles ur on u.ID = ur.USER_ID and ur.ROLE_ID = #{roleId})
+        <if test="loginName != null and loginName != ''">
+            AND u.LOGIN_NAME like concat('%', #{loginName}, '%')
+        </if>
+        <if test="PHONE != null and PHONE != ''">
+            AND u.PHONE like concat('%', #{PHONE}, '%')
+        </if>
+        ${params.dataScope}
+    </select>
+
+    <select id="checkUserNameUnique" parameterType="String" resultMap="SysUsersResult">
+        select ID,LOGIN_NAME from sys_users where LOGIN_NAME = #{userName} and ENABLED = 1 limit 1
+    </select>
+
+    <select id="checkPhoneUnique" parameterType="String" resultMap="SysUsersResult">
+        select ID,PHONE from sys_users where PHONE = #{PHONE} and ENABLED = 1 limit 1
+    </select>
+
+    <select id="checkEmailUnique" parameterType="String" resultMap="SysUsersResult">
+        select ID,EMAIL from sys_users where EMAIL = #{EMAIL} and ENABLED = 1 limit 1
+    </select>
+
+    <select id="selectSysUsersByID" parameterType="Long" resultMap="SysUsersResult">
+        <include refid="selectSysUsersVo"/>
+        where ID = #{ID}
+    </select>
+
+    <insert id="insertSysUsers" parameterType="SysUsers">
+        insert into sys_users
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="loginName != null and loginName != ''">LOGIN_NAME,</if>
+            <if test="PASSWORD != null and PASSWORD != ''">PASSWORD,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="PHONE != null">PHONE,</if>
+            <if test="EMAIL != null">EMAIL,</if>
+            <if test="ENABLED != null">ENABLED,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="loginName != null and loginName != ''">#{loginName},</if>
+            <if test="PASSWORD != null and PASSWORD != ''">#{PASSWORD},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="PHONE != null">#{PHONE},</if>
+            <if test="EMAIL != null">#{EMAIL},</if>
+            <if test="ENABLED != null">#{ENABLED},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysUsers" parameterType="SysUsers">
+        update sys_users
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="loginName != null and loginName != ''">LOGIN_NAME = #{loginName},</if>
+            <if test="PASSWORD != null and PASSWORD != ''">PASSWORD = #{PASSWORD},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="PHONE != null">PHONE = #{PHONE},</if>
+            <if test="EMAIL != null">EMAIL = #{EMAIL},</if>
+            <if test="ENABLED != null">ENABLED = #{ENABLED},</if>
+            <if test="loginIp != null and loginIp != ''">LOGIN_IP = #{loginIp}</if>
+            <if test="loginDate != null and loginDate != ''">LOGIN_DATE = #{loginDate}</if>
+            UPDATE_TIME = sysdate()
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteSysUsersByID" parameterType="Long">
+        delete from sys_users where ID = #{ID}
+    </delete>
+
+    <delete id="deleteSysUsersByIDs" parameterType="String">
+        delete from sys_users where ID in
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

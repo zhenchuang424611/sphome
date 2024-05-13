@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysMenusMapper">
+    
+    <resultMap type="SysMenus" id="SysMenusResult">
+        <result property="ID"    column="ID"    />
+        <result property="menuName"    column="MENU_NAME"    />
+        <result property="menuLink"    column="MENU_LINK"    />
+        <result property="menuAction"    column="MENU_ACTION"    />
+        <result property="shortCut"    column="SHORT_CUT"    />
+        <result property="parentId"    column="PARENT_ID"    />
+        <result property="menuOrder"    column="MENU_ORDER"    />
+        <result property="ICON"    column="ICON"    />
+    </resultMap>
+
+    <sql id="selectSysMenusVo">
+        select ID, MENU_NAME, MENU_LINK, MENU_ACTION, SHORT_CUT, PARENT_ID, MENU_ORDER, ICON from sys_menus
+    </sql>
+
+    <select id="selectSysMenusList" parameterType="SysMenus" resultMap="SysMenusResult">
+        <include refid="selectSysMenusVo"/>
+        <where>  
+            <if test="menuName != null  and menuName != ''"> and MENU_NAME like concat('%', #{menuName}, '%')</if>
+            <if test="menuLink != null  and menuLink != ''"> and MENU_LINK = #{menuLink}</if>
+            <if test="menuAction != null  and menuAction != ''"> and MENU_ACTION = #{menuAction}</if>
+            <if test="shortCut != null  and shortCut != ''"> and SHORT_CUT = #{shortCut}</if>
+            <if test="parentId != null "> and PARENT_ID = #{parentId}</if>
+            <if test="menuOrder != null "> and MENU_ORDER = #{menuOrder}</if>
+            <if test="ICON != null  and ICON != ''"> and ICON = #{ICON}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysMenusByID" parameterType="Long" resultMap="SysMenusResult">
+        <include refid="selectSysMenusVo"/>
+        where ID = #{ID}
+    </select>
+        
+    <insert id="insertSysMenus" parameterType="SysMenus">
+        insert into sys_menus
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="menuName != null">MENU_NAME,</if>
+            <if test="menuLink != null">MENU_LINK,</if>
+            <if test="menuAction != null">MENU_ACTION,</if>
+            <if test="shortCut != null">SHORT_CUT,</if>
+            <if test="parentId != null">PARENT_ID,</if>
+            <if test="menuOrder != null">MENU_ORDER,</if>
+            <if test="ICON != null">ICON,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="menuName != null">#{menuName},</if>
+            <if test="menuLink != null">#{menuLink},</if>
+            <if test="menuAction != null">#{menuAction},</if>
+            <if test="shortCut != null">#{shortCut},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="menuOrder != null">#{menuOrder},</if>
+            <if test="ICON != null">#{ICON},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysMenus" parameterType="SysMenus">
+        update sys_menus
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="menuName != null">MENU_NAME = #{menuName},</if>
+            <if test="menuLink != null">MENU_LINK = #{menuLink},</if>
+            <if test="menuAction != null">MENU_ACTION = #{menuAction},</if>
+            <if test="shortCut != null">SHORT_CUT = #{shortCut},</if>
+            <if test="parentId != null">PARENT_ID = #{parentId},</if>
+            <if test="menuOrder != null">MENU_ORDER = #{menuOrder},</if>
+            <if test="ICON != null">ICON = #{ICON},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteSysMenusByID" parameterType="Long">
+        delete from sys_menus where ID = #{ID}
+    </delete>
+
+    <delete id="deleteSysMenusByIDs" parameterType="String">
+        delete from sys_menus where ID in 
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

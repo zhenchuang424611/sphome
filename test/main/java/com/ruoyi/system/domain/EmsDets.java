@@ -1,0 +1,164 @@
+package com.ruoyi.system.domain;
+
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+import com.ruoyi.common.annotation.Excel;
+import com.ruoyi.common.core.domain.BaseEntity;
+
+/**
+ * 【请填写功能名称】对象 ems_dets
+ * 
+ * @author ruoyi
+ * @date 2024-05-07
+ */
+public class EmsDets extends BaseEntity
+{
+    private static final long serialVersionUID = 1L;
+
+    /** 检测器编号 全局唯一，取值路口编号+2位顺序号 */
+    private String ID;
+
+    /** 路口ID 全局唯一，12+5 */
+    @Excel(name = "路口ID 全局唯一，12+5")
+    private String crossId;
+
+    /** 距停车线距离。单位cm */
+    @Excel(name = "距停车线距离。单位cm")
+    private Long DISTANCE;
+
+    /** 检测器对应请求相位 */
+    @Excel(name = "检测器对应请求相位")
+    private Long detPhase;
+
+    /** 检测器类型 */
+    @Excel(name = "检测器类型")
+    private Long detType;
+
+    /** 检测器方向 */
+    @Excel(name = "检测器方向")
+    private Long detDirection;
+
+    /** 有效时间 */
+    @Excel(name = "有效时间")
+    private Long availableTime;
+
+    /** 检测器选项参数 */
+    @Excel(name = "检测器选项参数")
+    private Long detOption;
+
+    /** 对应车道饱和流量 */
+    @Excel(name = "对应车道饱和流量")
+    private Long saturationFlow;
+
+    /** 对应车道饱和占有率 */
+    @Excel(name = "对应车道饱和占有率")
+    private Long occupancyRate;
+
+    public void setID(String ID) 
+    {
+        this.ID = ID;
+    }
+
+    public String getID() 
+    {
+        return ID;
+    }
+    public void setCrossId(String crossId) 
+    {
+        this.crossId = crossId;
+    }
+
+    public String getCrossId() 
+    {
+        return crossId;
+    }
+    public void setDISTANCE(Long DISTANCE) 
+    {
+        this.DISTANCE = DISTANCE;
+    }
+
+    public Long getDISTANCE() 
+    {
+        return DISTANCE;
+    }
+    public void setDetPhase(Long detPhase) 
+    {
+        this.detPhase = detPhase;
+    }
+
+    public Long getDetPhase() 
+    {
+        return detPhase;
+    }
+    public void setDetType(Long detType) 
+    {
+        this.detType = detType;
+    }
+
+    public Long getDetType() 
+    {
+        return detType;
+    }
+    public void setDetDirection(Long detDirection) 
+    {
+        this.detDirection = detDirection;
+    }
+
+    public Long getDetDirection() 
+    {
+        return detDirection;
+    }
+    public void setAvailableTime(Long availableTime) 
+    {
+        this.availableTime = availableTime;
+    }
+
+    public Long getAvailableTime() 
+    {
+        return availableTime;
+    }
+    public void setDetOption(Long detOption) 
+    {
+        this.detOption = detOption;
+    }
+
+    public Long getDetOption() 
+    {
+        return detOption;
+    }
+    public void setSaturationFlow(Long saturationFlow) 
+    {
+        this.saturationFlow = saturationFlow;
+    }
+
+    public Long getSaturationFlow() 
+    {
+        return saturationFlow;
+    }
+    public void setOccupancyRate(Long occupancyRate) 
+    {
+        this.occupancyRate = occupancyRate;
+    }
+
+    public Long getOccupancyRate() 
+    {
+        return occupancyRate;
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
+            .append("ID", getID())
+            .append("crossId", getCrossId())
+            .append("DISTANCE", getDISTANCE())
+            .append("updateTime", getUpdateTime())
+            .append("detPhase", getDetPhase())
+            .append("detType", getDetType())
+            .append("detDirection", getDetDirection())
+            .append("availableTime", getAvailableTime())
+            .append("detOption", getDetOption())
+            .append("saturationFlow", getSaturationFlow())
+            .append("occupancyRate", getOccupancyRate())
+            .toString();
+    }
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.UtcLampgroupsMapper">
+    
+    <resultMap type="UtcLampgroups" id="UtcLampgroupsResult">
+        <result property="ID"    column="ID"    />
+        <result property="signalId"    column="SIGNAL_ID"    />
+        <result property="lampgroupName"    column="LAMPGROUP_NAME"    />
+        <result property="lampgroupNo"    column="LAMPGROUP_NO"    />
+        <result property="DIRECTION"    column="DIRECTION"    />
+        <result property="lampgroupTypeid"    column="LAMPGROUP_TYPEID"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+    </resultMap>
+
+    <sql id="selectUtcLampgroupsVo">
+        select ID, SIGNAL_ID, LAMPGROUP_NAME, LAMPGROUP_NO, DIRECTION, LAMPGROUP_TYPEID, UPDATE_TIME from utc_lampgroups
+    </sql>
+
+    <select id="selectUtcLampgroupsList" parameterType="UtcLampgroups" resultMap="UtcLampgroupsResult">
+        <include refid="selectUtcLampgroupsVo"/>
+        <where>  
+            <if test="signalId != null  and signalId != ''"> and SIGNAL_ID = #{signalId}</if>
+            <if test="lampgroupName != null  and lampgroupName != ''"> and LAMPGROUP_NAME like concat('%', #{lampgroupName}, '%')</if>
+            <if test="lampgroupNo != null "> and LAMPGROUP_NO = #{lampgroupNo}</if>
+            <if test="DIRECTION != null  and DIRECTION != ''"> and DIRECTION = #{DIRECTION}</if>
+            <if test="lampgroupTypeid != null "> and LAMPGROUP_TYPEID = #{lampgroupTypeid}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectUtcLampgroupsByID" parameterType="Long" resultMap="UtcLampgroupsResult">
+        <include refid="selectUtcLampgroupsVo"/>
+        where ID = #{ID}
+    </select>
+        
+    <insert id="insertUtcLampgroups" parameterType="UtcLampgroups">
+        insert into utc_lampgroups
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="signalId != null">SIGNAL_ID,</if>
+            <if test="lampgroupName != null">LAMPGROUP_NAME,</if>
+            <if test="lampgroupNo != null">LAMPGROUP_NO,</if>
+            <if test="DIRECTION != null">DIRECTION,</if>
+            <if test="lampgroupTypeid != null">LAMPGROUP_TYPEID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="signalId != null">#{signalId},</if>
+            <if test="lampgroupName != null">#{lampgroupName},</if>
+            <if test="lampgroupNo != null">#{lampgroupNo},</if>
+            <if test="DIRECTION != null">#{DIRECTION},</if>
+            <if test="lampgroupTypeid != null">#{lampgroupTypeid},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUtcLampgroups" parameterType="UtcLampgroups">
+        update utc_lampgroups
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="signalId != null">SIGNAL_ID = #{signalId},</if>
+            <if test="lampgroupName != null">LAMPGROUP_NAME = #{lampgroupName},</if>
+            <if test="lampgroupNo != null">LAMPGROUP_NO = #{lampgroupNo},</if>
+            <if test="DIRECTION != null">DIRECTION = #{DIRECTION},</if>
+            <if test="lampgroupTypeid != null">LAMPGROUP_TYPEID = #{lampgroupTypeid},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteUtcLampgroupsByID" parameterType="Long">
+        delete from utc_lampgroups where ID = #{ID}
+    </delete>
+
+    <delete id="deleteUtcLampgroupsByIDs" parameterType="String">
+        delete from utc_lampgroups where ID in 
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysRolesMapper">
+
+    <resultMap type="SysRoles" id="SysRolesResult">
+        <result property="ID"    column="ID"    />
+        <result property="CODE"    column="CODE"    />
+        <result property="NAME"    column="NAME"    />
+        <result property="COMMENT"    column="COMMENT"    />
+    </resultMap>
+
+    <sql id="selectSysRolesVo">
+        select distinct r.ID, r.CODE, r.NAME, r.COMMENT from sys_roles r
+        left join sys_users_roles ur on ur.ROLE_ID = r.ID
+        left join sys_users u on u.ID = ur.USER_ID
+        left join sys_user_group ug on u.ID = ug.USER_ID
+    </sql>
+
+    <select id="selectSysRolesList" parameterType="SysRoles" resultMap="SysRolesResult">
+        <include refid="selectSysRolesVo"/>
+        <where>
+            <if test="ID != null and ID != 0">AND r.ID = #{ID}</if>
+            <if test="CODE != null  and CODE != ''"> and r.CODE = #{CODE}</if>
+            <if test="NAME != null  and NAME != ''"> and r.NAME like concat('%', #{NAME}, '%')</if>
+            <if test="COMMENT != null  and COMMENT != ''"> and r.COMMENT = #{COMMENT}</if>
+        </where>
+        ${params.dataScope}
+    </select>
+
+    <select id="selectRolesPermissionByUsersID" parameterType="Long" resultMap="SysRolesResult">
+        <include refid="selectSysRolesVo"/>
+        where ur.USER_ID = #{userId}
+    </select>
+
+    <select id="selectSysRolesAll" resultMap="SysRolesResult">
+        <include refid="selectSysRolesVo"/>
+    </select>
+
+    <select id="selectSysRolesListByUserId" parameterType="Long" resultMap="Long">
+        select r.ID
+        from sys_roles r
+            left join sys_users_roles ur on ur.ROLE_ID = r.ID
+            left join sys_users u on u.ID = ur.USER_ID
+            left join sys_user_group ug on u.ID = ug.USER_ID
+        where u.ID = #{userId}
+    </select>
+
+    <select id="selectSysRolesByID" parameterType="Long" resultMap="SysRolesResult">
+        <include refid="selectSysRolesVo"/>
+        where ID = #{ID}
+    </select>
+
+    <select id="selectSysRolesByUserName" parameterType="String" resultMap="SysRolesResult">
+        <include refid="selectSysRolesVo" />
+        WHERE u.LOGIN_NAME = #{userName}
+    </select>
+
+    <select id="checkSysRolesNameUnique" parameterType="String" resultMap="SysRolesResult">
+        <include refid="selectSysRolesVo" />
+        where r.NAME = #{roleName} limit 1
+    </select>
+
+
+    <insert id="insertSysRoles" parameterType="SysRoles">
+        insert into sys_roles
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="CODE != null">CODE,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="COMMENT != null">COMMENT,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="CODE != null">#{CODE},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="COMMENT != null">#{COMMENT},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysRoles" parameterType="SysRoles">
+        update sys_roles
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="CODE != null">CODE = #{CODE},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="COMMENT != null">COMMENT = #{COMMENT},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteSysRolesByID" parameterType="Long">
+        delete from sys_roles where ID = #{ID}
+    </delete>
+
+    <delete id="deleteSysRolesByIDs" parameterType="String">
+        delete from sys_roles where ID in
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>

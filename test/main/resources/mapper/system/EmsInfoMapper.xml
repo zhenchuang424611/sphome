@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.EmsInfoMapper">
+    
+    <resultMap type="EmsInfo" id="EmsInfoResult">
+        <result property="ID"    column="ID"    />
+        <result property="CODE"    column="CODE"    />
+        <result property="NAME"    column="NAME"    />
+        <result property="COMMENTS"    column="COMMENTS"    />
+    </resultMap>
+
+    <sql id="selectEmsInfoVo">
+        select ID, CODE, NAME, COMMENTS from ems_info
+    </sql>
+
+    <select id="selectEmsInfoList" parameterType="EmsInfo" resultMap="EmsInfoResult">
+        <include refid="selectEmsInfoVo"/>
+        <where>  
+            <if test="CODE != null  and CODE != ''"> and CODE = #{CODE}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="COMMENTS != null  and COMMENTS != ''"> and COMMENTS = #{COMMENTS}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsInfoByID" parameterType="Long" resultMap="EmsInfoResult">
+        <include refid="selectEmsInfoVo"/>
+        where ID = #{ID}
+    </select>
+        
+    <insert id="insertEmsInfo" parameterType="EmsInfo">
+        insert into ems_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="CODE != null">CODE,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="COMMENTS != null">COMMENTS,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="CODE != null">#{CODE},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="COMMENTS != null">#{COMMENTS},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsInfo" parameterType="EmsInfo">
+        update ems_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="CODE != null">CODE = #{CODE},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="COMMENTS != null">COMMENTS = #{COMMENTS},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteEmsInfoByID" parameterType="Long">
+        delete from ems_info where ID = #{ID}
+    </delete>
+
+    <delete id="deleteEmsInfoByIDs" parameterType="String">
+        delete from ems_info where ID in 
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>
