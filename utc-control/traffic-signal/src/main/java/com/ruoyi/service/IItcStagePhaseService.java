@@ -28,6 +28,14 @@ public interface IItcStagePhaseService
     public List<ItcStagePhase> selectItcStagePhaseList(ItcStagePhase itcStagePhase);
 
     /**
+     * 根据路口id获取相位阶段信息
+     *
+     * @param crossId 路口id
+     * @return 相位阶段信息
+     */
+    public List<ItcStagePhase> selectItcStagePhaseListByCrossId(String crossId);
+
+    /**
      * 新增【请填写功能名称】
      *
      * @param itcStagePhase 【请填写功能名称】

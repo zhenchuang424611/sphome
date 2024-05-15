@@ -31,15 +31,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="stageShow"    column="STAGE_SHOW"    />
         <result property="roadPed"    column="ROAD_PED"    />
         <result property="isEnabled"    column="IS_ENABLED"    />
-        <association property="itcStagePhaseList" javaType="java.util.List" resultMap="ItcStagePhaseResult"/>
-    </resultMap>
-
-    <resultMap id="ItcStagePhaseResult" type="ItcStagePhase">
-        <result property="stageId"    column="STAGE_ID"    />
-        <result property="phaseId"    column="PHASE_ID"    />
-        <result property="phaseOrder"    column="PHASE_ORDER"    />
-        <result property="deferSyTime"    column="DEFER_SY_TIME"    />
-        <result property="earlyEndTime"    column="EARLY_END_TIME"    />
     </resultMap>
 
     <sql id="selectUtcPhaseVo">
@@ -78,8 +69,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </select>
 
     <select id="selectUtcPhaseByCrossId" parameterType="String" resultMap="UtcPhaseResult">
-        select up.*,isp.* from utc_phase up
-            left join itc_stage_phase isp ON up.ID = isp.PHASE_ID
+        select up.* from utc_phase up
             where up.CROSS_ID = #{crossId}
     </select>
 

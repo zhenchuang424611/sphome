@@ -109,4 +109,16 @@ public class ItcStagePhaseController extends BaseController
     {
         return toAjax(itcStagePhaseService.deleteItcStagePhaseByStageIds(stageIds));
     }
+
+    /**
+     * 根据路口id获取相位阶段信息
+     *
+     * @param crossId 路口id
+     */
+    @ApiOperation(value = "根据路口id获取相位阶段信息")
+    @PreAuthorize("@ss.hasPermi('system:phase:list')")
+    @GetMapping("/cross")
+    public AjaxResult getStagePhaseByCrossId(String crossId){
+        return success(itcStagePhaseService.selectItcStagePhaseListByCrossId(crossId));
+    }
 }

@@ -32,6 +32,17 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
     }
 
     /**
+     * 根据路口id获取相位阶段信息
+     *
+     * @param crossId 路口id
+     * @return 相位阶段信息
+     */
+    @Override
+    public List<ItcStagePhase> selectItcStagePhaseListByCrossId(String crossId){
+        return itcStagePhaseMapper.selectItcStagePhaseListByCrossId(crossId);
+    }
+
+    /**
      * 查询【请填写功能名称】列表
      *
      * @param itcStagePhase 【请填写功能名称】

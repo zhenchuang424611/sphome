@@ -143,9 +143,6 @@ public class UtcPhase extends BaseEntity
     @ApiModelProperty(value="此相位是否有效")
     private Integer isEnabled;
 
-    /** 相位阶段数据 */
-    private List<ItcStagePhase> itcStagePhaseList;
-
     public void setID(Long ID)
     {
         this.ID = ID;
@@ -370,14 +367,6 @@ public class UtcPhase extends BaseEntity
     public Integer getIsEnabled()
     {
         return isEnabled;
-    }
-
-    public List<ItcStagePhase> getItcStagePhaseList() {
-        return itcStagePhaseList;
-    }
-
-    public void setItcStagePhaseList(List<ItcStagePhase> itcStagePhaseList) {
-        this.itcStagePhaseList = itcStagePhaseList;
     }
 
     @Override

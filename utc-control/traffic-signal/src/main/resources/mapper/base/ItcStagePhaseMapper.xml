@@ -26,6 +26,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
 
+    <select id="selectItcStagePhaseListByCrossId" parameterType="String" resultMap="ItcStagePhaseResult">
+        select isp.* from itc_stage_phase isp
+         left join utc_phase up on up.CROSS_ID = #{crossId}
+         where isp.PHASE_ID = up.ID
+        order by isp.STAGE_ID
+    </select>
+
     <select id="selectItcStagePhaseByStageId" parameterType="Long" resultMap="ItcStagePhaseResult">
         <include refid="selectItcStagePhaseVo"/>
         where STAGE_ID = #{stageId}
