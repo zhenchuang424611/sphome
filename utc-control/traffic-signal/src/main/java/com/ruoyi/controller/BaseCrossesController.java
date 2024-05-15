@@ -3,8 +3,11 @@ package com.ruoyi.controller;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
+import com.ruoyi.common.core.domain.TreeSelect;
+import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.domain.BaseCrosses;
 import com.ruoyi.service.IBaseCrossesService;
+import com.ruoyi.system.service.ISysDeptService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
 
 /**
  * 路口信息Controller
- * 
+ *
  * @author ruoyi
  * @date 2024-05-14
  */
@@ -37,6 +40,9 @@ public class BaseCrossesController extends BaseController
 {
     @Autowired
     private IBaseCrossesService baseCrossesService;
+
+    @Autowired
+    private ISysDeptService sysDeptService;
 
     /**
      * 查询路口信息列表
@@ -109,5 +115,16 @@ public class BaseCrossesController extends BaseController
     public AjaxResult remove(@PathVariable String[] IDs)
     {
         return toAjax(baseCrossesService.deleteBaseCrossesByIDs(IDs));
+    }
+
+    /**
+     * 获取路口树信息
+     */
+    @ApiOperation(value = "获取路口-部门信息，构建前端所需树结构")
+    @PreAuthorize("@ss.hasPermi('system:crosses:list')")
+    @GetMapping("/crossTree")
+    public AjaxResult crossTree(BaseCrosses baseCrosses){
+        List<TreeSelect> deptsTree = sysDeptService.selectDeptTreeList(new SysDept());
+        return success(baseCrossesService.selectBaseCrossTreeList(baseCrosses,deptsTree));
     }
 }

@@ -1,5 +1,7 @@
 package com.ruoyi.service;
 
+import com.ruoyi.common.core.domain.TreeSelect;
+import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.domain.BaseCrosses;
 
 import java.util.List;
@@ -7,15 +9,15 @@ import java.util.List;
 
 /**
  * 路口信息Service接口
- * 
+ *
  * @author ruoyi
  * @date 2024-05-14
  */
-public interface IBaseCrossesService 
+public interface IBaseCrossesService
 {
     /**
      * 查询路口信息
-     * 
+     *
      * @param ID 路口信息主键
      * @return 路口信息
      */
@@ -23,15 +25,24 @@ public interface IBaseCrossesService
 
     /**
      * 查询路口信息列表
-     * 
+     *
      * @param baseCrosses 路口信息
      * @return 路口信息集合
      */
     public List<BaseCrosses> selectBaseCrossesList(BaseCrosses baseCrosses);
 
     /**
+     * 查询路口-部门树结构信息
+     *
+     * @param baseCross 路口信息
+     * @param deptsTree 部门树结构信息
+     * @return 路口-部门树结构信息
+     */
+    public List<TreeSelect> selectBaseCrossTreeList(BaseCrosses baseCross, List<TreeSelect> deptsTree);
+
+    /**
      * 新增路口信息
-     * 
+     *
      * @param baseCrosses 路口信息
      * @return 结果
      */
@@ -39,7 +50,7 @@ public interface IBaseCrossesService
 
     /**
      * 修改路口信息
-     * 
+     *
      * @param baseCrosses 路口信息
      * @return 结果
      */
@@ -47,7 +58,7 @@ public interface IBaseCrossesService
 
     /**
      * 批量删除路口信息
-     * 
+     *
      * @param IDs 需要删除的路口信息主键集合
      * @return 结果
      */
@@ -55,7 +66,7 @@ public interface IBaseCrossesService
 
     /**
      * 删除路口信息信息
-     * 
+     *
      * @param ID 路口信息主键
      * @return 结果
      */
