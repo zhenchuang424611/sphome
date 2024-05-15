@@ -123,8 +123,8 @@ public class BaseCrossesController extends BaseController
     @ApiOperation(value = "获取路口-部门信息，构建前端所需树结构")
     @PreAuthorize("@ss.hasPermi('system:crosses:list')")
     @GetMapping("/crossTree")
-    public AjaxResult crossTree(BaseCrosses baseCrosses){
-        List<TreeSelect> deptsTree = sysDeptService.selectDeptTreeList(new SysDept());
+    public AjaxResult crossTree(BaseCrosses baseCrosses, SysDept sysDept){
+        List<TreeSelect> deptsTree = sysDeptService.selectDeptTreeList(sysDept);
         return success(baseCrossesService.selectBaseCrossTreeList(baseCrosses,deptsTree));
     }
 }

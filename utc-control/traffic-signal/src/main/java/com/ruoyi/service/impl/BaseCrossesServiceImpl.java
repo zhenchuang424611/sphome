@@ -60,21 +60,19 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
     @Override
     public List<TreeSelect> selectBaseCrossTreeList(BaseCrosses baseCross, List<TreeSelect> deptsTree)
     {
+        // 获取路口信息列表
         List<BaseCrosses> baseCrossesList = baseCrossesMapper.selectBaseCrossesList(baseCross);
+        // 部门树结构数据转换为Map
         Map<Long, TreeSelect> nodeMap = deptsTree.stream().collect(Collectors.toMap(TreeSelect::getId, Function.identity()));
-        List<TreeSelect> baseCrossNodes = baseCrossesList.stream()
-                .filter(bc -> nodeMap.containsKey(Long.parseLong(bc.getRegionId())))
-                .map(bc -> {
-                    TreeSelect baseCrossNode = new TreeSelect();
-                    baseCrossNode.setId(Long.parseLong(bc.getID()));
-                    baseCrossNode.setLabel(bc.getCrossName());
-                    baseCrossNode.setChildren(new ArrayList<>());
-                    TreeSelect matchedNode = nodeMap.get(Long.parseLong(bc.getRegionId()));
-                    matchedNode.getChildren().add(baseCrossNode);
-                    return baseCrossNode;
-                })
-                .collect(Collectors.toList());
-        return baseCrossNodes;
+
+        for (TreeSelect root : deptsTree){
+            for (BaseCrosses baseCrosses : baseCrossesList) {
+                addBaseCrossToTree(baseCrosses, root, nodeMap);
+            }
+
+        }
+
+        return deptsTree;
     }
 
     /**
@@ -123,5 +121,22 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
     public int deleteBaseCrossesByID(String ID)
     {
         return baseCrossesMapper.deleteBaseCrossesByID(ID);
+    }
+
+    private static void addBaseCrossToTree(BaseCrosses baseCross, TreeSelect node, Map<Long, TreeSelect> nodeMap) {
+        // 之前的错误：把整个baseCrossesList都作为参数传进去，使得在不同层级对baseCrossesList进行循环时产生了冗余
+        Long regionId = Long.parseLong(baseCross.getRegionId());
+        if (node.getId().equals(regionId)){
+            // 创建TreeSelect对象并添加到当前节点的children
+            TreeSelect baseCrossNode = new TreeSelect();
+            baseCrossNode.setId(Long.parseLong(baseCross.getID()));
+            baseCrossNode.setLabel(baseCross.getCrossName());
+            baseCrossNode.setChildren(new ArrayList<>());
+            node.getChildren().add(baseCrossNode);
+        } else if (!node.getChildren().isEmpty()){
+            for (TreeSelect child : node.getChildren()) {
+                addBaseCrossToTree(baseCross, child, nodeMap);
+            }
+        }
     }
 }
