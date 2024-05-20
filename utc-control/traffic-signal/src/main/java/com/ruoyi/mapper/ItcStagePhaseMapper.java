@@ -1,7 +1,11 @@
 package com.ruoyi.mapper;
 
 import java.util.List;
+import java.util.Map;
+
 import com.ruoyi.domain.ItcStagePhase;
+import io.lettuce.core.dynamic.annotation.Param;
+import org.springframework.security.core.parameters.P;
 
 /**
  * 【请填写功能名称】Mapper接口
@@ -66,4 +70,12 @@ public interface ItcStagePhaseMapper
      * @return 结果
      */
     public int deleteItcStagePhaseByStageIds(Long[] stageIds);
+
+    /**
+     * 根据stageId和phaseId删除相位阶段信息
+     *
+     * @param
+     * @return 结果
+     */
+    public int deleteItcStagePhaseByStageIdAndPhaseId(@Param("params")Map<String,Long> params);
 }

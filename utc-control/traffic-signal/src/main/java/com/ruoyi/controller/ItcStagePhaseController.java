@@ -4,14 +4,7 @@ import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
@@ -40,7 +33,7 @@ public class ItcStagePhaseController extends BaseController
     /**
      * 查询【请填写功能名称】列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="获取阶段相位列表")
     @PreAuthorize("@ss.hasPermi('system:phase:list')")
     @GetMapping("/list")
     public TableDataInfo list(ItcStagePhase itcStagePhase)
@@ -54,7 +47,7 @@ public class ItcStagePhaseController extends BaseController
      * 导出【请填写功能名称】列表
      */
     @PreAuthorize("@ss.hasPermi('system:phase:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "阶段相位导出", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, ItcStagePhase itcStagePhase)
     {
@@ -66,7 +59,7 @@ public class ItcStagePhaseController extends BaseController
     /**
      * 获取【请填写功能名称】详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="根据阶段Id获取阶段相位数据")
     @PreAuthorize("@ss.hasPermi('system:phase:query')")
     @GetMapping(value = "/{stageId}")
     public AjaxResult getInfo(@PathVariable("stageId") Long stageId)
@@ -77,7 +70,7 @@ public class ItcStagePhaseController extends BaseController
     /**
      * 新增【请填写功能名称】
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增阶段相位")
     @PreAuthorize("@ss.hasPermi('system:phase:add')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
     @PostMapping
@@ -89,7 +82,7 @@ public class ItcStagePhaseController extends BaseController
     /**
      * 修改【请填写功能名称】
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改阶段相位")
     @PreAuthorize("@ss.hasPermi('system:phase:edit')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
     @PutMapping
@@ -101,13 +94,20 @@ public class ItcStagePhaseController extends BaseController
     /**
      * 删除【请填写功能名称】
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="删除阶段相位")
     @PreAuthorize("@ss.hasPermi('system:phase:remove')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{stageIds}")
     public AjaxResult remove(@PathVariable Long[] stageIds)
     {
         return toAjax(itcStagePhaseService.deleteItcStagePhaseByStageIds(stageIds));
+    }
+
+    @ApiOperation(value = "根据stageId和phaseId删除数据")
+    @PreAuthorize("@ss.hasPermi('system:phase:remove')")
+    @DeleteMapping("/delete")
+    public AjaxResult removeByStageIdAndPhaseId(@RequestParam Long stageId ,@RequestParam Long phaseId){
+        return success(itcStagePhaseService.deleteItcStagePhaseByStageIdAndPhaseId(stageId,phaseId));
     }
 
     /**

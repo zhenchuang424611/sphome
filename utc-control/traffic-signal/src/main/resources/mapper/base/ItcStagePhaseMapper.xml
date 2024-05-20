@@ -14,7 +14,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectItcStagePhaseVo">
-        select STAGE_ID, PHASE_ID, PHASE_ORDER, DEFER_SY_TIME, EARLY_END_TIME from itc_stage_phase
+        select STAGE_ID, PHASE_ID, PHASE_ORDER, DEFER_SY_TIME, EARLY_END_TIME , CHANNELIZATION from itc_stage_phase
     </sql>
 
     <select id="selectItcStagePhaseList" parameterType="ItcStagePhase" resultMap="ItcStagePhaseResult">
@@ -46,6 +46,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="phaseOrder != null">PHASE_ORDER,</if>
             <if test="deferSyTime != null">DEFER_SY_TIME,</if>
             <if test="earlyEndTime != null">EARLY_END_TIME,</if>
+            <if test="channelization != null">CHANNELIZATION,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="stageId != null">#{stageId},</if>
@@ -53,18 +54,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="phaseOrder != null">#{phaseOrder},</if>
             <if test="deferSyTime != null">#{deferSyTime},</if>
             <if test="earlyEndTime != null">#{earlyEndTime},</if>
+            <if test="channelization != null">#{channelization},</if>
          </trim>
     </insert>
 
     <update id="updateItcStagePhase" parameterType="ItcStagePhase">
         update itc_stage_phase
         <trim prefix="SET" suffixOverrides=",">
-            <if test="phaseId != null">PHASE_ID = #{phaseId},</if>
             <if test="phaseOrder != null">PHASE_ORDER = #{phaseOrder},</if>
             <if test="deferSyTime != null">DEFER_SY_TIME = #{deferSyTime},</if>
             <if test="earlyEndTime != null">EARLY_END_TIME = #{earlyEndTime},</if>
+            <if test="channelization != null">CHANNELIZATION = #{channelization},</if>
         </trim>
         where STAGE_ID = #{stageId}
+        and PHASE_ID = #{phaseId}
     </update>
 
     <delete id="deleteItcStagePhaseByStageId" parameterType="Long">
@@ -76,5 +79,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <foreach item="stageId" collection="array" open="(" separator="," close=")">
             #{stageId}
         </foreach>
+    </delete>
+
+    <delete id="deleteItcStagePhaseByStageIdAndPhaseId" parameterType="java.util.Map">
+        delete from itc_stage_phase
+               where STAGE_ID = #{stageId}
+                 and PHASE_ID = #{phaseId}
     </delete>
 </mapper>

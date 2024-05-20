@@ -66,4 +66,13 @@ public interface IItcStagePhaseService
      * @return 结果
      */
     public int deleteItcStagePhaseByStageId(Long stageId);
+
+    /**
+     * 根据stageId和phaseId删除
+     *
+     * @param stageId 阶段id
+     * @param phaseId 相位id
+     * @return 结果
+     */
+    public int deleteItcStagePhaseByStageIdAndPhaseId(Long stageId, Long phaseId);
 }

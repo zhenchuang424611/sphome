@@ -1,6 +1,9 @@
 package com.ruoyi.service.impl;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.ItcStagePhaseMapper;
@@ -101,4 +104,20 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
     {
         return itcStagePhaseMapper.deleteItcStagePhaseByStageId(stageId);
     }
+
+    /**
+     * 根据stageId和phaseId删除
+     *
+     * @param stageId 阶段id
+     * @param phaseId 相位id
+     * @return 结果
+     */
+    @Override
+    public int deleteItcStagePhaseByStageIdAndPhaseId(Long stageId, Long phaseId){
+        Map<String, Long> params = new HashMap<>();
+        params.put("stageId",stageId);
+        params.put("phaseId",phaseId);
+        return itcStagePhaseMapper.deleteItcStagePhaseByStageIdAndPhaseId(params);
+    }
+
 }
