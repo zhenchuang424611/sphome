@@ -39,6 +39,10 @@ public class ItcStagePhase extends BaseEntity
     @ApiModelProperty(value="提早结束秒数")
     private Integer earlyEndTime;
 
+    @Excel(name = "渠化数据")
+    @ApiModelProperty(value = "渠化数据")
+    private String channelization;
+
     public void setStageId(Long stageId)
     {
         this.stageId = stageId;
@@ -85,6 +89,14 @@ public class ItcStagePhase extends BaseEntity
         return earlyEndTime;
     }
 
+    public String getChannelization() {
+        return channelization;
+    }
+
+    public void setChannelization(String channelization) {
+        this.channelization = channelization;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -93,6 +105,7 @@ public class ItcStagePhase extends BaseEntity
             .append("phaseOrder", getPhaseOrder())
             .append("deferSyTime", getDeferSyTime())
             .append("earlyEndTime", getEarlyEndTime())
+            .append("Channelization",getChannelization())
             .toString();
     }
 }

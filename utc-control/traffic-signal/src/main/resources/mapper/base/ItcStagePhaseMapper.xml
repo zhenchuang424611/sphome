@@ -10,8 +10,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="phaseOrder"    column="PHASE_ORDER"    />
         <result property="deferSyTime"    column="DEFER_SY_TIME"    />
         <result property="earlyEndTime"    column="EARLY_END_TIME"    />
+        <result property="channelization"  column="CHANNELIZATION"    />
     </resultMap>
-
 
     <sql id="selectItcStagePhaseVo">
         select STAGE_ID, PHASE_ID, PHASE_ORDER, DEFER_SY_TIME, EARLY_END_TIME from itc_stage_phase

@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-15
  */
-@Api("【请填写功能名称】")
+@Api("相位阶段接口")
 @RestController
 @RequestMapping("/system/stagePhase")
 public class ItcStagePhaseController extends BaseController
@@ -121,4 +121,6 @@ public class ItcStagePhaseController extends BaseController
     public AjaxResult getStagePhaseByCrossId(String crossId){
         return success(itcStagePhaseService.selectItcStagePhaseListByCrossId(crossId));
     }
+
+
 }
