@@ -31,10 +31,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="stageShow"    column="STAGE_SHOW"    />
         <result property="roadPed"    column="ROAD_PED"    />
         <result property="isEnabled"    column="IS_ENABLED"    />
+        <result property="channelization" column="CHANNELIZATION" />
     </resultMap>
 
     <sql id="selectUtcPhaseVo">
-        select ID, CROSS_ID, PHASE_NO, PHASE_NAME, FEATURE, UPDATE_TIME, PEDESTRIAN_CROSS, PEDESTRIAN_CLEAR, MIN_GREEN, DELAY_GREEN, MAX_GREEN1, MAX_GREEN2, REGULAR_GREEN, FLASH_GREEN, ADDITIONAL, IS_FIXED, IS_TBD, IS_ELASTIC, IS_PED, IS_BIKE, IS_VEHICLE, STAGE_FOLLOW, FOLLOW_VEHICLE, STAGE_SHOW, ROAD_PED, IS_ENABLED from utc_phase
+        select ID, CROSS_ID, PHASE_NO, PHASE_NAME, FEATURE, UPDATE_TIME, PEDESTRIAN_CROSS,
+               PEDESTRIAN_CLEAR, MIN_GREEN, DELAY_GREEN, MAX_GREEN1, MAX_GREEN2, REGULAR_GREEN, FLASH_GREEN, ADDITIONAL, IS_FIXED, IS_TBD,
+               IS_ELASTIC, IS_PED, IS_BIKE, IS_VEHICLE, STAGE_FOLLOW, FOLLOW_VEHICLE, STAGE_SHOW, ROAD_PED, IS_ENABLED, CHANNELIZATION
+        from utc_phase
     </sql>
 
     <select id="selectUtcPhaseList" parameterType="UtcPhase" resultMap="UtcPhaseResult">
@@ -65,6 +69,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="stageShow != null "> and STAGE_SHOW = #{stageShow}</if>
             <if test="roadPed != null "> and ROAD_PED = #{roadPed}</if>
             <if test="isEnabled != null "> and IS_ENABLED = #{isEnabled}</if>
+            <if test="channelization != null "> and CHANNELIZATION = #{channelization}</if>
         </where>
     </select>
 
@@ -107,6 +112,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="stageShow != null">STAGE_SHOW,</if>
             <if test="roadPed != null">ROAD_PED,</if>
             <if test="isEnabled != null">IS_ENABLED,</if>
+            <if test="channelization != null">CHANNELIZATION,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="ID != null">#{ID},</if>
@@ -135,6 +141,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="stageShow != null">#{stageShow},</if>
             <if test="roadPed != null">#{roadPed},</if>
             <if test="isEnabled != null">#{isEnabled},</if>
+            <if test="channelization != null">#{channelization},</if>
          </trim>
     </insert>
 
@@ -166,6 +173,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="stageShow != null">STAGE_SHOW = #{stageShow},</if>
             <if test="roadPed != null">ROAD_PED = #{roadPed},</if>
             <if test="isEnabled != null">IS_ENABLED = #{isEnabled},</if>
+            <if test="channelization != null">CHANNELIZATION = #{channelization},</if>
         </trim>
         where ID = #{ID}
     </update>

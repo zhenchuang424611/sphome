@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * 阶段配时间方案Controller
- * 
+ *
  * @author ruoyi
  * @date 2024-05-14
  */
@@ -37,8 +37,7 @@ public class UtcStagePlanController extends BaseController
     @ApiOperation(value="查询阶段配时间方案列表")
     @PreAuthorize("@ss.hasPermi('system:plan:list')")
     @GetMapping("/list")
-    public TableDataInfo list(UtcStagePlan utcStagePlan)
-    {
+    public TableDataInfo list(UtcStagePlan utcStagePlan) {
         startPage();
         List<UtcStagePlan> list = utcStagePlanService.selectUtcStagePlanList(utcStagePlan);
         return getDataTable(list);
@@ -50,8 +49,7 @@ public class UtcStagePlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:plan:export')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, UtcStagePlan utcStagePlan)
-    {
+    public void export(HttpServletResponse response, UtcStagePlan utcStagePlan) {
         List<UtcStagePlan> list = utcStagePlanService.selectUtcStagePlanList(utcStagePlan);
         ExcelUtil<UtcStagePlan> util = new ExcelUtil<UtcStagePlan>(UtcStagePlan.class);
         util.exportExcel(response, list, "【请填写功能名称】数据");
@@ -63,8 +61,7 @@ public class UtcStagePlanController extends BaseController
     @ApiOperation(value="获取阶段配时间方案详细信息")
     @PreAuthorize("@ss.hasPermi('system:plan:query')")
     @GetMapping(value = "/{stageplanId}")
-    public AjaxResult getInfo(@PathVariable("stageplanId") Long stageplanId)
-    {
+    public AjaxResult getInfo(@PathVariable("stageplanId") Long stageplanId) {
         return success(utcStagePlanService.selectUtcStagePlanByStageplanId(stageplanId));
     }
 
@@ -75,8 +72,7 @@ public class UtcStagePlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:plan:add')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody UtcStagePlan utcStagePlan)
-    {
+    public AjaxResult add(@RequestBody UtcStagePlan utcStagePlan) {
         return toAjax(utcStagePlanService.insertUtcStagePlan(utcStagePlan));
     }
 
@@ -87,8 +83,7 @@ public class UtcStagePlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:plan:edit')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody UtcStagePlan utcStagePlan)
-    {
+    public AjaxResult edit(@RequestBody UtcStagePlan utcStagePlan) {
         return toAjax(utcStagePlanService.updateUtcStagePlan(utcStagePlan));
     }
 
@@ -99,8 +94,7 @@ public class UtcStagePlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:plan:remove')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{stageplanIds}")
-    public AjaxResult remove(@PathVariable Long[] stageplanIds)
-    {
+    public AjaxResult remove(@PathVariable Long[] stageplanIds) {
         return toAjax(utcStagePlanService.deleteUtcStagePlanByStageplanIds(stageplanIds));
     }
 }

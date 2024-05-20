@@ -143,6 +143,10 @@ public class UtcPhase extends BaseEntity
     @ApiModelProperty(value="此相位是否有效")
     private Integer isEnabled;
 
+    @Excel(name = "渠化信息")
+    @ApiModelProperty(value = "渠化信息")
+    private String channelization;
+
     public void setID(Long ID)
     {
         this.ID = ID;
@@ -369,6 +373,14 @@ public class UtcPhase extends BaseEntity
         return isEnabled;
     }
 
+    public String getChannelization() {
+        return channelization;
+    }
+
+    public void setChannelization(String channelization) {
+        this.channelization = channelization;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -398,6 +410,7 @@ public class UtcPhase extends BaseEntity
             .append("stageShow", getStageShow())
             .append("roadPed", getRoadPed())
             .append("isEnabled", getIsEnabled())
+            .append("channelization", getChannelization())
             .toString();
     }
 }

@@ -36,8 +36,7 @@ public class ItcStagePhaseController extends BaseController
     @ApiOperation(value="获取阶段相位列表")
     @PreAuthorize("@ss.hasPermi('system:phase:list')")
     @GetMapping("/list")
-    public TableDataInfo list(ItcStagePhase itcStagePhase)
-    {
+    public TableDataInfo list(ItcStagePhase itcStagePhase) {
         startPage();
         List<ItcStagePhase> list = itcStagePhaseService.selectItcStagePhaseList(itcStagePhase);
         return getDataTable(list);
@@ -49,8 +48,7 @@ public class ItcStagePhaseController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:phase:export')")
     @Log(title = "阶段相位导出", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, ItcStagePhase itcStagePhase)
-    {
+    public void export(HttpServletResponse response, ItcStagePhase itcStagePhase) {
         List<ItcStagePhase> list = itcStagePhaseService.selectItcStagePhaseList(itcStagePhase);
         ExcelUtil<ItcStagePhase> util = new ExcelUtil<ItcStagePhase>(ItcStagePhase.class);
         util.exportExcel(response, list, "【请填写功能名称】数据");
@@ -62,8 +60,7 @@ public class ItcStagePhaseController extends BaseController
     @ApiOperation(value="根据阶段Id获取阶段相位数据")
     @PreAuthorize("@ss.hasPermi('system:phase:query')")
     @GetMapping(value = "/{stageId}")
-    public AjaxResult getInfo(@PathVariable("stageId") Long stageId)
-    {
+    public AjaxResult getInfo(@PathVariable("stageId") Long stageId) {
         return success(itcStagePhaseService.selectItcStagePhaseByStageId(stageId));
     }
 
@@ -74,8 +71,7 @@ public class ItcStagePhaseController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:phase:add')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody ItcStagePhase itcStagePhase)
-    {
+    public AjaxResult add(@RequestBody ItcStagePhase itcStagePhase) {
         return toAjax(itcStagePhaseService.insertItcStagePhase(itcStagePhase));
     }
 
@@ -86,8 +82,7 @@ public class ItcStagePhaseController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:phase:edit')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody ItcStagePhase itcStagePhase)
-    {
+    public AjaxResult edit(@RequestBody ItcStagePhase itcStagePhase) {
         return toAjax(itcStagePhaseService.updateItcStagePhase(itcStagePhase));
     }
 
@@ -98,8 +93,7 @@ public class ItcStagePhaseController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:phase:remove')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{stageIds}")
-    public AjaxResult remove(@PathVariable Long[] stageIds)
-    {
+    public AjaxResult remove(@PathVariable Long[] stageIds) {
         return toAjax(itcStagePhaseService.deleteItcStagePhaseByStageIds(stageIds));
     }
 

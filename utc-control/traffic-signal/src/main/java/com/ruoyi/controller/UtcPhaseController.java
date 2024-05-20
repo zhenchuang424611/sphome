@@ -43,8 +43,7 @@ public class UtcPhaseController extends BaseController
     @ApiOperation(value="查询【请填写功能名称】列表")
     @PreAuthorize("@ss.hasPermi('system:phase:list')")
     @GetMapping("/list")
-    public TableDataInfo list(UtcPhase utcPhase)
-    {
+    public TableDataInfo list(UtcPhase utcPhase) {
         startPage();
         List<UtcPhase> list = utcPhaseService.selectUtcPhaseList(utcPhase);
         return getDataTable(list);
@@ -56,8 +55,7 @@ public class UtcPhaseController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:phase:export')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, UtcPhase utcPhase)
-    {
+    public void export(HttpServletResponse response, UtcPhase utcPhase) {
         List<UtcPhase> list = utcPhaseService.selectUtcPhaseList(utcPhase);
         ExcelUtil<UtcPhase> util = new ExcelUtil<UtcPhase>(UtcPhase.class);
         util.exportExcel(response, list, "【请填写功能名称】数据");
@@ -69,8 +67,7 @@ public class UtcPhaseController extends BaseController
     @ApiOperation(value="获取【请填写功能名称】详细信息")
     @PreAuthorize("@ss.hasPermi('system:phase:query')")
     @GetMapping(value = "/{ID}")
-    public AjaxResult getInfo(@PathVariable("ID") Long ID)
-    {
+    public AjaxResult getInfo(@PathVariable("ID") Long ID) {
         return success(utcPhaseService.selectUtcPhaseByID(ID));
     }
 
@@ -81,8 +78,7 @@ public class UtcPhaseController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:phase:add')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
     @PostMapping("/add")
-    public AjaxResult add(@RequestBody UtcPhase utcPhase)
-    {
+    public AjaxResult add(@RequestBody UtcPhase utcPhase) {
         return toAjax(utcPhaseService.insertUtcPhase(utcPhase));
     }
 
@@ -93,8 +89,7 @@ public class UtcPhaseController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:phase:edit')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody UtcPhase utcPhase)
-    {
+    public AjaxResult edit(@RequestBody UtcPhase utcPhase) {
         return toAjax(utcPhaseService.updateUtcPhase(utcPhase));
     }
 
@@ -105,8 +100,7 @@ public class UtcPhaseController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:phase:remove')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
-    public AjaxResult remove(@PathVariable Long[] IDs)
-    {
+    public AjaxResult remove(@PathVariable Long[] IDs) {
         return toAjax(utcPhaseService.deleteUtcPhaseByIDs(IDs));
     }
 
