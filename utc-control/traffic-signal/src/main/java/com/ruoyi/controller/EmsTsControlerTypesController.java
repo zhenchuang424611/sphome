@@ -24,7 +24,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 信号机类型编码Controller
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -38,7 +38,7 @@ public class EmsTsControlerTypesController extends BaseController
     private IEmsTsControlerTypesService emsTsControlerTypesService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询信号机类型编码列表
      */
     @ApiOperation(value="查询信号机类型编码列表")
     @PreAuthorize("@ss.hasPermi('system:types:list')")
@@ -51,7 +51,7 @@ public class EmsTsControlerTypesController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出信号机类型编码列表
      */
     @PreAuthorize("@ss.hasPermi('system:types:export')")
     @Log(title = "信号机类型编码", businessType = BusinessType.EXPORT)
@@ -64,7 +64,7 @@ public class EmsTsControlerTypesController extends BaseController
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取信号机类型编码详细信息
      */
     @ApiOperation(value="获取信号机类型编码详细信息")
     @PreAuthorize("@ss.hasPermi('system:types:query')")
@@ -75,7 +75,7 @@ public class EmsTsControlerTypesController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增信号机类型编码
      */
     @ApiOperation(value="新增信号机类型编码")
     @PreAuthorize("@ss.hasPermi('system:types:add')")
@@ -88,7 +88,7 @@ public class EmsTsControlerTypesController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改信号机类型编码
      */
     @ApiOperation(value="修改信号机类型编码")
     @PreAuthorize("@ss.hasPermi('system:types:edit')")
@@ -113,7 +113,7 @@ public class EmsTsControlerTypesController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 删除信号机类型编码
      */
     @ApiOperation(value="删除信号机类型编码")
     @PreAuthorize("@ss.hasPermi('system:types:remove')")

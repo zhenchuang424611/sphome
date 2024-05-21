@@ -24,12 +24,12 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 相位参数Controller
  *
  * @author ruoyi
  * @date 2024-05-15
  */
-@Api("【请填写功能名称】")
+@Api("相位参数接口")
 @RestController
 @RequestMapping("/system/phase")
 public class UtcPhaseController extends BaseController
@@ -38,9 +38,9 @@ public class UtcPhaseController extends BaseController
     private IUtcPhaseService utcPhaseService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询相位参数列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询相位参数列表")
     @PreAuthorize("@ss.hasPermi('system:phase:list')")
     @GetMapping("/list")
     public TableDataInfo list(UtcPhase utcPhase) {
@@ -50,21 +50,21 @@ public class UtcPhaseController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出相位参数列表
      */
     @PreAuthorize("@ss.hasPermi('system:phase:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "相位参数", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, UtcPhase utcPhase) {
         List<UtcPhase> list = utcPhaseService.selectUtcPhaseList(utcPhase);
         ExcelUtil<UtcPhase> util = new ExcelUtil<UtcPhase>(UtcPhase.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "相位参数数据");
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取相位参数详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取相位参数详细信息")
     @PreAuthorize("@ss.hasPermi('system:phase:query')")
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID) {
@@ -72,11 +72,11 @@ public class UtcPhaseController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增相位参数
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增相位参数")
     @PreAuthorize("@ss.hasPermi('system:phase:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "相位参数", businessType = BusinessType.INSERT)
     @PostMapping("/add")
     public AjaxResult add(@RequestBody UtcPhase utcPhase) {
         utcPhase.setCreateBy(getUsername());
@@ -84,11 +84,11 @@ public class UtcPhaseController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改相位参数
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改相位参数")
     @PreAuthorize("@ss.hasPermi('system:phase:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "相位参数", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcPhase utcPhase) {
         utcPhase.setUpdateBy(getUsername());
@@ -107,11 +107,11 @@ public class UtcPhaseController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 删除相位参数
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="删除相位参数")
     @PreAuthorize("@ss.hasPermi('system:phase:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "相位参数", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs) {
         return toAjax(utcPhaseService.deleteUtcPhaseByIDs(IDs));

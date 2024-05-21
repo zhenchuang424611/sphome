@@ -11,7 +11,7 @@ import com.ruoyi.domain.ItcStagePhase;
 import com.ruoyi.service.IItcStagePhaseService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 阶段相位Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-15
@@ -23,10 +23,10 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
     private ItcStagePhaseMapper itcStagePhaseMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询阶段相位
      *
-     * @param stageId 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param stageId 阶段相位主键
+     * @return 阶段相位
      */
     @Override
     public ItcStagePhase selectItcStagePhaseByStageId(Long stageId)
@@ -46,10 +46,10 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询阶段相位列表
      *
-     * @param itcStagePhase 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param itcStagePhase 阶段相位
+     * @return 阶段相位
      */
     @Override
     public List<ItcStagePhase> selectItcStagePhaseList(ItcStagePhase itcStagePhase)
@@ -58,9 +58,9 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增阶段相位
      *
-     * @param itcStagePhase 【请填写功能名称】
+     * @param itcStagePhase 阶段相位
      * @return 结果
      */
     @Override
@@ -70,9 +70,9 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改阶段相位
      *
-     * @param itcStagePhase 【请填写功能名称】
+     * @param itcStagePhase 阶段相位
      * @return 结果
      */
     @Override
@@ -82,9 +82,9 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除阶段相位
      *
-     * @param stageIds 需要删除的【请填写功能名称】主键
+     * @param stageIds 需要删除的阶段相位主键
      * @return 结果
      */
     @Override
@@ -94,9 +94,9 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除阶段相位信息
      *
-     * @param stageId 【请填写功能名称】主键
+     * @param stageId 阶段相位主键
      * @return 结果
      */
     @Override

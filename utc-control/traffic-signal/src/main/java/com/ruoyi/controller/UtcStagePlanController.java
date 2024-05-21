@@ -23,7 +23,7 @@ import java.util.List;
  * @author ruoyi
  * @date 2024-05-14
  */
-@Api(tags = "阶段配时间方案")
+@Api(tags = "阶段配时方案")
 @RestController
 @RequestMapping("/utcplan/plan")
 public class UtcStagePlanController extends BaseController
@@ -32,7 +32,7 @@ public class UtcStagePlanController extends BaseController
     private IUtcStagePlanService utcStagePlanService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询阶段方案配时列表
      */
     @ApiOperation(value="查询阶段配时间方案列表")
     @PreAuthorize("@ss.hasPermi('system:plan:list')")
@@ -44,19 +44,19 @@ public class UtcStagePlanController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出阶段方案配时列表
      */
     @PreAuthorize("@ss.hasPermi('system:plan:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "阶段方案配时", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, UtcStagePlan utcStagePlan) {
         List<UtcStagePlan> list = utcStagePlanService.selectUtcStagePlanList(utcStagePlan);
         ExcelUtil<UtcStagePlan> util = new ExcelUtil<UtcStagePlan>(UtcStagePlan.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "阶段方案配时数据");
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取阶段方案配时详细信息
      */
     @ApiOperation(value="获取阶段配时间方案详细信息")
     @PreAuthorize("@ss.hasPermi('system:plan:query')")
@@ -66,11 +66,11 @@ public class UtcStagePlanController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增阶段方案配时
      */
     @ApiOperation(value="新增阶段配时间方案")
     @PreAuthorize("@ss.hasPermi('system:plan:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "阶段方案配时", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody UtcStagePlan utcStagePlan) {
         utcStagePlan.setCreateBy(getUsername());
@@ -78,11 +78,11 @@ public class UtcStagePlanController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改阶段方案配时
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改阶段方案配时")
     @PreAuthorize("@ss.hasPermi('system:plan:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "阶段方案配时", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcStagePlan utcStagePlan) {
         utcStagePlan.setUpdateBy(getUsername());
@@ -90,11 +90,24 @@ public class UtcStagePlanController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 根据阶段配时方案id和阶段id删除阶段方案配时数据
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="根据阶段配时方案id和阶段id删除阶段方案配时数据")
     @PreAuthorize("@ss.hasPermi('system:plan:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "阶段方案配时", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody UtcStagePlan utcStagePlan){
+        Long stageplanId = utcStagePlan.getStagePlanId();
+        Long stageId = utcStagePlan.getStageId();
+        return toAjax(utcStagePlanService.deleteUtcStagePlanByStageplanIdAndStageId(stageplanId,stageId));
+    }
+
+    /**
+     * 删除阶段方案配时
+     */
+    @ApiOperation(value="删除阶段方案配时")
+    @PreAuthorize("@ss.hasPermi('system:plan:remove')")
+    @Log(title = "阶段方案配时", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{stageplanIds}")
     public AjaxResult remove(@PathVariable Long[] stageplanIds) {
         return toAjax(utcStagePlanService.deleteUtcStagePlanByStageplanIds(stageplanIds));

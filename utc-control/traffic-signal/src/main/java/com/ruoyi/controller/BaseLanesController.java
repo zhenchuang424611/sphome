@@ -24,7 +24,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 车道Controller
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -38,7 +38,7 @@ public class BaseLanesController extends BaseController
     private IBaseLanesService baseLanesService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询车道列表
      */
     @ApiOperation(value="查询车道列表")
     @PreAuthorize("@ss.hasPermi('system:lanes:list')")
@@ -51,7 +51,7 @@ public class BaseLanesController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出车道列表
      */
     @PreAuthorize("@ss.hasPermi('system:lanes:export')")
     @Log(title = "车道", businessType = BusinessType.EXPORT)
@@ -60,11 +60,11 @@ public class BaseLanesController extends BaseController
     {
         List<BaseLanes> list = baseLanesService.selectBaseLanesList(baseLanes);
         ExcelUtil<BaseLanes> util = new ExcelUtil<BaseLanes>(BaseLanes.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "车道数据");
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取车道详细信息
      */
     @ApiOperation(value="获取车道详细信息")
     @PreAuthorize("@ss.hasPermi('system:lanes:query')")
@@ -75,7 +75,7 @@ public class BaseLanesController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增车道
      */
     @ApiOperation(value="新增车道")
     @PreAuthorize("@ss.hasPermi('system:lanes:add')")
@@ -88,7 +88,7 @@ public class BaseLanesController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改车道
      */
     @ApiOperation(value="修改车道")
     @PreAuthorize("@ss.hasPermi('system:lanes:edit')")
@@ -113,7 +113,7 @@ public class BaseLanesController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 删除车道
      */
     @ApiOperation(value="删除车道")
     @PreAuthorize("@ss.hasPermi('system:lanes:remove')")

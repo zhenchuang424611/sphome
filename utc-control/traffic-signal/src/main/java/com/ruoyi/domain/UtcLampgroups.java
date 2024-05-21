@@ -9,12 +9,12 @@ import io.swagger.annotations.ApiModelProperty;
 import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
- * 【请填写功能名称】对象 utc_lampgroups
+ * 灯组对象 utc_lampgroups
  *
  * @author ruoyi
  * @date 2024-05-20
  */
-@ApiModel(value="【请填写功能名称】")
+@ApiModel(value="灯组")
 public class UtcLampgroups extends BaseEntity
 {
     private static final long serialVersionUID = 1L;

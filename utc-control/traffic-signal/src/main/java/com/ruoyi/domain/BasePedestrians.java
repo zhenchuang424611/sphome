@@ -8,12 +8,12 @@ import io.swagger.annotations.ApiModelProperty;
 import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
- * 【请填写功能名称】对象 base_pedestrians
+ * 人行道对象 base_pedestrians
  *
  * @author ruoyi
  * @date 2024-05-20
  */
-@ApiModel(value="【请填写功能名称】")
+@ApiModel(value="人行道")
 public class BasePedestrians extends BaseEntity
 {
     private static final long serialVersionUID = 1L;

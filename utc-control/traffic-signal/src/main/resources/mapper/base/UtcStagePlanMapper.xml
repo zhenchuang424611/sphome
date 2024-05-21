@@ -85,4 +85,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{stagePlanId}
         </foreach>
     </delete>
+
+    <delete id="deleteUtcStagePlanByStageplanIdAndStageId" parameterType="java.util.Map">
+        delete from utc_stage_plan
+               where STAGEPLAN_ID = #{stagePlanId}
+                 and STAGE_ID = #{stageId}
+    </delete>
 </mapper>

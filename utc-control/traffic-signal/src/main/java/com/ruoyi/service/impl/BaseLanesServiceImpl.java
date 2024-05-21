@@ -9,7 +9,7 @@ import com.ruoyi.domain.BaseLanes;
 import com.ruoyi.service.IBaseLanesService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 车道Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -21,10 +21,10 @@ public class BaseLanesServiceImpl implements IBaseLanesService
     private BaseLanesMapper baseLanesMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询车道
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 车道主键
+     * @return 车道
      */
     @Override
     public BaseLanes selectBaseLanesByID(Long ID)
@@ -33,10 +33,10 @@ public class BaseLanesServiceImpl implements IBaseLanesService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询车道列表
      *
-     * @param baseLanes 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param baseLanes 车道
+     * @return 车道
      */
     @Override
     public List<BaseLanes> selectBaseLanesList(BaseLanes baseLanes)
@@ -45,9 +45,9 @@ public class BaseLanesServiceImpl implements IBaseLanesService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增车道
      *
-     * @param baseLanes 【请填写功能名称】
+     * @param baseLanes 车道
      * @return 结果
      */
     @Override
@@ -57,9 +57,9 @@ public class BaseLanesServiceImpl implements IBaseLanesService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改车道
      *
-     * @param baseLanes 【请填写功能名称】
+     * @param baseLanes 车道
      * @return 结果
      */
     @Override
@@ -70,9 +70,9 @@ public class BaseLanesServiceImpl implements IBaseLanesService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除车道
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的车道主键
      * @return 结果
      */
     @Override
@@ -82,9 +82,9 @@ public class BaseLanesServiceImpl implements IBaseLanesService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除车道信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 车道主键
      * @return 结果
      */
     @Override

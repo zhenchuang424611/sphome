@@ -24,12 +24,12 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 相位灯组关系Controller
  *
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("相位灯组关系接口")
 @RestController
 @RequestMapping("/system/phaseLampgroup")
 public class UtcPhaseLampgroupController extends BaseController
@@ -38,9 +38,9 @@ public class UtcPhaseLampgroupController extends BaseController
     private IUtcPhaseLampgroupService utcPhaseLampgroupService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询相位灯组关系列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询相位灯组关系列表")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:list')")
     @GetMapping("/list")
     public TableDataInfo list(UtcPhaseLampgroup utcPhaseLampgroup)
@@ -51,22 +51,22 @@ public class UtcPhaseLampgroupController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出相位灯组关系列表
      */
     @PreAuthorize("@ss.hasPermi('system:lampgroup:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "相位灯组关系", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, UtcPhaseLampgroup utcPhaseLampgroup)
     {
         List<UtcPhaseLampgroup> list = utcPhaseLampgroupService.selectUtcPhaseLampgroupList(utcPhaseLampgroup);
         ExcelUtil<UtcPhaseLampgroup> util = new ExcelUtil<UtcPhaseLampgroup>(UtcPhaseLampgroup.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "相位灯组关系数据");
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取相位灯组关系详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取相位灯组关系详细信息")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:query')")
     @GetMapping(value = "/{lampgroupId}")
     public AjaxResult getInfo(@PathVariable("lampgroupId") Long lampgroupId)
@@ -75,11 +75,11 @@ public class UtcPhaseLampgroupController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增相位灯组关系
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增相位灯组关系")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "相位灯组关系", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody UtcPhaseLampgroup utcPhaseLampgroup)
     {
@@ -88,11 +88,11 @@ public class UtcPhaseLampgroupController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改相位灯组关系
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改相位灯组关系")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "相位灯组关系", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcPhaseLampgroup utcPhaseLampgroup)
     {
@@ -101,11 +101,24 @@ public class UtcPhaseLampgroupController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 根据灯组id和相位id删除相位灯组关系数据
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="根据灯组id和相位id删除相位灯组关系数据")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "相位灯组关系", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody UtcPhaseLampgroup utcPhaseLampgroup){
+        Long lampgroupId = utcPhaseLampgroup.getLampgroupId();
+        Long phaseId = utcPhaseLampgroup.getPhaseId();
+        return toAjax(utcPhaseLampgroupService.deleteUtcPhaseLampgroupByLampgroupIdAndPhaseId(lampgroupId,phaseId));
+    }
+
+    /**
+     * 删除相位灯组关系
+     */
+    @ApiOperation(value="删除相位灯组关系")
+    @PreAuthorize("@ss.hasPermi('system:lampgroup:remove')")
+    @Log(title = "相位灯组关系", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{lampgroupIds}")
     public AjaxResult remove(@PathVariable Long[] lampgroupIds)
     {

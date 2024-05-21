@@ -4,7 +4,7 @@ import java.util.List;
 import com.ruoyi.domain.EmsDets;
 
 /**
- * 【请填写功能名称】Service接口
+ * 检测器Service接口
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -12,49 +12,49 @@ import com.ruoyi.domain.EmsDets;
 public interface IEmsDetsService
 {
     /**
-     * 查询【请填写功能名称】
+     * 查询检测器
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 检测器主键
+     * @return 检测器
      */
     public EmsDets selectEmsDetsByID(Long ID);
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询检测器列表
      *
-     * @param emsDets 【请填写功能名称】
-     * @return 【请填写功能名称】集合
+     * @param emsDets 检测器
+     * @return 检测器集合
      */
     public List<EmsDets> selectEmsDetsList(EmsDets emsDets);
 
     /**
-     * 新增【请填写功能名称】
+     * 新增检测器
      *
-     * @param emsDets 【请填写功能名称】
+     * @param emsDets 检测器
      * @return 结果
      */
     public int insertEmsDets(EmsDets emsDets);
 
     /**
-     * 修改【请填写功能名称】
+     * 修改检测器
      *
-     * @param emsDets 【请填写功能名称】
+     * @param emsDets 检测器
      * @return 结果
      */
     public int updateEmsDets(EmsDets emsDets);
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除检测器
      *
-     * @param IDs 需要删除的【请填写功能名称】主键集合
+     * @param IDs 需要删除的检测器主键集合
      * @return 结果
      */
     public int deleteEmsDetsByIDs(Long[] IDs);
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除检测器信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 检测器主键
      * @return 结果
      */
     public int deleteEmsDetsByID(Long ID);

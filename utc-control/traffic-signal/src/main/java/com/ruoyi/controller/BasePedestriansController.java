@@ -24,7 +24,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 人行道信号灯Controller
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -38,7 +38,7 @@ public class BasePedestriansController extends BaseController
     private IBasePedestriansService basePedestriansService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询人行道信号灯列表
      */
     @ApiOperation(value="查询人行道信号灯列表")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:list')")
@@ -51,7 +51,7 @@ public class BasePedestriansController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出人行道信号灯列表
      */
     @PreAuthorize("@ss.hasPermi('system:pedestrians:export')")
     @Log(title = "人行道信号灯", businessType = BusinessType.EXPORT)
@@ -64,7 +64,7 @@ public class BasePedestriansController extends BaseController
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取人行道信号灯详细信息
      */
     @ApiOperation(value="获取人行道信号灯详细信息")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:query')")
@@ -75,7 +75,7 @@ public class BasePedestriansController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增人行道信号灯
      */
     @ApiOperation(value="新增人行道信号灯")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:add')")
@@ -88,7 +88,7 @@ public class BasePedestriansController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改人行道信号灯
      */
     @ApiOperation(value="修改人行道信号灯")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:edit')")
@@ -113,7 +113,7 @@ public class BasePedestriansController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 删除人行道信号灯
      */
     @ApiOperation(value="删除人行道信号灯")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:remove')")

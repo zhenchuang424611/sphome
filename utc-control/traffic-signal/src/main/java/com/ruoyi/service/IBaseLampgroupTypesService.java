@@ -4,7 +4,7 @@ import java.util.List;
 import com.ruoyi.domain.BaseLampgroupTypes;
 
 /**
- * 【请填写功能名称】Service接口
+ * 灯组类型编码Service接口
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -12,49 +12,49 @@ import com.ruoyi.domain.BaseLampgroupTypes;
 public interface IBaseLampgroupTypesService
 {
     /**
-     * 查询【请填写功能名称】
+     * 查询灯组类型编码
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 灯组类型编码主键
+     * @return 灯组类型编码
      */
     public BaseLampgroupTypes selectBaseLampgroupTypesByID(Long ID);
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询灯组类型编码列表
      *
-     * @param baseLampgroupTypes 【请填写功能名称】
-     * @return 【请填写功能名称】集合
+     * @param baseLampgroupTypes 灯组类型编码
+     * @return 灯组类型编码集合
      */
     public List<BaseLampgroupTypes> selectBaseLampgroupTypesList(BaseLampgroupTypes baseLampgroupTypes);
 
     /**
-     * 新增【请填写功能名称】
+     * 新增灯组类型编码
      *
-     * @param baseLampgroupTypes 【请填写功能名称】
+     * @param baseLampgroupTypes 灯组类型编码
      * @return 结果
      */
     public int insertBaseLampgroupTypes(BaseLampgroupTypes baseLampgroupTypes);
 
     /**
-     * 修改【请填写功能名称】
+     * 修改灯组类型编码
      *
-     * @param baseLampgroupTypes 【请填写功能名称】
+     * @param baseLampgroupTypes 灯组类型编码
      * @return 结果
      */
     public int updateBaseLampgroupTypes(BaseLampgroupTypes baseLampgroupTypes);
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除灯组类型编码
      *
-     * @param IDs 需要删除的【请填写功能名称】主键集合
+     * @param IDs 需要删除的灯组类型编码主键集合
      * @return 结果
      */
     public int deleteBaseLampgroupTypesByIDs(Long[] IDs);
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除灯组类型编码信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 灯组类型编码主键
      * @return 结果
      */
     public int deleteBaseLampgroupTypesByID(Long ID);

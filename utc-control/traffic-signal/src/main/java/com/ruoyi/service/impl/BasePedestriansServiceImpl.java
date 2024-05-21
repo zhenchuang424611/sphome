@@ -9,7 +9,7 @@ import com.ruoyi.domain.BasePedestrians;
 import com.ruoyi.service.IBasePedestriansService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 人行道Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -21,10 +21,10 @@ public class BasePedestriansServiceImpl implements IBasePedestriansService
     private BasePedestriansMapper basePedestriansMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询人行道
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 人行道主键
+     * @return 人行道
      */
     @Override
     public BasePedestrians selectBasePedestriansByID(Long ID)
@@ -33,10 +33,10 @@ public class BasePedestriansServiceImpl implements IBasePedestriansService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询人行道列表
      *
-     * @param basePedestrians 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param basePedestrians 人行道
+     * @return 人行道
      */
     @Override
     public List<BasePedestrians> selectBasePedestriansList(BasePedestrians basePedestrians)
@@ -45,9 +45,9 @@ public class BasePedestriansServiceImpl implements IBasePedestriansService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增人行道
      *
-     * @param basePedestrians 【请填写功能名称】
+     * @param basePedestrians 人行道
      * @return 结果
      */
     @Override
@@ -57,9 +57,9 @@ public class BasePedestriansServiceImpl implements IBasePedestriansService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改人行道
      *
-     * @param basePedestrians 【请填写功能名称】
+     * @param basePedestrians 人行道
      * @return 结果
      */
     @Override
@@ -70,9 +70,9 @@ public class BasePedestriansServiceImpl implements IBasePedestriansService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除人行道
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的人行道主键
      * @return 结果
      */
     @Override
@@ -82,9 +82,9 @@ public class BasePedestriansServiceImpl implements IBasePedestriansService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除人行道信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 人行道主键
      * @return 结果
      */
     @Override

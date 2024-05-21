@@ -24,7 +24,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 灯组类型Controller
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -38,7 +38,7 @@ public class BaseLampgroupTypesController extends BaseController
     private IBaseLampgroupTypesService baseLampgroupTypesService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询灯组类型列表
      */
     @ApiOperation(value="查询灯组类型列表")
     @PreAuthorize("@ss.hasPermi('system:types:list')")
@@ -51,7 +51,7 @@ public class BaseLampgroupTypesController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出灯组类型列表
      */
     @PreAuthorize("@ss.hasPermi('system:types:export')")
     @Log(title = "灯组类型", businessType = BusinessType.EXPORT)
@@ -60,11 +60,11 @@ public class BaseLampgroupTypesController extends BaseController
     {
         List<BaseLampgroupTypes> list = baseLampgroupTypesService.selectBaseLampgroupTypesList(baseLampgroupTypes);
         ExcelUtil<BaseLampgroupTypes> util = new ExcelUtil<BaseLampgroupTypes>(BaseLampgroupTypes.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "灯组类型数据");
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取灯组类型详细信息
      */
     @ApiOperation(value="获取灯组类型详细信息")
     @PreAuthorize("@ss.hasPermi('system:types:query')")
@@ -75,7 +75,7 @@ public class BaseLampgroupTypesController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增灯组类型
      */
     @ApiOperation(value="新增灯组类型")
     @PreAuthorize("@ss.hasPermi('system:types:add')")
@@ -88,7 +88,7 @@ public class BaseLampgroupTypesController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改灯组类型
      */
     @ApiOperation(value="修改灯组类型")
     @PreAuthorize("@ss.hasPermi('system:types:edit')")
@@ -113,7 +113,7 @@ public class BaseLampgroupTypesController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 删除灯组类型
      */
     @ApiOperation(value="删除灯组类型")
     @PreAuthorize("@ss.hasPermi('system:types:remove')")

@@ -9,7 +9,7 @@ import com.ruoyi.domain.UtcLampgroups;
 import com.ruoyi.service.IUtcLampgroupsService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 信号灯组Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -21,10 +21,10 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     private UtcLampgroupsMapper utcLampgroupsMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询信号灯组
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 信号灯组主键
+     * @return 信号灯组
      */
     @Override
     public UtcLampgroups selectUtcLampgroupsByID(Long ID)
@@ -33,10 +33,10 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询信号灯组列表
      *
-     * @param utcLampgroups 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param utcLampgroups 信号灯组
+     * @return 信号灯组
      */
     @Override
     public List<UtcLampgroups> selectUtcLampgroupsList(UtcLampgroups utcLampgroups)
@@ -45,9 +45,9 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增信号灯组
      *
-     * @param utcLampgroups 【请填写功能名称】
+     * @param utcLampgroups 信号灯组
      * @return 结果
      */
     @Override
@@ -57,9 +57,9 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改信号灯组
      *
-     * @param utcLampgroups 【请填写功能名称】
+     * @param utcLampgroups 信号灯组
      * @return 结果
      */
     @Override
@@ -70,9 +70,9 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除信号灯组
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的信号灯组主键
      * @return 结果
      */
     @Override
@@ -82,9 +82,9 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除信号灯组信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 信号灯组主键
      * @return 结果
      */
     @Override

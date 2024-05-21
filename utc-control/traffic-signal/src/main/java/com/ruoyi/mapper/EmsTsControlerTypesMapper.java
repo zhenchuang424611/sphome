@@ -4,7 +4,7 @@ import java.util.List;
 import com.ruoyi.domain.EmsTsControlerTypes;
 
 /**
- * 【请填写功能名称】Mapper接口
+ * 信号机类型编码Mapper接口
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -12,47 +12,47 @@ import com.ruoyi.domain.EmsTsControlerTypes;
 public interface EmsTsControlerTypesMapper
 {
     /**
-     * 查询【请填写功能名称】
+     * 查询信号机类型编码
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 信号机类型编码主键
+     * @return 信号机类型编码
      */
     public EmsTsControlerTypes selectEmsTsControlerTypesByID(Long ID);
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询信号机类型编码列表
      *
-     * @param emsTsControlerTypes 【请填写功能名称】
-     * @return 【请填写功能名称】集合
+     * @param emsTsControlerTypes 信号机类型编码
+     * @return 信号机类型编码集合
      */
     public List<EmsTsControlerTypes> selectEmsTsControlerTypesList(EmsTsControlerTypes emsTsControlerTypes);
 
     /**
-     * 新增【请填写功能名称】
+     * 新增信号机类型编码
      *
-     * @param emsTsControlerTypes 【请填写功能名称】
+     * @param emsTsControlerTypes 信号机类型编码
      * @return 结果
      */
     public int insertEmsTsControlerTypes(EmsTsControlerTypes emsTsControlerTypes);
 
     /**
-     * 修改【请填写功能名称】
+     * 修改信号机类型编码
      *
-     * @param emsTsControlerTypes 【请填写功能名称】
+     * @param emsTsControlerTypes 信号机类型编码
      * @return 结果
      */
     public int updateEmsTsControlerTypes(EmsTsControlerTypes emsTsControlerTypes);
 
     /**
-     * 删除【请填写功能名称】
+     * 删除信号机类型编码
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 信号机类型编码主键
      * @return 结果
      */
     public int deleteEmsTsControlerTypesByID(Long ID);
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除信号机类型编码
      *
      * @param IDs 需要删除的数据主键集合
      * @return 结果

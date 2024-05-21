@@ -8,12 +8,12 @@ import io.swagger.annotations.ApiModelProperty;
 import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
- * 【请填写功能名称】对象 ems_ts_controlers
+ * 信号机对象 ems_ts_controlers
  *
  * @author ruoyi
  * @date 2024-05-20
  */
-@ApiModel(value="【请填写功能名称】")
+@ApiModel(value="信号机")
 public class EmsTsControlers extends BaseEntity
 {
     private static final long serialVersionUID = 1L;

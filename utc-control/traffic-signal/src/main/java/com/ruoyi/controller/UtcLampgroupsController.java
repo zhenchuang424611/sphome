@@ -24,12 +24,12 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 信号灯组Controller
  *
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("信号灯组参数接口")
 @RestController
 @RequestMapping("/system/lampgroups")
 public class UtcLampgroupsController extends BaseController
@@ -38,9 +38,9 @@ public class UtcLampgroupsController extends BaseController
     private IUtcLampgroupsService utcLampgroupsService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询信号灯组列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询信号灯组参数列表")
     @PreAuthorize("@ss.hasPermi('system:lampgroups:list')")
     @GetMapping("/list")
     public TableDataInfo list(UtcLampgroups utcLampgroups)
@@ -51,22 +51,22 @@ public class UtcLampgroupsController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出信号灯组列表
      */
     @PreAuthorize("@ss.hasPermi('system:lampgroups:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "信号灯组参数", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, UtcLampgroups utcLampgroups)
     {
         List<UtcLampgroups> list = utcLampgroupsService.selectUtcLampgroupsList(utcLampgroups);
         ExcelUtil<UtcLampgroups> util = new ExcelUtil<UtcLampgroups>(UtcLampgroups.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "信号灯组参数数据");
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取信号灯组详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取信号灯组参数详细信息")
     @PreAuthorize("@ss.hasPermi('system:lampgroups:query')")
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
@@ -75,11 +75,11 @@ public class UtcLampgroupsController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增信号灯组
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增信号灯组参数")
     @PreAuthorize("@ss.hasPermi('system:lampgroups:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "信号灯组参数", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody UtcLampgroups utcLampgroups)
     {
@@ -88,11 +88,11 @@ public class UtcLampgroupsController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改信号灯组
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改信号灯组参数")
     @PreAuthorize("@ss.hasPermi('system:lampgroups:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "信号灯组参数", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcLampgroups utcLampgroups)
     {
@@ -101,11 +101,23 @@ public class UtcLampgroupsController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 根据id删除信号灯组参数
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="根据id删除信号灯组参数")
     @PreAuthorize("@ss.hasPermi('system:lampgroups:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "信号灯组参数", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody UtcLampgroups utcLampgroups){
+        Long id = utcLampgroups.getId();
+        return toAjax(utcLampgroupsService.deleteUtcLampgroupsByID(id));
+    }
+
+    /**
+     * 删除信号灯组
+     */
+    @ApiOperation(value="删除信号灯组参数")
+    @PreAuthorize("@ss.hasPermi('system:lampgroups:remove')")
+    @Log(title = "信号灯组参数", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs)
     {

@@ -24,7 +24,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 信号机制造商Controller
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -38,7 +38,7 @@ public class EmsInfoController extends BaseController
     private IEmsInfoService emsInfoService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询信号机制造商列表
      */
     @ApiOperation(value="查询信号机制造商列表")
     @PreAuthorize("@ss.hasPermi('system:info:list')")
@@ -51,7 +51,7 @@ public class EmsInfoController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出信号机制造商列表
      */
     @PreAuthorize("@ss.hasPermi('system:info:export')")
     @Log(title = "信号机制造商", businessType = BusinessType.EXPORT)
@@ -64,7 +64,7 @@ public class EmsInfoController extends BaseController
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取信号机制造商详细信息
      */
     @ApiOperation(value="获取信号机制造商详细信息")
     @PreAuthorize("@ss.hasPermi('system:info:query')")
@@ -75,7 +75,7 @@ public class EmsInfoController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增信号机制造商
      */
     @ApiOperation(value="新增信号机制造商")
     @PreAuthorize("@ss.hasPermi('system:info:add')")
@@ -88,7 +88,7 @@ public class EmsInfoController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改信号机制造商
      */
     @ApiOperation(value="修改信号机制造商")
     @PreAuthorize("@ss.hasPermi('system:info:edit')")
@@ -113,7 +113,7 @@ public class EmsInfoController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 删除信号机制造商
      */
     @ApiOperation(value="删除信号机制造商")
     @PreAuthorize("@ss.hasPermi('system:info:remove')")

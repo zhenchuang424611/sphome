@@ -8,12 +8,12 @@ import io.swagger.annotations.ApiModelProperty;
 import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
- * 【请填写功能名称】对象 utc_schedul_plan
+ * 调度计划对象 utc_schedul_plan
  *
  * @author ruoyi
  * @date 2024-05-20
  */
-@ApiModel(value="【请填写功能名称】")
+@ApiModel(value="调度计划")
 public class UtcSchedulPlan extends BaseEntity
 {
     private static final long serialVersionUID = 1L;

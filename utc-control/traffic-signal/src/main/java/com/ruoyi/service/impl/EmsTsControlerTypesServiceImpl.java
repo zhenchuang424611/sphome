@@ -8,7 +8,7 @@ import com.ruoyi.domain.EmsTsControlerTypes;
 import com.ruoyi.service.IEmsTsControlerTypesService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 信号机类型编码Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -20,10 +20,10 @@ public class EmsTsControlerTypesServiceImpl implements IEmsTsControlerTypesServi
     private EmsTsControlerTypesMapper emsTsControlerTypesMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询信号机类型编码
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 信号机类型编码主键
+     * @return 信号机类型编码
      */
     @Override
     public EmsTsControlerTypes selectEmsTsControlerTypesByID(Long ID)
@@ -32,10 +32,10 @@ public class EmsTsControlerTypesServiceImpl implements IEmsTsControlerTypesServi
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询信号机类型编码列表
      *
-     * @param emsTsControlerTypes 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param emsTsControlerTypes 信号机类型编码
+     * @return 信号机类型编码
      */
     @Override
     public List<EmsTsControlerTypes> selectEmsTsControlerTypesList(EmsTsControlerTypes emsTsControlerTypes)
@@ -44,9 +44,9 @@ public class EmsTsControlerTypesServiceImpl implements IEmsTsControlerTypesServi
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增信号机类型编码
      *
-     * @param emsTsControlerTypes 【请填写功能名称】
+     * @param emsTsControlerTypes 信号机类型编码
      * @return 结果
      */
     @Override
@@ -56,9 +56,9 @@ public class EmsTsControlerTypesServiceImpl implements IEmsTsControlerTypesServi
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改信号机类型编码
      *
-     * @param emsTsControlerTypes 【请填写功能名称】
+     * @param emsTsControlerTypes 信号机类型编码
      * @return 结果
      */
     @Override
@@ -68,9 +68,9 @@ public class EmsTsControlerTypesServiceImpl implements IEmsTsControlerTypesServi
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除信号机类型编码
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的信号机类型编码主键
      * @return 结果
      */
     @Override
@@ -80,9 +80,9 @@ public class EmsTsControlerTypesServiceImpl implements IEmsTsControlerTypesServi
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除信号机类型编码信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 信号机类型编码主键
      * @return 结果
      */
     @Override

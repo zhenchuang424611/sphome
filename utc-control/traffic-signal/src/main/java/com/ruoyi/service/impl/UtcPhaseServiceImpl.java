@@ -9,7 +9,7 @@ import com.ruoyi.domain.UtcPhase;
 import com.ruoyi.service.IUtcPhaseService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 相位Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-15
@@ -21,10 +21,10 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
     private UtcPhaseMapper utcPhaseMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询相位
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 相位主键
+     * @return 相位
      */
     @Override
     public UtcPhase selectUtcPhaseByID(Long ID)
@@ -43,10 +43,10 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询相位列表
      *
-     * @param utcPhase 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param utcPhase 相位
+     * @return 相位
      */
     @Override
     public List<UtcPhase> selectUtcPhaseList(UtcPhase utcPhase)
@@ -55,9 +55,9 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增相位
      *
-     * @param utcPhase 【请填写功能名称】
+     * @param utcPhase 相位
      * @return 结果
      */
     @Override
@@ -67,9 +67,9 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改相位
      *
-     * @param utcPhase 【请填写功能名称】
+     * @param utcPhase 相位
      * @return 结果
      */
     @Override
@@ -80,9 +80,9 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除相位
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的相位主键
      * @return 结果
      */
     @Override
@@ -92,9 +92,9 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除相位信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 相位主键
      * @return 结果
      */
     @Override

@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 import java.util.List;
 
 /**
- * 【请填写功能名称】对象 utc_phase
+ * 相位对象 utc_phase
  *
  * @author ruoyi
  * @date 2024-05-15

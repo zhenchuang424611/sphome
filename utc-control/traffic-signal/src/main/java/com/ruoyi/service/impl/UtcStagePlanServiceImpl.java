@@ -7,11 +7,13 @@ import com.ruoyi.service.IUtcStagePlanService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
- * 【请填写功能名称】Service业务层处理
- * 
+ * 阶段方案配时Service业务层处理
+ *
  * @author ruoyi
  * @date 2024-05-14
  */
@@ -22,10 +24,10 @@ public class UtcStagePlanServiceImpl implements IUtcStagePlanService
     private UtcStagePlanMapper utcStagePlanMapper;
 
     /**
-     * 查询【请填写功能名称】
-     * 
-     * @param stageplanId 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * 查询阶段方案配时
+     *
+     * @param stageplanId 阶段方案配时主键
+     * @return 阶段方案配时
      */
     @Override
     public UtcStagePlan selectUtcStagePlanByStageplanId(Long stageplanId)
@@ -34,10 +36,10 @@ public class UtcStagePlanServiceImpl implements IUtcStagePlanService
     }
 
     /**
-     * 查询【请填写功能名称】列表
-     * 
-     * @param utcStagePlan 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * 查询阶段方案配时列表
+     *
+     * @param utcStagePlan 阶段方案配时
+     * @return 阶段方案配时
      */
     @Override
     public List<UtcStagePlan> selectUtcStagePlanList(UtcStagePlan utcStagePlan)
@@ -46,9 +48,9 @@ public class UtcStagePlanServiceImpl implements IUtcStagePlanService
     }
 
     /**
-     * 新增【请填写功能名称】
-     * 
-     * @param utcStagePlan 【请填写功能名称】
+     * 新增阶段方案配时
+     *
+     * @param utcStagePlan 阶段方案配时
      * @return 结果
      */
     @Override
@@ -58,9 +60,9 @@ public class UtcStagePlanServiceImpl implements IUtcStagePlanService
     }
 
     /**
-     * 修改【请填写功能名称】
-     * 
-     * @param utcStagePlan 【请填写功能名称】
+     * 修改阶段方案配时
+     *
+     * @param utcStagePlan 阶段方案配时
      * @return 结果
      */
     @Override
@@ -70,9 +72,9 @@ public class UtcStagePlanServiceImpl implements IUtcStagePlanService
     }
 
     /**
-     * 批量删除【请填写功能名称】
-     * 
-     * @param stageplanIds 需要删除的【请填写功能名称】主键
+     * 批量删除阶段方案配时
+     *
+     * @param stageplanIds 需要删除的阶段方案配时主键
      * @return 结果
      */
     @Override
@@ -82,14 +84,24 @@ public class UtcStagePlanServiceImpl implements IUtcStagePlanService
     }
 
     /**
-     * 删除【请填写功能名称】信息
-     * 
-     * @param stageplanId 【请填写功能名称】主键
+     * 删除阶段方案配时信息
+     *
+     * @param stageplanId 阶段方案配时主键
      * @return 结果
      */
     @Override
     public int deleteUtcStagePlanByStageplanId(Long stageplanId)
     {
         return utcStagePlanMapper.deleteUtcStagePlanByStageplanId(stageplanId);
+    }
+
+    /**
+     * 根据阶段配时方案id和阶段id删除阶段方案配时数据
+     */
+    public int deleteUtcStagePlanByStageplanIdAndStageId(Long stageplanId,Long stageId){
+        Map<String, Long> params = new HashMap<>();
+        params.put("stageplanId",stageplanId);
+        params.put("stageId",stageId);
+        return utcStagePlanMapper.deleteUtcStagePlanByStageplanIdAndStageId(params);
     }
 }

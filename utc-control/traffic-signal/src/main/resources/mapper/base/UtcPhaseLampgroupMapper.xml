@@ -64,4 +64,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{lampgroupId}
         </foreach>
     </delete>
+
+    <delete id="deleteUtcPhaseLampgroupByLampgroupIdAndPhaseId" parameterType="java.util.Map">
+        delete from utc_phase_lampgroup
+        where LAMPGROUP_ID = #{lampgroupId}
+        and PHASE_ID = #{phaseId}
+    </delete>
 </mapper>

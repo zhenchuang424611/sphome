@@ -24,12 +24,12 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 阶段信息Controller
  *
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("阶段参数接口")
 @RestController
 @RequestMapping("/system/stage")
 public class UtcStageController extends BaseController
@@ -38,9 +38,9 @@ public class UtcStageController extends BaseController
     private IUtcStageService utcStageService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询阶段信息列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询阶段参数接口列表")
     @PreAuthorize("@ss.hasPermi('system:stage:list')")
     @GetMapping("/list")
     public TableDataInfo list(UtcStage utcStage)
@@ -51,22 +51,22 @@ public class UtcStageController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出阶段信息列表
      */
     @PreAuthorize("@ss.hasPermi('system:stage:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "阶段参数接口", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, UtcStage utcStage)
     {
         List<UtcStage> list = utcStageService.selectUtcStageList(utcStage);
         ExcelUtil<UtcStage> util = new ExcelUtil<UtcStage>(UtcStage.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "阶段参数接口数据");
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取阶段信息详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取阶段参数接口详细信息")
     @PreAuthorize("@ss.hasPermi('system:stage:query')")
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
@@ -75,24 +75,25 @@ public class UtcStageController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增阶段信息
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增阶段参数接口")
     @PreAuthorize("@ss.hasPermi('system:stage:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "阶段信息", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody UtcStage utcStage)
     {
         utcStage.setCreateBy(getUsername());
-        return toAjax(utcStageService.insertUtcStage(utcStage));
+        utcStageService.insertUtcStage(utcStage);
+        return toAjax(Math.toIntExact(utcStage.getId()));
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改阶段信息
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改阶段参数接口")
     @PreAuthorize("@ss.hasPermi('system:stage:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "阶段信息", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcStage utcStage)
     {
@@ -113,11 +114,11 @@ public class UtcStageController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 删除阶段信息
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="删除阶段参数接口")
     @PreAuthorize("@ss.hasPermi('system:stage:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "阶段信息", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs)
     {

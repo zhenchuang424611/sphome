@@ -8,12 +8,12 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 /**
- * 【请填写功能名称】对象 utc_stage_plan
+ * 阶段方案配时对象 utc_stage_plan
  *
  * @author ruoyi
  * @date 2024-05-14
  */
-@ApiModel(value="【请填写功能名称】")
+@ApiModel(value="阶段方案配时")
 public class UtcStagePlan extends BaseEntity
 {
     private static final long serialVersionUID = 1L;

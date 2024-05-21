@@ -8,7 +8,7 @@ import com.ruoyi.domain.UtcSchedulPlan;
 import com.ruoyi.service.IUtcSchedulPlanService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 调度计划Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -20,10 +20,10 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     private UtcSchedulPlanMapper utcSchedulPlanMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询调度计划
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 调度计划主键
+     * @return 调度计划
      */
     @Override
     public UtcSchedulPlan selectUtcSchedulPlanByID(Long ID)
@@ -32,10 +32,10 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询调度计划列表
      *
-     * @param utcSchedulPlan 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param utcSchedulPlan 调度计划
+     * @return 调度计划
      */
     @Override
     public List<UtcSchedulPlan> selectUtcSchedulPlanList(UtcSchedulPlan utcSchedulPlan)
@@ -44,9 +44,9 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增调度计划
      *
-     * @param utcSchedulPlan 【请填写功能名称】
+     * @param utcSchedulPlan 调度计划
      * @return 结果
      */
     @Override
@@ -56,9 +56,9 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改调度计划
      *
-     * @param utcSchedulPlan 【请填写功能名称】
+     * @param utcSchedulPlan 调度计划
      * @return 结果
      */
     @Override
@@ -68,9 +68,9 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除调度计划
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的调度计划主键
      * @return 结果
      */
     @Override
@@ -80,9 +80,9 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除调度计划信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 调度计划主键
      * @return 结果
      */
     @Override

@@ -4,7 +4,7 @@ import java.util.List;
 import com.ruoyi.domain.UtcPlan;
 
 /**
- * 【请填写功能名称】Service接口
+ * 配时方案Service接口
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -12,49 +12,49 @@ import com.ruoyi.domain.UtcPlan;
 public interface IUtcPlanService
 {
     /**
-     * 查询【请填写功能名称】
+     * 查询配时方案
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 配时方案主键
+     * @return 配时方案
      */
     public UtcPlan selectUtcPlanByID(Long ID);
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询配时方案列表
      *
-     * @param utcPlan 【请填写功能名称】
-     * @return 【请填写功能名称】集合
+     * @param utcPlan 配时方案
+     * @return 配时方案集合
      */
     public List<UtcPlan> selectUtcPlanList(UtcPlan utcPlan);
 
     /**
-     * 新增【请填写功能名称】
+     * 新增配时方案
      *
-     * @param utcPlan 【请填写功能名称】
+     * @param utcPlan 配时方案
      * @return 结果
      */
     public int insertUtcPlan(UtcPlan utcPlan);
 
     /**
-     * 修改【请填写功能名称】
+     * 修改配时方案
      *
-     * @param utcPlan 【请填写功能名称】
+     * @param utcPlan 配时方案
      * @return 结果
      */
     public int updateUtcPlan(UtcPlan utcPlan);
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除配时方案
      *
-     * @param IDs 需要删除的【请填写功能名称】主键集合
+     * @param IDs 需要删除的配时方案主键集合
      * @return 结果
      */
     public int deleteUtcPlanByIDs(Long[] IDs);
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除配时方案信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 配时方案主键
      * @return 结果
      */
     public int deleteUtcPlanByID(Long ID);

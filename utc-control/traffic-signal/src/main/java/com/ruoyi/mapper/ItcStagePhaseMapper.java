@@ -8,7 +8,7 @@ import io.lettuce.core.dynamic.annotation.Param;
 import org.springframework.security.core.parameters.P;
 
 /**
- * 【请填写功能名称】Mapper接口
+ * 阶段相位Mapper接口
  *
  * @author ruoyi
  * @date 2024-05-15
@@ -16,25 +16,25 @@ import org.springframework.security.core.parameters.P;
 public interface ItcStagePhaseMapper
 {
     /**
-     * 查询【请填写功能名称】
+     * 查询阶段相位
      *
-     * @param stageId 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param stageId 阶段相位主键
+     * @return 阶段相位
      */
     public ItcStagePhase selectItcStagePhaseByStageId(Long stageId);
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询阶段相位列表
      *
-     * @param itcStagePhase 【请填写功能名称】
-     * @return 【请填写功能名称】集合
+     * @param itcStagePhase 阶段相位
+     * @return 阶段相位集合
      */
     public List<ItcStagePhase> selectItcStagePhaseList(ItcStagePhase itcStagePhase);
 
     /**
-     * 新增【请填写功能名称】
+     * 新增阶段相位
      *
-     * @param itcStagePhase 【请填写功能名称】
+     * @param itcStagePhase 阶段相位
      * @return 结果
      */
     public int insertItcStagePhase(ItcStagePhase itcStagePhase);
@@ -48,23 +48,23 @@ public interface ItcStagePhaseMapper
     public List<ItcStagePhase> selectItcStagePhaseListByCrossId(String crossId);
 
     /**
-     * 修改【请填写功能名称】
+     * 修改阶段相位
      *
-     * @param itcStagePhase 【请填写功能名称】
+     * @param itcStagePhase 阶段相位
      * @return 结果
      */
     public int updateItcStagePhase(ItcStagePhase itcStagePhase);
 
     /**
-     * 删除【请填写功能名称】
+     * 删除阶段相位
      *
-     * @param stageId 【请填写功能名称】主键
+     * @param stageId 阶段相位主键
      * @return 结果
      */
     public int deleteItcStagePhaseByStageId(Long stageId);
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除阶段相位
      *
      * @param stageIds 需要删除的数据主键集合
      * @return 结果

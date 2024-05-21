@@ -9,7 +9,7 @@ import com.ruoyi.domain.UtcStage;
 import com.ruoyi.service.IUtcStageService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 阶段Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -21,10 +21,10 @@ public class UtcStageServiceImpl implements IUtcStageService
     private UtcStageMapper utcStageMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询阶段
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 阶段主键
+     * @return 阶段
      */
     @Override
     public UtcStage selectUtcStageByID(Long ID)
@@ -33,10 +33,10 @@ public class UtcStageServiceImpl implements IUtcStageService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询阶段列表
      *
-     * @param utcStage 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param utcStage 阶段
+     * @return 阶段
      */
     @Override
     public List<UtcStage> selectUtcStageList(UtcStage utcStage)
@@ -45,9 +45,9 @@ public class UtcStageServiceImpl implements IUtcStageService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增阶段
      *
-     * @param utcStage 【请填写功能名称】
+     * @param utcStage 阶段
      * @return 结果
      */
     @Override
@@ -57,9 +57,9 @@ public class UtcStageServiceImpl implements IUtcStageService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改阶段
      *
-     * @param utcStage 【请填写功能名称】
+     * @param utcStage 阶段
      * @return 结果
      */
     @Override
@@ -70,9 +70,9 @@ public class UtcStageServiceImpl implements IUtcStageService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除阶段
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的阶段主键
      * @return 结果
      */
     @Override
@@ -82,9 +82,9 @@ public class UtcStageServiceImpl implements IUtcStageService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除阶段信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 阶段主键
      * @return 结果
      */
     @Override

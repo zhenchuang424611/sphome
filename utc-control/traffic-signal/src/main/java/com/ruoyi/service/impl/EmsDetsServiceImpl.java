@@ -9,7 +9,7 @@ import com.ruoyi.domain.EmsDets;
 import com.ruoyi.service.IEmsDetsService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 检测器Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -21,10 +21,10 @@ public class EmsDetsServiceImpl implements IEmsDetsService
     private EmsDetsMapper emsDetsMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询检测器
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 检测器主键
+     * @return 检测器
      */
     @Override
     public EmsDets selectEmsDetsByID(Long ID)
@@ -33,10 +33,10 @@ public class EmsDetsServiceImpl implements IEmsDetsService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询检测器列表
      *
-     * @param emsDets 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param emsDets 检测器
+     * @return 检测器
      */
     @Override
     public List<EmsDets> selectEmsDetsList(EmsDets emsDets)
@@ -45,9 +45,9 @@ public class EmsDetsServiceImpl implements IEmsDetsService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增检测器
      *
-     * @param emsDets 【请填写功能名称】
+     * @param emsDets 检测器
      * @return 结果
      */
     @Override
@@ -57,9 +57,9 @@ public class EmsDetsServiceImpl implements IEmsDetsService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改检测器
      *
-     * @param emsDets 【请填写功能名称】
+     * @param emsDets 检测器
      * @return 结果
      */
     @Override
@@ -70,9 +70,9 @@ public class EmsDetsServiceImpl implements IEmsDetsService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除检测器
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的检测器主键
      * @return 结果
      */
     @Override
@@ -82,9 +82,9 @@ public class EmsDetsServiceImpl implements IEmsDetsService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除检测器信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 检测器主键
      * @return 结果
      */
     @Override

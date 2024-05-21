@@ -9,7 +9,7 @@ import com.ruoyi.domain.EmsTsControlers;
 import com.ruoyi.service.IEmsTsControlersService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 信号机Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -21,10 +21,10 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     private EmsTsControlersMapper emsTsControlersMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询信号机
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 信号机主键
+     * @return 信号机
      */
     @Override
     public EmsTsControlers selectEmsTsControlersByID(Long ID)
@@ -33,10 +33,10 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询信号机列表
      *
-     * @param emsTsControlers 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param emsTsControlers 信号机
+     * @return 信号机
      */
     @Override
     public List<EmsTsControlers> selectEmsTsControlersList(EmsTsControlers emsTsControlers)
@@ -45,9 +45,9 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增信号机
      *
-     * @param emsTsControlers 【请填写功能名称】
+     * @param emsTsControlers 信号机
      * @return 结果
      */
     @Override
@@ -57,9 +57,9 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改信号机
      *
-     * @param emsTsControlers 【请填写功能名称】
+     * @param emsTsControlers 信号机
      * @return 结果
      */
     @Override
@@ -70,9 +70,9 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除信号机
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的信号机主键
      * @return 结果
      */
     @Override
@@ -82,9 +82,9 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除信号机信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 信号机主键
      * @return 结果
      */
     @Override

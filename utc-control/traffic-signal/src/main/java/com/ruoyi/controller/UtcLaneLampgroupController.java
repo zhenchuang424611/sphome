@@ -24,12 +24,12 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 车道灯组Controller
  *
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("车道灯组关系接口")
 @RestController
 @RequestMapping("/system/laneLampgroup")
 public class UtcLaneLampgroupController extends BaseController
@@ -38,9 +38,9 @@ public class UtcLaneLampgroupController extends BaseController
     private IUtcLaneLampgroupService utcLaneLampgroupService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询车道灯组列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询车道灯组关系列表")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:list')")
     @GetMapping("/list")
     public TableDataInfo list(UtcLaneLampgroup utcLaneLampgroup)
@@ -51,22 +51,22 @@ public class UtcLaneLampgroupController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出车道灯组列表
      */
     @PreAuthorize("@ss.hasPermi('system:lampgroup:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "车道灯组关系", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, UtcLaneLampgroup utcLaneLampgroup)
     {
         List<UtcLaneLampgroup> list = utcLaneLampgroupService.selectUtcLaneLampgroupList(utcLaneLampgroup);
         ExcelUtil<UtcLaneLampgroup> util = new ExcelUtil<UtcLaneLampgroup>(UtcLaneLampgroup.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "车道灯组关系数据");
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取车道灯组详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取车道灯组关系详细信息")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:query')")
     @GetMapping(value = "/{lampId}")
     public AjaxResult getInfo(@PathVariable("lampId") Long lampId)
@@ -75,11 +75,11 @@ public class UtcLaneLampgroupController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增车道灯组
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增车道灯组关系")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "车道灯组关系", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody UtcLaneLampgroup utcLaneLampgroup)
     {
@@ -88,11 +88,11 @@ public class UtcLaneLampgroupController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改车道灯组
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改车道灯组关系")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "车道灯组关系", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcLaneLampgroup utcLaneLampgroup)
     {
@@ -101,11 +101,24 @@ public class UtcLaneLampgroupController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 根据车道id和灯组id删除车道灯组信息
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value = "根据车道id和灯组id删除车道灯组信息")
     @PreAuthorize("@ss.hasPermi('system:lampgroup:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "车道灯组关系", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody UtcLaneLampgroup utcLaneLampgroup){
+        Long lampId = utcLaneLampgroup.getLampId();
+        Long laneId = utcLaneLampgroup.getLaneId();
+        return toAjax(utcLaneLampgroupService.deleteUtcLaneLampgroupByLampIdAndLaneId(lampId,laneId));
+    }
+
+    /**
+     * 删除车道灯组
+     */
+    @ApiOperation(value="删除车道灯组关系")
+    @PreAuthorize("@ss.hasPermi('system:lampgroup:remove')")
+    @Log(title = "车道灯组关系", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{lampIds}")
     public AjaxResult remove(@PathVariable Long[] lampIds)
     {

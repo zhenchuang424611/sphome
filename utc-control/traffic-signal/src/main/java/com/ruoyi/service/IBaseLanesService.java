@@ -4,7 +4,7 @@ import java.util.List;
 import com.ruoyi.domain.BaseLanes;
 
 /**
- * 【请填写功能名称】Service接口
+ * 车道Service接口
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -12,49 +12,49 @@ import com.ruoyi.domain.BaseLanes;
 public interface IBaseLanesService
 {
     /**
-     * 查询【请填写功能名称】
+     * 查询车道
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 车道主键
+     * @return 车道
      */
     public BaseLanes selectBaseLanesByID(Long ID);
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询车道列表
      *
-     * @param baseLanes 【请填写功能名称】
-     * @return 【请填写功能名称】集合
+     * @param baseLanes 车道
+     * @return 车道集合
      */
     public List<BaseLanes> selectBaseLanesList(BaseLanes baseLanes);
 
     /**
-     * 新增【请填写功能名称】
+     * 新增车道
      *
-     * @param baseLanes 【请填写功能名称】
+     * @param baseLanes 车道
      * @return 结果
      */
     public int insertBaseLanes(BaseLanes baseLanes);
 
     /**
-     * 修改【请填写功能名称】
+     * 修改车道
      *
-     * @param baseLanes 【请填写功能名称】
+     * @param baseLanes 车道
      * @return 结果
      */
     public int updateBaseLanes(BaseLanes baseLanes);
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除车道
      *
-     * @param IDs 需要删除的【请填写功能名称】主键集合
+     * @param IDs 需要删除的车道主键集合
      * @return 结果
      */
     public int deleteBaseLanesByIDs(Long[] IDs);
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除车道信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 车道主键
      * @return 结果
      */
     public int deleteBaseLanesByID(Long ID);

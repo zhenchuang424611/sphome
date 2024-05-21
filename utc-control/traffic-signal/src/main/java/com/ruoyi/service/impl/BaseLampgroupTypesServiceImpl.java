@@ -8,7 +8,7 @@ import com.ruoyi.domain.BaseLampgroupTypes;
 import com.ruoyi.service.IBaseLampgroupTypesService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 相位灯组类型编码Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -20,10 +20,10 @@ public class BaseLampgroupTypesServiceImpl implements IBaseLampgroupTypesService
     private BaseLampgroupTypesMapper baseLampgroupTypesMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询相位灯组类型编码
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 相位灯组类型编码主键
+     * @return 相位灯组类型编码
      */
     @Override
     public BaseLampgroupTypes selectBaseLampgroupTypesByID(Long ID)
@@ -32,10 +32,10 @@ public class BaseLampgroupTypesServiceImpl implements IBaseLampgroupTypesService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询相位灯组类型编码列表
      *
-     * @param baseLampgroupTypes 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param baseLampgroupTypes 相位灯组类型编码
+     * @return 相位灯组类型编码
      */
     @Override
     public List<BaseLampgroupTypes> selectBaseLampgroupTypesList(BaseLampgroupTypes baseLampgroupTypes)
@@ -44,9 +44,9 @@ public class BaseLampgroupTypesServiceImpl implements IBaseLampgroupTypesService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增相位灯组类型编码
      *
-     * @param baseLampgroupTypes 【请填写功能名称】
+     * @param baseLampgroupTypes 相位灯组类型编码
      * @return 结果
      */
     @Override
@@ -57,9 +57,9 @@ public class BaseLampgroupTypesServiceImpl implements IBaseLampgroupTypesService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改相位灯组类型编码
      *
-     * @param baseLampgroupTypes 【请填写功能名称】
+     * @param baseLampgroupTypes 相位灯组类型编码
      * @return 结果
      */
     @Override
@@ -69,9 +69,9 @@ public class BaseLampgroupTypesServiceImpl implements IBaseLampgroupTypesService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除相位灯组类型编码
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的相位灯组类型编码主键
      * @return 结果
      */
     @Override
@@ -81,9 +81,9 @@ public class BaseLampgroupTypesServiceImpl implements IBaseLampgroupTypesService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除相位灯组类型编码信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 相位灯组类型编码主键
      * @return 结果
      */
     @Override

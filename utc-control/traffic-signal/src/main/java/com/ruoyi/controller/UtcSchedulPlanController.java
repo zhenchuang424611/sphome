@@ -24,12 +24,12 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 调度计划Controller
  *
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("调度计划接口")
 @RestController
 @RequestMapping("/system/schedulePlan")
 public class UtcSchedulPlanController extends BaseController
@@ -38,9 +38,9 @@ public class UtcSchedulPlanController extends BaseController
     private IUtcSchedulPlanService utcSchedulPlanService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询调度计划列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询调度计划列表")
     @PreAuthorize("@ss.hasPermi('system:plan:list')")
     @GetMapping("/list")
     public TableDataInfo list(UtcSchedulPlan utcSchedulPlan)
@@ -51,22 +51,22 @@ public class UtcSchedulPlanController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出调度计划列表
      */
     @PreAuthorize("@ss.hasPermi('system:plan:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "调度计划", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, UtcSchedulPlan utcSchedulPlan)
     {
         List<UtcSchedulPlan> list = utcSchedulPlanService.selectUtcSchedulPlanList(utcSchedulPlan);
         ExcelUtil<UtcSchedulPlan> util = new ExcelUtil<UtcSchedulPlan>(UtcSchedulPlan.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "调度计划数据");
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取调度计划详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取调度计划详细信息")
     @PreAuthorize("@ss.hasPermi('system:plan:query')")
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
@@ -75,11 +75,11 @@ public class UtcSchedulPlanController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增调度计划
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增调度计划")
     @PreAuthorize("@ss.hasPermi('system:plan:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "调度计划", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody UtcSchedulPlan utcSchedulPlan)
     {
@@ -88,11 +88,11 @@ public class UtcSchedulPlanController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改调度计划
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改调度计划")
     @PreAuthorize("@ss.hasPermi('system:plan:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "调度计划", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcSchedulPlan utcSchedulPlan)
     {
@@ -101,11 +101,23 @@ public class UtcSchedulPlanController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 根据id删除调度计划
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="根据id删除调度计划")
     @PreAuthorize("@ss.hasPermi('system:plan:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "调度计划", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody UtcSchedulPlan utcSchedulPlan){
+        Long id = utcSchedulPlan.getId();
+        return toAjax(utcSchedulPlanService.deleteUtcSchedulPlanByID(id));
+    }
+
+    /**
+     * 删除调度计划
+     */
+    @ApiOperation(value="删除调度计划")
+    @PreAuthorize("@ss.hasPermi('system:plan:remove')")
+    @Log(title = "调度计划", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs)
     {

@@ -24,7 +24,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 /**
- * 【请填写功能名称】Controller
+ * 检测器Controller
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -38,7 +38,7 @@ public class EmsDetsController extends BaseController
     private IEmsDetsService emsDetsService;
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询检测器列表
      */
     @ApiOperation(value="查询检测器列表")
     @PreAuthorize("@ss.hasPermi('system:dets:list')")
@@ -51,7 +51,7 @@ public class EmsDetsController extends BaseController
     }
 
     /**
-     * 导出【请填写功能名称】列表
+     * 导出检测器列表
      */
     @PreAuthorize("@ss.hasPermi('system:dets:export')")
     @Log(title = "检测器", businessType = BusinessType.EXPORT)
@@ -64,7 +64,7 @@ public class EmsDetsController extends BaseController
     }
 
     /**
-     * 获取【请填写功能名称】详细信息
+     * 获取检测器详细信息
      */
     @ApiOperation(value="获取检测器详细信息")
     @PreAuthorize("@ss.hasPermi('system:dets:query')")
@@ -75,7 +75,7 @@ public class EmsDetsController extends BaseController
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增检测器
      */
     @ApiOperation(value="新增检测器")
     @PreAuthorize("@ss.hasPermi('system:dets:add')")
@@ -88,7 +88,7 @@ public class EmsDetsController extends BaseController
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改检测器
      */
     @ApiOperation(value="修改检测器")
     @PreAuthorize("@ss.hasPermi('system:dets:edit')")
@@ -113,7 +113,7 @@ public class EmsDetsController extends BaseController
     }
 
     /**
-     * 删除【请填写功能名称】
+     * 删除检测器
      */
     @ApiOperation(value="删除检测器")
     @PreAuthorize("@ss.hasPermi('system:dets:remove')")

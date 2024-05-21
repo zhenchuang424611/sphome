@@ -9,7 +9,7 @@ import com.ruoyi.domain.UtcPlan;
 import com.ruoyi.service.IUtcPlanService;
 
 /**
- * 【请填写功能名称】Service业务层处理
+ * 配时方案Service业务层处理
  *
  * @author ruoyi
  * @date 2024-05-20
@@ -21,10 +21,10 @@ public class UtcPlanServiceImpl implements IUtcPlanService
     private UtcPlanMapper utcPlanMapper;
 
     /**
-     * 查询【请填写功能名称】
+     * 查询配时方案
      *
-     * @param ID 【请填写功能名称】主键
-     * @return 【请填写功能名称】
+     * @param ID 配时方案主键
+     * @return 配时方案
      */
     @Override
     public UtcPlan selectUtcPlanByID(Long ID)
@@ -33,10 +33,10 @@ public class UtcPlanServiceImpl implements IUtcPlanService
     }
 
     /**
-     * 查询【请填写功能名称】列表
+     * 查询配时方案列表
      *
-     * @param utcPlan 【请填写功能名称】
-     * @return 【请填写功能名称】
+     * @param utcPlan 配时方案
+     * @return 配时方案
      */
     @Override
     public List<UtcPlan> selectUtcPlanList(UtcPlan utcPlan)
@@ -45,9 +45,9 @@ public class UtcPlanServiceImpl implements IUtcPlanService
     }
 
     /**
-     * 新增【请填写功能名称】
+     * 新增配时方案
      *
-     * @param utcPlan 【请填写功能名称】
+     * @param utcPlan 配时方案
      * @return 结果
      */
     @Override
@@ -57,9 +57,9 @@ public class UtcPlanServiceImpl implements IUtcPlanService
     }
 
     /**
-     * 修改【请填写功能名称】
+     * 修改配时方案
      *
-     * @param utcPlan 【请填写功能名称】
+     * @param utcPlan 配时方案
      * @return 结果
      */
     @Override
@@ -70,9 +70,9 @@ public class UtcPlanServiceImpl implements IUtcPlanService
     }
 
     /**
-     * 批量删除【请填写功能名称】
+     * 批量删除配时方案
      *
-     * @param IDs 需要删除的【请填写功能名称】主键
+     * @param IDs 需要删除的配时方案主键
      * @return 结果
      */
     @Override
@@ -82,9 +82,9 @@ public class UtcPlanServiceImpl implements IUtcPlanService
     }
 
     /**
-     * 删除【请填写功能名称】信息
+     * 删除配时方案信息
      *
-     * @param ID 【请填写功能名称】主键
+     * @param ID 配时方案主键
      * @return 结果
      */
     @Override
