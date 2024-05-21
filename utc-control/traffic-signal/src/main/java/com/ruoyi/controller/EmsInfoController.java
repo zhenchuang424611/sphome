@@ -83,6 +83,7 @@ public class EmsInfoController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody EmsInfo emsInfo)
     {
+        emsInfo.setCreateBy(getUsername());
         return toAjax(emsInfoService.insertEmsInfo(emsInfo));
     }
 
@@ -95,6 +96,7 @@ public class EmsInfoController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody EmsInfo emsInfo)
     {
+        emsInfo.setUpdateBy(getUsername());
         return toAjax(emsInfoService.updateEmsInfo(emsInfo));
     }
 

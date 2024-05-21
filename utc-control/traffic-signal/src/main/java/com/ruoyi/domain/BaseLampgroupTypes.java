@@ -75,6 +75,10 @@ public class BaseLampgroupTypes extends BaseEntity
             .append("code", getCode())
             .append("name", getName())
             .append("comment", getComment())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

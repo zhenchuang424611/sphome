@@ -11,11 +11,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="lampgroupNo"    column="LAMPGROUP_NO"    />
         <result property="direction"    column="DIRECTION"    />
         <result property="lampgroupTypeid"    column="LAMPGROUP_TYPEID"    />
-        <result property="updateTime"    column="UPDATE_TIME"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectUtcLampgroupsVo">
-        select ID, SIGNAL_ID, LAMPGROUP_NAME, LAMPGROUP_NO, DIRECTION, LAMPGROUP_TYPEID, UPDATE_TIME from utc_lampgroups
+        select ID, SIGNAL_ID, LAMPGROUP_NAME, LAMPGROUP_NO, DIRECTION, LAMPGROUP_TYPEID,
+               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_lampgroups
     </sql>
 
     <select id="selectUtcLampgroupsList" parameterType="UtcLampgroups" resultMap="UtcLampgroupsResult">
@@ -44,7 +48,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="lampgroupNo != null">LAMPGROUP_NO,</if>
             <if test="direction != null">DIRECTION,</if>
             <if test="lampgroupTypeid != null">LAMPGROUP_TYPEID,</if>
-            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -53,7 +58,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="lampgroupNo != null">#{lampgroupNo},</if>
             <if test="direction != null">#{direction},</if>
             <if test="lampgroupTypeid != null">#{lampgroupTypeid},</if>
-            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -65,7 +71,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="lampgroupNo != null">LAMPGROUP_NO = #{lampgroupNo},</if>
             <if test="direction != null">DIRECTION = #{direction},</if>
             <if test="lampgroupTypeid != null">LAMPGROUP_TYPEID = #{lampgroupTypeid},</if>
-            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

@@ -10,10 +10,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="name"    column="NAME"    />
         <result property="comments"    column="COMMENTS"    />
         <result property="emsId"    column="EMS_ID"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectEmsTsControlerTypesVo">
-        select ID, CODE, NAME, COMMENTS, EMS_ID from ems_ts_controler_types
+        select ID, CODE, NAME, COMMENTS, EMS_ID, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from ems_ts_controler_types
     </sql>
 
     <select id="selectEmsTsControlerTypesList" parameterType="EmsTsControlerTypes" resultMap="EmsTsControlerTypesResult">
@@ -39,6 +43,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null">NAME,</if>
             <if test="comments != null">COMMENTS,</if>
             <if test="emsId != null">EMS_ID,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -46,6 +52,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null">#{name},</if>
             <if test="comments != null">#{comments},</if>
             <if test="emsId != null">#{emsId},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -56,6 +64,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null">NAME = #{name},</if>
             <if test="comments != null">COMMENTS = #{comments},</if>
             <if test="emsId != null">EMS_ID = #{emsId},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

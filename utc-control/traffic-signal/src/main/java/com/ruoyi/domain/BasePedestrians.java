@@ -78,6 +78,9 @@ public class BasePedestrians extends BaseEntity
             .append("phaseId", getPhaseId())
             .append("pedestrianNo", getPedestrianNo())
             .append("DIRECTION", getDirection())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
             .append("updateTime", getUpdateTime())
             .toString();
     }

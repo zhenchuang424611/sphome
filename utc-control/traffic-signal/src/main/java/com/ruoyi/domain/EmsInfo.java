@@ -75,6 +75,10 @@ public class EmsInfo extends BaseEntity
             .append("CODE", getCode())
             .append("NAME", getName())
             .append("COMMENTS", getComments())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

@@ -72,6 +72,7 @@ public class ItcStagePhaseController extends BaseController
     @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody ItcStagePhase itcStagePhase) {
+        itcStagePhase.setCreateBy(getUsername());
         return toAjax(itcStagePhaseService.insertItcStagePhase(itcStagePhase));
     }
 
@@ -83,6 +84,7 @@ public class ItcStagePhaseController extends BaseController
     @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody ItcStagePhase itcStagePhase) {
+        itcStagePhase.setUpdateBy(getUsername());
         return toAjax(itcStagePhaseService.updateItcStagePhase(itcStagePhase));
     }
 

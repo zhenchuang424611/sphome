@@ -83,6 +83,7 @@ public class BaseLampgroupTypesController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody BaseLampgroupTypes baseLampgroupTypes)
     {
+        baseLampgroupTypes.setCreateBy(getUsername());
         return toAjax(baseLampgroupTypesService.insertBaseLampgroupTypes(baseLampgroupTypes));
     }
 
@@ -95,6 +96,7 @@ public class BaseLampgroupTypesController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody BaseLampgroupTypes baseLampgroupTypes)
     {
+        baseLampgroupTypes.setUpdateBy(getUsername());
         return toAjax(baseLampgroupTypesService.updateBaseLampgroupTypes(baseLampgroupTypes));
     }
 

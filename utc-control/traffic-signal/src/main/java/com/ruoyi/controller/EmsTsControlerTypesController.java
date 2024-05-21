@@ -83,6 +83,7 @@ public class EmsTsControlerTypesController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody EmsTsControlerTypes emsTsControlerTypes)
     {
+        emsTsControlerTypes.setCreateBy(getUsername());
         return toAjax(emsTsControlerTypesService.insertEmsTsControlerTypes(emsTsControlerTypes));
     }
 
@@ -95,6 +96,7 @@ public class EmsTsControlerTypesController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody EmsTsControlerTypes emsTsControlerTypes)
     {
+        emsTsControlerTypes.setUpdateBy(getUsername());
         return toAjax(emsTsControlerTypesService.updateEmsTsControlerTypes(emsTsControlerTypes));
     }
 

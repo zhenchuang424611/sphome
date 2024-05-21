@@ -83,6 +83,7 @@ public class BaseLanesController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody BaseLanes baseLanes)
     {
+        baseLanes.setCreateBy(getUsername());
         return toAjax(baseLanesService.insertBaseLanes(baseLanes));
     }
 
@@ -95,6 +96,7 @@ public class BaseLanesController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody BaseLanes baseLanes)
     {
+        baseLanes.setUpdateBy(getUsername());
         return toAjax(baseLanesService.updateBaseLanes(baseLanes));
     }
 

@@ -162,7 +162,6 @@ public class EmsDets extends BaseEntity
             .append("ID", getId())
             .append("crossId", getCrossId())
             .append("DISTANCE", getDistance())
-            .append("updateTime", getUpdateTime())
             .append("detPhase", getDetPhase())
             .append("detType", getDetType())
             .append("detDirection", getDetDirection())
@@ -170,6 +169,10 @@ public class EmsDets extends BaseEntity
             .append("detOption", getDetOption())
             .append("saturationFlow", getSaturationFlow())
             .append("occupancyRate", getOccupancyRate())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

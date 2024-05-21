@@ -90,6 +90,7 @@ public class BaseCrossesController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody BaseCrosses baseCrosses)
     {
+        baseCrosses.setCreateBy(getUsername());
         return toAjax(baseCrossesService.insertBaseCrosses(baseCrosses));
     }
 
@@ -102,6 +103,7 @@ public class BaseCrossesController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody BaseCrosses baseCrosses)
     {
+        baseCrosses.setUpdateBy(getUsername());
         return toAjax(baseCrossesService.updateBaseCrosses(baseCrosses));
     }
 

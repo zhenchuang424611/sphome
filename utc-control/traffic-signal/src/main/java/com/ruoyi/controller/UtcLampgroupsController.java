@@ -83,6 +83,7 @@ public class UtcLampgroupsController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody UtcLampgroups utcLampgroups)
     {
+        utcLampgroups.setCreateBy(getUsername());
         return toAjax(utcLampgroupsService.insertUtcLampgroups(utcLampgroups));
     }
 
@@ -95,6 +96,7 @@ public class UtcLampgroupsController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody UtcLampgroups utcLampgroups)
     {
+        utcLampgroups.setUpdateBy(getUsername());
         return toAjax(utcLampgroupsService.updateUtcLampgroups(utcLampgroups));
     }
 

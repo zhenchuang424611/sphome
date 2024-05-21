@@ -79,6 +79,7 @@ public class UtcPhaseController extends BaseController
     @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
     @PostMapping("/add")
     public AjaxResult add(@RequestBody UtcPhase utcPhase) {
+        utcPhase.setCreateBy(getUsername());
         return toAjax(utcPhaseService.insertUtcPhase(utcPhase));
     }
 
@@ -90,7 +91,19 @@ public class UtcPhaseController extends BaseController
     @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcPhase utcPhase) {
+        utcPhase.setUpdateBy(getUsername());
         return toAjax(utcPhaseService.updateUtcPhase(utcPhase));
+    }
+
+    /**
+     * 根据指定的id删除相位
+     */
+    @ApiOperation(value = "根据指定相位id删除相位")
+    @PreAuthorize("@ss.hasPermi('system:phase:remove')")
+    @Log(title = "根据指定相位id删除相位", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult removeById(@RequestBody UtcPhase utcPhase){
+        return toAjax(utcPhaseService.deleteUtcPhaseByID(utcPhase.getId()));
     }
 
     /**

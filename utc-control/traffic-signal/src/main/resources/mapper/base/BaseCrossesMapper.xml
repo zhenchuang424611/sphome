@@ -15,10 +15,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="lon"    column="LON"    />
         <result property="image"    column="IMAGE"    />
         <result property="vecToGram"    column="VECTOGRAM"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectBaseCrossesVo">
-        select ID, REGION_ID, TS_CONTROLER_ID, CROSS_NAME, FEATURE, IS_KEY, LAT, LON, IMAGE, VECTOGRAM from base_crosses
+        select ID, REGION_ID, TS_CONTROLER_ID, CROSS_NAME, FEATURE, IS_KEY, LAT,
+               LON, IMAGE, VECTOGRAM , CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
+        from base_crosses
     </sql>
 
     <select id="selectBaseCrossesList" parameterType="BaseCrosses" resultMap="BaseCrossesResult">
@@ -54,6 +60,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="lon != null">LON,</if>
             <if test="image != null">IMAGE,</if>
             <if test="vecToGram != null">VECTOGRAM,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -66,6 +74,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="lon != null">#{lon},</if>
             <if test="image != null">#{image},</if>
             <if test="vecToGram != null">#{vecToGram},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -81,6 +91,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="lon != null">LON = #{lon},</if>
             <if test="image != null">IMAGE = #{image},</if>
             <if test="vecToGram != null">VECTOGRAM = #{vecToGram},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

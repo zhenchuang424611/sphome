@@ -106,6 +106,10 @@ public class ItcStagePhase extends BaseEntity
             .append("deferSyTime", getDeferSyTime())
             .append("earlyEndTime", getEarlyEndTime())
             .append("Channelization",getChannelization())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

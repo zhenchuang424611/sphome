@@ -10,7 +10,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="phaseNo"    column="PHASE_NO"    />
         <result property="phaseName"    column="PHASE_NAME"    />
         <result property="feature"    column="FEATURE"    />
-        <result property="updateTime"    column="UPDATE_TIME"    />
         <result property="pedestrianCross"    column="PEDESTRIAN_CROSS"    />
         <result property="pedestrianClear"    column="PEDESTRIAN_CLEAR"    />
         <result property="minGreen"    column="MIN_GREEN"    />
@@ -32,12 +31,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="roadPed"    column="ROAD_PED"    />
         <result property="isEnabled"    column="IS_ENABLED"    />
         <result property="channelization" column="CHANNELIZATION" />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectUtcPhaseVo">
-        select ID, CROSS_ID, PHASE_NO, PHASE_NAME, FEATURE, UPDATE_TIME, PEDESTRIAN_CROSS,
+        select ID, CROSS_ID, PHASE_NO, PHASE_NAME, FEATURE,  PEDESTRIAN_CROSS,
                PEDESTRIAN_CLEAR, MIN_GREEN, DELAY_GREEN, MAX_GREEN1, MAX_GREEN2, REGULAR_GREEN, FLASH_GREEN, ADDITIONAL, IS_FIXED, IS_TBD,
-               IS_ELASTIC, IS_PED, IS_BIKE, IS_VEHICLE, STAGE_FOLLOW, FOLLOW_VEHICLE, STAGE_SHOW, ROAD_PED, IS_ENABLED, CHANNELIZATION
+               IS_ELASTIC, IS_PED, IS_BIKE, IS_VEHICLE, STAGE_FOLLOW, FOLLOW_VEHICLE, STAGE_SHOW, ROAD_PED, IS_ENABLED, CHANNELIZATION,
+               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
         from utc_phase
     </sql>
 
@@ -48,7 +52,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="phaseNo != null "> and PHASE_NO = #{phaseNo}</if>
             <if test="phaseName != null  and phaseName != ''"> and PHASE_NAME like concat('%', #{phaseName}, '%')</if>
             <if test="feature != null "> and FEATURE = #{feature}</if>
-            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
             <if test="pedestrianCross != null "> and PEDESTRIAN_CROSS = #{pedestrianCross}</if>
             <if test="pedestrianClear != null "> and PEDESTRIAN_CLEAR = #{pedestrianClear}</if>
             <if test="minGreen != null "> and MIN_GREEN = #{minGreen}</if>
@@ -91,7 +94,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="phaseNo != null">PHASE_NO,</if>
             <if test="phaseName != null">PHASE_NAME,</if>
             <if test="feature != null">FEATURE,</if>
-            <if test="updateTime != null">UPDATE_TIME,</if>
             <if test="pedestrianCross != null">PEDESTRIAN_CROSS,</if>
             <if test="pedestrianClear != null">PEDESTRIAN_CLEAR,</if>
             <if test="minGreen != null">MIN_GREEN,</if>
@@ -113,6 +115,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="roadPed != null">ROAD_PED,</if>
             <if test="isEnabled != null">IS_ENABLED,</if>
             <if test="channelization != null">CHANNELIZATION,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -120,7 +124,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="phaseNo != null">#{phaseNo},</if>
             <if test="phaseName != null">#{phaseName},</if>
             <if test="feature != null">#{feature},</if>
-            <if test="updateTime != null">#{updateTime},</if>
             <if test="pedestrianCross != null">#{pedestrianCross},</if>
             <if test="pedestrianClear != null">#{pedestrianClear},</if>
             <if test="minGreen != null">#{minGreen},</if>
@@ -142,6 +145,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="roadPed != null">#{roadPed},</if>
             <if test="isEnabled != null">#{isEnabled},</if>
             <if test="channelization != null">#{channelization},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -152,7 +157,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="phaseNo != null">PHASE_NO = #{phaseNo},</if>
             <if test="phaseName != null">PHASE_NAME = #{phaseName},</if>
             <if test="feature != null">FEATURE = #{feature},</if>
-            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
             <if test="pedestrianCross != null">PEDESTRIAN_CROSS = #{pedestrianCross},</if>
             <if test="pedestrianClear != null">PEDESTRIAN_CLEAR = #{pedestrianClear},</if>
             <if test="minGreen != null">MIN_GREEN = #{minGreen},</if>
@@ -174,6 +178,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="roadPed != null">ROAD_PED = #{roadPed},</if>
             <if test="isEnabled != null">IS_ENABLED = #{isEnabled},</if>
             <if test="channelization != null">CHANNELIZATION = #{channelization},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

@@ -169,6 +169,10 @@ public class BaseCrosses extends BaseEntity
             .append("LON", getLon())
             .append("IMAGE", getImage())
             .append("VECTOGRAM", getVecToGram())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

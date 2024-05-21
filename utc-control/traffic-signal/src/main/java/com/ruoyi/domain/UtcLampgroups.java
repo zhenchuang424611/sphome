@@ -107,6 +107,9 @@ public class UtcLampgroups extends BaseEntity
             .append("lampgroupNo", getLampgroupNo())
             .append("DIRECTION", getDirection())
             .append("lampgroupTypeid", getLampgroupTypeid())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
             .append("updateTime", getUpdateTime())
             .toString();
     }

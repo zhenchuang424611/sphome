@@ -9,11 +9,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="phaseId"    column="PHASE_ID"    />
         <result property="pedestrianNo"    column="PEDESTRIAN_NO"    />
         <result property="direction"    column="DIRECTION"    />
-        <result property="updateTime"    column="UPDATE_TIME"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectBasePedestriansVo">
-        select ID, PHASE_ID, PEDESTRIAN_NO, DIRECTION, UPDATE_TIME from base_pedestrians
+        select ID, PHASE_ID, PEDESTRIAN_NO, DIRECTION, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from base_pedestrians
     </sql>
 
     <select id="selectBasePedestriansList" parameterType="BasePedestrians" resultMap="BasePedestriansResult">
@@ -22,7 +25,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="phaseId != null "> and PHASE_ID = #{phaseId}</if>
             <if test="pedestrianNo != null "> and PEDESTRIAN_NO = #{pedestrianNo}</if>
             <if test="DIRECTION != null  and DIRECTION != ''"> and DIRECTION = #{DIRECTION}</if>
-            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
         </where>
     </select>
 
@@ -38,14 +40,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="phaseId != null">PHASE_ID,</if>
             <if test="pedestrianNo != null">PEDESTRIAN_NO,</if>
             <if test="direction != null">DIRECTION,</if>
-            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="phaseId != null">#{phaseId},</if>
             <if test="pedestrianNo != null">#{pedestrianNo},</if>
             <if test="direction != null">#{direction},</if>
-            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -55,7 +59,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="phaseId != null">PHASE_ID = #{phaseId},</if>
             <if test="pedestrianNo != null">PEDESTRIAN_NO = #{pedestrianNo},</if>
             <if test="direction != null">DIRECTION = #{direction},</if>
-            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

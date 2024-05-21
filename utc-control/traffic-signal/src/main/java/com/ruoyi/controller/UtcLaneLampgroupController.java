@@ -83,6 +83,7 @@ public class UtcLaneLampgroupController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody UtcLaneLampgroup utcLaneLampgroup)
     {
+        utcLaneLampgroup.setCreateBy(getUsername());
         return toAjax(utcLaneLampgroupService.insertUtcLaneLampgroup(utcLaneLampgroup));
     }
 
@@ -95,6 +96,7 @@ public class UtcLaneLampgroupController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody UtcLaneLampgroup utcLaneLampgroup)
     {
+        utcLaneLampgroup.setUpdateBy(getUsername());
         return toAjax(utcLaneLampgroupService.updateUtcLaneLampgroup(utcLaneLampgroup));
     }
 

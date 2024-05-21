@@ -9,10 +9,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="code"    column="CODE"    />
         <result property="name"    column="NAME"    />
         <result property="comments"    column="COMMENTS"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectEmsInfoVo">
-        select ID, CODE, NAME, COMMENTS from ems_info
+        select ID, CODE, NAME, COMMENTS, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from ems_info
     </sql>
 
     <select id="selectEmsInfoList" parameterType="EmsInfo" resultMap="EmsInfoResult">
@@ -36,12 +40,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="code != null">CODE,</if>
             <if test="name != null">NAME,</if>
             <if test="comments != null">COMMENTS,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="code != null">#{code},</if>
             <if test="name != null">#{name},</if>
             <if test="comments != null">#{comments},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -51,6 +59,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="code != null">CODE = #{code},</if>
             <if test="name != null">NAME = #{name},</if>
             <if test="comments != null">COMMENTS = #{comments},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

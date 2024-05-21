@@ -94,6 +94,9 @@ public class EmsTsControlers extends BaseEntity
             .append("typeId", getTypeId())
             .append("protocolVerid", getProtocolVerid())
             .append("serialNo", getSerialNo())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
             .append("updateTime", getUpdateTime())
             .toString();
     }

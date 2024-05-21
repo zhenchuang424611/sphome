@@ -10,11 +10,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="typeId"    column="TYPE_ID"    />
         <result property="protocolVerid"    column="PROTOCOL_VERID"    />
         <result property="serialNo"    column="SERIAL_NO"    />
-        <result property="updateTime"    column="UPDATE_TIME"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectEmsTsControlersVo">
-        select ID, EMS_ID, TYPE_ID, PROTOCOL_VERID, SERIAL_NO, UPDATE_TIME from ems_ts_controlers
+        select ID, EMS_ID, TYPE_ID, PROTOCOL_VERID, SERIAL_NO, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
+        from ems_ts_controlers
     </sql>
 
     <select id="selectEmsTsControlersList" parameterType="EmsTsControlers" resultMap="EmsTsControlersResult">
@@ -24,7 +28,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="typeId != null "> and TYPE_ID = #{typeId}</if>
             <if test="protocolVerid != null "> and PROTOCOL_VERID = #{protocolVerid}</if>
             <if test="serialNo != null  and serialNo != ''"> and SERIAL_NO = #{serialNo}</if>
-            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
         </where>
     </select>
 
@@ -41,7 +44,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="typeId != null">TYPE_ID,</if>
             <if test="protocolVerid != null">PROTOCOL_VERID,</if>
             <if test="serialNo != null">SERIAL_NO,</if>
-            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -49,7 +53,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="typeId != null">#{typeId},</if>
             <if test="protocolVerid != null">#{protocolVerid},</if>
             <if test="serialNo != null">#{serialNo},</if>
-            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -60,7 +65,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="typeId != null">TYPE_ID = #{typeId},</if>
             <if test="protocolVerid != null">PROTOCOL_VERID = #{protocolVerid},</if>
             <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
-            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

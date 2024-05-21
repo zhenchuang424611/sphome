@@ -83,6 +83,7 @@ public class BasePedestriansController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody BasePedestrians basePedestrians)
     {
+        basePedestrians.setCreateBy(getUsername());
         return toAjax(basePedestriansService.insertBasePedestrians(basePedestrians));
     }
 
@@ -95,6 +96,7 @@ public class BasePedestriansController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody BasePedestrians basePedestrians)
     {
+        basePedestrians.setUpdateBy(getUsername());
         return toAjax(basePedestriansService.updateBasePedestrians(basePedestrians));
     }
 

@@ -120,6 +120,9 @@ public class BaseLanes extends BaseEntity
             .append("attribute", getAttribute())
             .append("movement", getMovement())
             .append("feature", getFeature())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
             .append("updateTime", getUpdateTime())
             .toString();
     }

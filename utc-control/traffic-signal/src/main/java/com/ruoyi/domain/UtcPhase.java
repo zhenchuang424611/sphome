@@ -388,7 +388,6 @@ public class UtcPhase extends BaseEntity
             .append("phaseNo", getPhaseNo())
             .append("phaseName", getPhaseName())
             .append("FEATURE", getFeature())
-            .append("updateTime", getUpdateTime())
             .append("pedestrianCross", getPedestrianCross())
             .append("pedestrianClear", getPedestrianClear())
             .append("minGreen", getMinGreen())
@@ -410,6 +409,10 @@ public class UtcPhase extends BaseEntity
             .append("roadPed", getRoadPed())
             .append("isEnabled", getIsEnabled())
             .append("channelization", getChannelization())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

@@ -8,7 +8,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="id"    column="ID"    />
         <result property="crossId"    column="CROSS_ID"    />
         <result property="distance"    column="DISTANCE"    />
-        <result property="updateTime"    column="UPDATE_TIME"    />
         <result property="detPhase"    column="DET_PHASE"    />
         <result property="detType"    column="DET_TYPE"    />
         <result property="detDirection"    column="DET_DIRECTION"    />
@@ -16,10 +15,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="detOption"    column="DET_OPTION"    />
         <result property="saturationFlow"    column="SATURATION_FLOW"    />
         <result property="occupancyRate"    column="OCCUPANCY_RATE"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectEmsDetsVo">
-        select ID, CROSS_ID, DISTANCE, UPDATE_TIME, DET_PHASE, DET_TYPE, DET_DIRECTION, AVAILABLE_TIME, DET_OPTION, SATURATION_FLOW, OCCUPANCY_RATE from ems_dets
+        select ID, CROSS_ID, DISTANCE, UPDATE_TIME, DET_PHASE, DET_TYPE, DET_DIRECTION, AVAILABLE_TIME,
+               DET_OPTION, SATURATION_FLOW, OCCUPANCY_RATE, CREATE_BY, CREATE_TIME, UPDATE_BY
+        from ems_dets
     </sql>
 
     <select id="selectEmsDetsList" parameterType="EmsDets" resultMap="EmsDetsResult">
@@ -27,7 +32,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <where>
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
             <if test="distance != null "> and DISTANCE = #{distance}</if>
-            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
             <if test="detPhase != null "> and DET_PHASE = #{detPhase}</if>
             <if test="detType != null "> and DET_TYPE = #{detType}</if>
             <if test="detDirection != null "> and DET_DIRECTION = #{detDirection}</if>
@@ -49,7 +53,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="id != null">ID,</if>
             <if test="crossId != null and crossId != ''">CROSS_ID,</if>
             <if test="distance != null">DISTANCE,</if>
-            <if test="updateTime != null">UPDATE_TIME,</if>
             <if test="detPhase != null">DET_PHASE,</if>
             <if test="detType != null">DET_TYPE,</if>
             <if test="detDirection != null">DET_DIRECTION,</if>
@@ -57,12 +60,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="detOption != null">DET_OPTION,</if>
             <if test="saturationFlow != null">SATURATION_FLOW,</if>
             <if test="occupancyRate != null">OCCUPANCY_RATE,</if>
+            <if test="createBY != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="crossId != null and crossId != ''">#{crossId},</if>
             <if test="distance != null">#{DISTANCE},</if>
-            <if test="updateTime != null">#{updateTime},</if>
             <if test="detPhase != null">#{detPhase},</if>
             <if test="detType != null">#{detType},</if>
             <if test="detDirection != null">#{detDirection},</if>
@@ -70,6 +74,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="detOption != null">#{detOption},</if>
             <if test="saturationFlow != null">#{saturationFlow},</if>
             <if test="occupancyRate != null">#{occupancyRate},</if>
+            <if test="createBY != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -78,7 +84,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="SET" suffixOverrides=",">
             <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
             <if test="distance != null">DISTANCE = #{distance},</if>
-            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
             <if test="detPhase != null">DET_PHASE = #{detPhase},</if>
             <if test="detType != null">DET_TYPE = #{detType},</if>
             <if test="detDirection != null">DET_DIRECTION = #{detDirection},</if>
@@ -86,6 +91,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="detOption != null">DET_OPTION = #{detOption},</if>
             <if test="saturationFlow != null">SATURATION_FLOW = #{saturationFlow},</if>
             <if test="occupancyRate != null">OCCUPANCY_RATE = #{occupancyRate},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

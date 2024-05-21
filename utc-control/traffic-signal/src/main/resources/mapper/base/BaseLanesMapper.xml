@@ -12,11 +12,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="attribute"    column="ATTRIBUTE"    />
         <result property="movement"    column="MOVEMENT"    />
         <result property="feature"    column="FEATURE"    />
-        <result property="updateTime"    column="UPDATE_TIME"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectBaseLanesVo">
-        select ID, CROSS_ID, LANE_NO, DIRECTION, ATTRIBUTE, MOVEMENT, FEATURE, UPDATE_TIME from base_lanes
+        select ID, CROSS_ID, LANE_NO, DIRECTION, ATTRIBUTE, MOVEMENT, FEATURE, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from base_lanes
     </sql>
 
     <select id="selectBaseLanesList" parameterType="BaseLanes" resultMap="BaseLanesResult">
@@ -28,7 +31,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="ATTRIBUTE != null  and ATTRIBUTE != ''"> and ATTRIBUTE = #{attribute}</if>
             <if test="MOVEMENT != null  and MOVEMENT != ''"> and MOVEMENT = #{movement}</if>
             <if test="FEATURE != null  and FEATURE != ''"> and FEATURE = #{feature}</if>
-            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
         </where>
     </select>
 
@@ -47,7 +49,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="attribute != null">ATTRIBUTE,</if>
             <if test="movement != null">MOVEMENT,</if>
             <if test="feature != null">FEATURE,</if>
-            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -57,7 +60,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="attribute != null">#{attribute},</if>
             <if test="movement != null">#{movement},</if>
             <if test="feature != null">#{feature},</if>
-            <if test="updateTime != null">now(),</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -70,7 +74,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="attribute != null">ATTRIBUTE = #{attribute},</if>
             <if test="movement != null">MOVEMENT = #{movement},</if>
             <if test="feature != null">FEATURE = #{feature},</if>
-            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

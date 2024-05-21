@@ -91,6 +91,10 @@ public class EmsTsControlerTypes extends BaseEntity
             .append("NAME", getName())
             .append("COMMENTS", getComments())
             .append("emsId", getEmsId())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

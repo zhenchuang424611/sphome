@@ -83,6 +83,7 @@ public class EmsDetsController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody EmsDets emsDets)
     {
+        emsDets.setCreateBy(getUsername());
         return toAjax(emsDetsService.insertEmsDets(emsDets));
     }
 
@@ -95,6 +96,7 @@ public class EmsDetsController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody EmsDets emsDets)
     {
+        emsDets.setUpdateBy(getUsername());
         return toAjax(emsDetsService.updateEmsDets(emsDets));
     }
 
