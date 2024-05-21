@@ -7,10 +7,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="UtcPhaseLampgroup" id="UtcPhaseLampgroupResult">
         <result property="lampgroupId"    column="LAMPGROUP_ID"    />
         <result property="phaseId"    column="PHASE_ID"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectUtcPhaseLampgroupVo">
-        select LAMPGROUP_ID, PHASE_ID from utc_phase_lampgroup
+        select LAMPGROUP_ID, PHASE_ID, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_phase_lampgroup
     </sql>
 
     <select id="selectUtcPhaseLampgroupList" parameterType="UtcPhaseLampgroup" resultMap="UtcPhaseLampgroupResult">
@@ -29,10 +33,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="lampgroupId != null">LAMPGROUP_ID,</if>
             <if test="phaseId != null">PHASE_ID,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="lampgroupId != null">#{lampgroupId},</if>
             <if test="phaseId != null">#{phaseId},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -40,6 +48,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update utc_phase_lampgroup
         <trim prefix="SET" suffixOverrides=",">
             <if test="phaseId != null">PHASE_ID = #{phaseId},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where LAMPGROUP_ID = #{lampgroupId}
     </update>

@@ -83,6 +83,7 @@ public class UtcStageController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody UtcStage utcStage)
     {
+        utcStage.setCreateBy(getUsername());
         return toAjax(utcStageService.insertUtcStage(utcStage));
     }
 
@@ -95,7 +96,20 @@ public class UtcStageController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody UtcStage utcStage)
     {
+        utcStage.setUpdateBy(getUsername());
         return toAjax(utcStageService.updateUtcStage(utcStage));
+    }
+
+    /**
+     * 根据指定的阶段id删除阶段信息
+     */
+    @ApiOperation(value = "根据指定的阶段id删除阶段信息")
+    @PreAuthorize("@ss.hasPermi('system:stage:remove')")
+    @Log(title = "根据指定的阶段id删除阶段信息", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody UtcStage utcStage){
+        Long id = utcStage.getId();
+        return toAjax(utcStageService.deleteUtcStageByID(id));
     }
 
     /**

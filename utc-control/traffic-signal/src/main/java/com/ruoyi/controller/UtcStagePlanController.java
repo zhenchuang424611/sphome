@@ -73,6 +73,7 @@ public class UtcStagePlanController extends BaseController
     @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody UtcStagePlan utcStagePlan) {
+        utcStagePlan.setCreateBy(getUsername());
         return toAjax(utcStagePlanService.insertUtcStagePlan(utcStagePlan));
     }
 
@@ -84,6 +85,7 @@ public class UtcStagePlanController extends BaseController
     @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcStagePlan utcStagePlan) {
+        utcStagePlan.setUpdateBy(getUsername());
         return toAjax(utcStagePlanService.updateUtcStagePlan(utcStagePlan));
     }
 

@@ -139,6 +139,10 @@ public class UtcSchedulPlan extends BaseEntity
             .append("planDay", getPlanDay())
             .append("intervalId", getIntervalId())
             .append("schedulNo", getSchedulNo())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

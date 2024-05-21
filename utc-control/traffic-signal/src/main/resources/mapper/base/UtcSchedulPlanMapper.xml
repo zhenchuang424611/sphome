@@ -13,10 +13,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="planDay"    column="PLAN_DAY"    />
         <result property="intervalId"    column="INTERVAL_ID"    />
         <result property="schedulNo"    column="SCHEDUL_NO"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
     <sql id="selectUtcSchedulPlanVo">
-        select ID, PLAN_NAME, SIGNAL_ID, PLAN_MONTH, PLAN_WEEK, PLAN_DAY, INTERVAL_ID, SCHEDUL_NO from utc_schedul_plan
+        select ID, PLAN_NAME, SIGNAL_ID, PLAN_MONTH, PLAN_WEEK, PLAN_DAY, INTERVAL_ID,
+               SCHEDUL_NO, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_schedul_plan
     </sql>
 
     <select id="selectUtcSchedulPlanList" parameterType="UtcSchedulPlan" resultMap="UtcSchedulPlanResult">
@@ -48,6 +53,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="planDay != null">PLAN_DAY,</if>
             <if test="intervalId != null">INTERVAL_ID,</if>
             <if test="schedulNo != null">SCHEDUL_NO,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
@@ -58,6 +65,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="planDay != null">#{planDay},</if>
             <if test="intervalId != null">#{intervalId},</if>
             <if test="schedulNo != null">#{schedulNo},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
          </trim>
     </insert>
 
@@ -71,6 +80,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="planDay != null">PLAN_DAY = #{planDay},</if>
             <if test="intervalId != null">INTERVAL_ID = #{intervalId},</if>
             <if test="schedulNo != null">SCHEDUL_NO = #{schedulNo},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
     </update>

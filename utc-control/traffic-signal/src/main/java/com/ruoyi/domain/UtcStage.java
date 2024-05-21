@@ -136,6 +136,9 @@ public class UtcStage extends BaseEntity
             .append("redYellow", getRedYellow())
             .append("YELLOW", getYellow())
             .append("allRed", getAllRed())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
             .append("updateTime", getUpdateTime())
             .toString();
     }

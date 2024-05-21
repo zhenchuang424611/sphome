@@ -107,6 +107,10 @@ public class UtcStagePlan extends BaseEntity
             .append("stageTime", getStageTime())
             .append("shieldFlag", getShieldFlag())
             .append("forbidFlag", getForbidFlag())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

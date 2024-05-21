@@ -83,6 +83,7 @@ public class UtcPhaseLampgroupController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody UtcPhaseLampgroup utcPhaseLampgroup)
     {
+        utcPhaseLampgroup.setCreateBy(getUsername());
         return toAjax(utcPhaseLampgroupService.insertUtcPhaseLampgroup(utcPhaseLampgroup));
     }
 
@@ -95,6 +96,7 @@ public class UtcPhaseLampgroupController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody UtcPhaseLampgroup utcPhaseLampgroup)
     {
+        utcPhaseLampgroup.setUpdateBy(getUsername());
         return toAjax(utcPhaseLampgroupService.updateUtcPhaseLampgroup(utcPhaseLampgroup));
     }
 

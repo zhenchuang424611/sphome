@@ -83,6 +83,7 @@ public class UtcPlanController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody UtcPlan utcPlan)
     {
+        utcPlan.setCreateBy(getUsername());
         return toAjax(utcPlanService.insertUtcPlan(utcPlan));
     }
 
@@ -95,6 +96,7 @@ public class UtcPlanController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody UtcPlan utcPlan)
     {
+        utcPlan.setUpdateBy(getUsername());
         return toAjax(utcPlanService.updateUtcPlan(utcPlan));
     }
 

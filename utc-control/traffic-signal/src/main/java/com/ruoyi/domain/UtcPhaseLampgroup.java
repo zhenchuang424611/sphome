@@ -48,6 +48,10 @@ public class UtcPhaseLampgroup extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("lampgroupId", getLampgroupId())
             .append("phaseId", getPhaseId())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
+            .append("updateTime", getUpdateTime())
             .toString();
     }
 }

@@ -83,6 +83,7 @@ public class UtcSchedulPlanController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody UtcSchedulPlan utcSchedulPlan)
     {
+        utcSchedulPlan.setCreateBy(getUsername());
         return toAjax(utcSchedulPlanService.insertUtcSchedulPlan(utcSchedulPlan));
     }
 
@@ -95,6 +96,7 @@ public class UtcSchedulPlanController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody UtcSchedulPlan utcSchedulPlan)
     {
+        utcSchedulPlan.setUpdateBy(getUsername());
         return toAjax(utcSchedulPlanService.updateUtcSchedulPlan(utcSchedulPlan));
     }
 

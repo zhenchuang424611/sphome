@@ -109,6 +109,9 @@ public class UtcPlan extends BaseEntity
             .append("cycleLen", getCycleLen())
             .append("coordPhaseNo", getCoordPhaseNo())
             .append("offSet", getOffSet())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
+            .append("updateBy", getUpdateBy())
             .append("updateTime", getUpdateTime())
             .toString();
     }
