@@ -27,7 +27,7 @@ public class EmsDetsServiceImpl implements IEmsDetsService
      * @return 【请填写功能名称】
      */
     @Override
-    public EmsDets selectEmsDetsByID(String ID)
+    public EmsDets selectEmsDetsByID(Long ID)
     {
         return emsDetsMapper.selectEmsDetsByID(ID);
     }
@@ -76,7 +76,7 @@ public class EmsDetsServiceImpl implements IEmsDetsService
      * @return 结果
      */
     @Override
-    public int deleteEmsDetsByIDs(String[] IDs)
+    public int deleteEmsDetsByIDs(Long[] IDs)
     {
         return emsDetsMapper.deleteEmsDetsByIDs(IDs);
     }
@@ -88,7 +88,7 @@ public class EmsDetsServiceImpl implements IEmsDetsService
      * @return 结果
      */
     @Override
-    public int deleteEmsDetsByID(String ID)
+    public int deleteEmsDetsByID(Long ID)
     {
         return emsDetsMapper.deleteEmsDetsByID(ID);
     }

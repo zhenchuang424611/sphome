@@ -22,7 +22,7 @@ public class BaseCrosses extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 路口ID全局唯一区域ID码+5-sn */
-    private String id;
+    private Long id;
 
     /** 区域ID码[6+3]+3 */
     @Excel(name = "区域ID码[6+3]+3")
@@ -70,11 +70,11 @@ public class BaseCrosses extends BaseEntity
     @ApiModelProperty(value="矢量图二进制存储")
     private String vecToGram;
 
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

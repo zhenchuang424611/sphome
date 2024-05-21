@@ -76,7 +76,7 @@ public class BaseCrossesController extends BaseController
     @ApiOperation(value="获取路口信息详细信息")
     @PreAuthorize("@ss.hasPermi('system:crosses:query')")
     @GetMapping(value = "/{ID}")
-    public AjaxResult getInfo(@PathVariable("ID") String ID)
+    public AjaxResult getInfo(@PathVariable("ID") Long ID)
     {
         return success(baseCrossesService.selectBaseCrossesByID(ID));
     }
@@ -108,13 +108,25 @@ public class BaseCrossesController extends BaseController
     }
 
     /**
+     * 根据路口id删除路口信息
+     */
+    @ApiOperation(value = "根据路口id删除路口信息")
+    @PreAuthorize("@ss.hasPermi('system:crosses:remove')")
+    @Log(title = "根据路口id删除路口信息", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody BaseCrosses baseCrosses){
+        Long id = baseCrosses.getId();
+        return toAjax(baseCrossesService.deleteBaseCrossesByID(id));
+    }
+
+    /**
      * 删除路口信息
      */
     @ApiOperation(value="删除路口信息")
     @PreAuthorize("@ss.hasPermi('system:crosses:remove')")
     @Log(title = "路口信息", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
-    public AjaxResult remove(@PathVariable String[] IDs)
+    public AjaxResult remove(@PathVariable Long[] IDs)
     {
         return toAjax(baseCrossesService.deleteBaseCrossesByIDs(IDs));
     }

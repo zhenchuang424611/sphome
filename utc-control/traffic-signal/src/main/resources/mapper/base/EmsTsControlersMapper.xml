@@ -31,7 +31,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
 
-    <select id="selectEmsTsControlersByID" parameterType="String" resultMap="EmsTsControlersResult">
+    <select id="selectEmsTsControlersByID" parameterType="Long" resultMap="EmsTsControlersResult">
         <include refid="selectEmsTsControlersVo"/>
         where ID = #{id}
     </select>
@@ -71,11 +71,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where ID = #{id}
     </update>
 
-    <delete id="deleteEmsTsControlersByID" parameterType="String">
+    <delete id="deleteEmsTsControlersByID" parameterType="Long">
         delete from ems_ts_controlers where ID = #{id}
     </delete>
 
-    <delete id="deleteEmsTsControlersByIDs" parameterType="String">
+    <delete id="deleteEmsTsControlersByIDs" parameterType="Long">
         delete from ems_ts_controlers where ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
             #{id}

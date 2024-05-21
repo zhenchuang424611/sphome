@@ -33,7 +33,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
      * @return 路口信息
      */
     @Override
-    public BaseCrosses selectBaseCrossesByID(String ID)
+    public BaseCrosses selectBaseCrossesByID(Long ID)
     {
         return baseCrossesMapper.selectBaseCrossesByID(ID);
     }
@@ -106,7 +106,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
      * @return 结果
      */
     @Override
-    public int deleteBaseCrossesByIDs(String[] IDs)
+    public int deleteBaseCrossesByIDs(Long[] IDs)
     {
         return baseCrossesMapper.deleteBaseCrossesByIDs(IDs);
     }
@@ -118,7 +118,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
      * @return 结果
      */
     @Override
-    public int deleteBaseCrossesByID(String ID)
+    public int deleteBaseCrossesByID(Long ID)
     {
         return baseCrossesMapper.deleteBaseCrossesByID(ID);
     }
@@ -129,7 +129,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
         if (node.getId().equals(regionId)){
             // 创建TreeSelect对象并添加到当前节点的children
             TreeSelect baseCrossNode = new TreeSelect();
-            baseCrossNode.setId(Long.parseLong(baseCross.getId()));
+            baseCrossNode.setId(baseCross.getId());
             baseCrossNode.setLabel(baseCross.getCrossName());
             baseCrossNode.setChildren(new ArrayList<>());
             node.getChildren().add(baseCrossNode);

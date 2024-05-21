@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("车道接口")
 @RestController
 @RequestMapping("/system/lanes")
 public class BaseLanesController extends BaseController
@@ -40,7 +40,7 @@ public class BaseLanesController extends BaseController
     /**
      * 查询【请填写功能名称】列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询车道列表")
     @PreAuthorize("@ss.hasPermi('system:lanes:list')")
     @GetMapping("/list")
     public TableDataInfo list(BaseLanes baseLanes)
@@ -54,7 +54,7 @@ public class BaseLanesController extends BaseController
      * 导出【请填写功能名称】列表
      */
     @PreAuthorize("@ss.hasPermi('system:lanes:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "车道", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, BaseLanes baseLanes)
     {
@@ -66,7 +66,7 @@ public class BaseLanesController extends BaseController
     /**
      * 获取【请填写功能名称】详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取车道详细信息")
     @PreAuthorize("@ss.hasPermi('system:lanes:query')")
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
@@ -77,9 +77,9 @@ public class BaseLanesController extends BaseController
     /**
      * 新增【请填写功能名称】
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增车道")
     @PreAuthorize("@ss.hasPermi('system:lanes:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "车道", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody BaseLanes baseLanes)
     {
@@ -90,9 +90,9 @@ public class BaseLanesController extends BaseController
     /**
      * 修改【请填写功能名称】
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改车道")
     @PreAuthorize("@ss.hasPermi('system:lanes:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "车道", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody BaseLanes baseLanes)
     {
@@ -101,11 +101,23 @@ public class BaseLanesController extends BaseController
     }
 
     /**
+     * 根据车道id删除车道
+     */
+    @ApiOperation(value = "根据车道id删除车道")
+    @PreAuthorize("@ss.hasPermi('system:lanes:remove')")
+    @Log(title = "车道", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody BaseLanes baseLanes){
+        Long id = baseLanes.getId();
+        return toAjax(baseLanesService.deleteBaseLanesByID(id));
+    }
+
+    /**
      * 删除【请填写功能名称】
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="删除车道")
     @PreAuthorize("@ss.hasPermi('system:lanes:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "车道", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs)
     {

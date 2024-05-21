@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("灯组类型接口")
 @RestController
 @RequestMapping("/system/lampgroupTypes")
 public class BaseLampgroupTypesController extends BaseController
@@ -40,7 +40,7 @@ public class BaseLampgroupTypesController extends BaseController
     /**
      * 查询【请填写功能名称】列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询灯组类型列表")
     @PreAuthorize("@ss.hasPermi('system:types:list')")
     @GetMapping("/list")
     public TableDataInfo list(BaseLampgroupTypes baseLampgroupTypes)
@@ -54,7 +54,7 @@ public class BaseLampgroupTypesController extends BaseController
      * 导出【请填写功能名称】列表
      */
     @PreAuthorize("@ss.hasPermi('system:types:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "灯组类型", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, BaseLampgroupTypes baseLampgroupTypes)
     {
@@ -66,7 +66,7 @@ public class BaseLampgroupTypesController extends BaseController
     /**
      * 获取【请填写功能名称】详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取灯组类型详细信息")
     @PreAuthorize("@ss.hasPermi('system:types:query')")
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
@@ -77,9 +77,9 @@ public class BaseLampgroupTypesController extends BaseController
     /**
      * 新增【请填写功能名称】
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增灯组类型")
     @PreAuthorize("@ss.hasPermi('system:types:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "灯组类型", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody BaseLampgroupTypes baseLampgroupTypes)
     {
@@ -90,9 +90,9 @@ public class BaseLampgroupTypesController extends BaseController
     /**
      * 修改【请填写功能名称】
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改灯组类型")
     @PreAuthorize("@ss.hasPermi('system:types:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "灯组类型", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody BaseLampgroupTypes baseLampgroupTypes)
     {
@@ -101,11 +101,23 @@ public class BaseLampgroupTypesController extends BaseController
     }
 
     /**
+     * 根据灯组类型id删除灯组类型
+     */
+    @ApiOperation(value = "根据id删除灯组类型")
+    @PreAuthorize("@ss.hasPermi('system:types:remove')")
+    @Log(title = "根据id删除灯组类型", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody BaseLampgroupTypes baseLampgroupTypes){
+        Long id = baseLampgroupTypes.getId();
+        return toAjax(baseLampgroupTypesService.deleteBaseLampgroupTypesByID(id));
+    }
+
+    /**
      * 删除【请填写功能名称】
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="删除灯组类型")
     @PreAuthorize("@ss.hasPermi('system:types:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "灯组类型", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs)
     {

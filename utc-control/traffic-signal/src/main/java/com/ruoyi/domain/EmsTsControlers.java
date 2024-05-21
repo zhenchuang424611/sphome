@@ -19,7 +19,7 @@ public class EmsTsControlers extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 12位交管部门机构代码+5位序号 */
-    private String id;
+    private Long id;
 
     /** 产品制造商id */
     @Excel(name = "产品制造商id")
@@ -41,11 +41,11 @@ public class EmsTsControlers extends BaseEntity
     @ApiModelProperty(value="产品序列号")
     private String serialNo;
 
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

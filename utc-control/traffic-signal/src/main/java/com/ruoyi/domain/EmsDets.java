@@ -19,7 +19,7 @@ public class EmsDets extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 检测器编号 全局唯一，取值路口编号+2位顺序号 */
-    private String id;
+    private Long id;
 
     /** 路口ID 全局唯一，12+5 */
     @Excel(name = "路口ID 全局唯一，12+5")
@@ -140,11 +140,11 @@ public class EmsDets extends BaseEntity
         return occupancyRate;
     }
 
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

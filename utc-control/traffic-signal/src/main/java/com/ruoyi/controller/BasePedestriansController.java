@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("人行道信号灯接口")
 @RestController
 @RequestMapping("/system/pedestrians")
 public class BasePedestriansController extends BaseController
@@ -40,7 +40,7 @@ public class BasePedestriansController extends BaseController
     /**
      * 查询【请填写功能名称】列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询人行道信号灯列表")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:list')")
     @GetMapping("/list")
     public TableDataInfo list(BasePedestrians basePedestrians)
@@ -54,19 +54,19 @@ public class BasePedestriansController extends BaseController
      * 导出【请填写功能名称】列表
      */
     @PreAuthorize("@ss.hasPermi('system:pedestrians:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "人行道信号灯", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, BasePedestrians basePedestrians)
     {
         List<BasePedestrians> list = basePedestriansService.selectBasePedestriansList(basePedestrians);
         ExcelUtil<BasePedestrians> util = new ExcelUtil<BasePedestrians>(BasePedestrians.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "人行道信号灯数据");
     }
 
     /**
      * 获取【请填写功能名称】详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取人行道信号灯详细信息")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:query')")
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
@@ -77,9 +77,9 @@ public class BasePedestriansController extends BaseController
     /**
      * 新增【请填写功能名称】
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增人行道信号灯")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "人行道信号灯", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody BasePedestrians basePedestrians)
     {
@@ -90,9 +90,9 @@ public class BasePedestriansController extends BaseController
     /**
      * 修改【请填写功能名称】
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改人行道信号灯")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "人行道信号灯", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody BasePedestrians basePedestrians)
     {
@@ -101,11 +101,23 @@ public class BasePedestriansController extends BaseController
     }
 
     /**
+     * 根据id删除人行道信号灯
+     */
+    @ApiOperation(value = "根据id删除人行道信号灯")
+    @PreAuthorize("@ss.hasPermi('system:pedestrians:remove')")
+    @Log(title = "人行道信号灯", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody BasePedestrians basePedestrians){
+        Long id = basePedestrians.getId();
+        return toAjax(basePedestriansService.deleteBasePedestriansByID(id));
+    }
+
+    /**
      * 删除【请填写功能名称】
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="删除人行道信号灯")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "人行道信号灯", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs)
     {

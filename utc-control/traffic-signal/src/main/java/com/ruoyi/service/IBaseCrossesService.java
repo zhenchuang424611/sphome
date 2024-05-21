@@ -21,7 +21,7 @@ public interface IBaseCrossesService
      * @param ID 路口信息主键
      * @return 路口信息
      */
-    public BaseCrosses selectBaseCrossesByID(String ID);
+    public BaseCrosses selectBaseCrossesByID(Long ID);
 
     /**
      * 查询路口信息列表
@@ -62,7 +62,7 @@ public interface IBaseCrossesService
      * @param IDs 需要删除的路口信息主键集合
      * @return 结果
      */
-    public int deleteBaseCrossesByIDs(String[] IDs);
+    public int deleteBaseCrossesByIDs(Long[] IDs);
 
     /**
      * 删除路口信息信息
@@ -70,5 +70,5 @@ public interface IBaseCrossesService
      * @param ID 路口信息主键
      * @return 结果
      */
-    public int deleteBaseCrossesByID(String ID);
+    public int deleteBaseCrossesByID(Long ID);
 }

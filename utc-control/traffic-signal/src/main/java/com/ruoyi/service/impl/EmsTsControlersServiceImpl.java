@@ -27,7 +27,7 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
      * @return 【请填写功能名称】
      */
     @Override
-    public EmsTsControlers selectEmsTsControlersByID(String ID)
+    public EmsTsControlers selectEmsTsControlersByID(Long ID)
     {
         return emsTsControlersMapper.selectEmsTsControlersByID(ID);
     }
@@ -76,7 +76,7 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
      * @return 结果
      */
     @Override
-    public int deleteEmsTsControlersByIDs(String[] IDs)
+    public int deleteEmsTsControlersByIDs(Long[] IDs)
     {
         return emsTsControlersMapper.deleteEmsTsControlersByIDs(IDs);
     }
@@ -88,7 +88,7 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
      * @return 结果
      */
     @Override
-    public int deleteEmsTsControlersByID(String ID)
+    public int deleteEmsTsControlersByID(Long ID)
     {
         return emsTsControlersMapper.deleteEmsTsControlersByID(ID);
     }

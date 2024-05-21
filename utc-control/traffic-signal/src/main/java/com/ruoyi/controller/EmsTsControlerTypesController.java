@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("信号机类型编码接口")
 @RestController
 @RequestMapping("/system/emsTypes")
 public class EmsTsControlerTypesController extends BaseController
@@ -40,7 +40,7 @@ public class EmsTsControlerTypesController extends BaseController
     /**
      * 查询【请填写功能名称】列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询信号机类型编码列表")
     @PreAuthorize("@ss.hasPermi('system:types:list')")
     @GetMapping("/list")
     public TableDataInfo list(EmsTsControlerTypes emsTsControlerTypes)
@@ -54,19 +54,19 @@ public class EmsTsControlerTypesController extends BaseController
      * 导出【请填写功能名称】列表
      */
     @PreAuthorize("@ss.hasPermi('system:types:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "信号机类型编码", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, EmsTsControlerTypes emsTsControlerTypes)
     {
         List<EmsTsControlerTypes> list = emsTsControlerTypesService.selectEmsTsControlerTypesList(emsTsControlerTypes);
         ExcelUtil<EmsTsControlerTypes> util = new ExcelUtil<EmsTsControlerTypes>(EmsTsControlerTypes.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "信号机类型编码数据");
     }
 
     /**
      * 获取【请填写功能名称】详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取信号机类型编码详细信息")
     @PreAuthorize("@ss.hasPermi('system:types:query')")
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
@@ -77,9 +77,9 @@ public class EmsTsControlerTypesController extends BaseController
     /**
      * 新增【请填写功能名称】
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增信号机类型编码")
     @PreAuthorize("@ss.hasPermi('system:types:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "信号机类型编码", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody EmsTsControlerTypes emsTsControlerTypes)
     {
@@ -90,9 +90,9 @@ public class EmsTsControlerTypesController extends BaseController
     /**
      * 修改【请填写功能名称】
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改信号机类型编码")
     @PreAuthorize("@ss.hasPermi('system:types:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "信号机类型编码", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody EmsTsControlerTypes emsTsControlerTypes)
     {
@@ -101,11 +101,23 @@ public class EmsTsControlerTypesController extends BaseController
     }
 
     /**
+     * 根据id删除信号机类型编码
+     */
+    @ApiOperation(value = "根据id删除信号机类型编码信息")
+    @PreAuthorize("@ss.hasPermi('system:types:remove')")
+    @Log(title = "信号机类型编码", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody EmsTsControlerTypes emsTsControlerTypes){
+        Long id = emsTsControlerTypes.getId();
+        return toAjax(emsTsControlerTypesService.deleteEmsTsControlerTypesByID(id));
+    }
+
+    /**
      * 删除【请填写功能名称】
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="删除信号机类型编码")
     @PreAuthorize("@ss.hasPermi('system:types:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "信号机类型编码", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs)
     {

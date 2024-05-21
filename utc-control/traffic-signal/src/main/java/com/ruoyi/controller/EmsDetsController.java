@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("【请填写功能名称】")
+@Api("检测器接口")
 @RestController
 @RequestMapping("/system/dets")
 public class EmsDetsController extends BaseController
@@ -40,7 +40,7 @@ public class EmsDetsController extends BaseController
     /**
      * 查询【请填写功能名称】列表
      */
-    @ApiOperation(value="查询【请填写功能名称】列表")
+    @ApiOperation(value="查询检测器列表")
     @PreAuthorize("@ss.hasPermi('system:dets:list')")
     @GetMapping("/list")
     public TableDataInfo list(EmsDets emsDets)
@@ -54,22 +54,22 @@ public class EmsDetsController extends BaseController
      * 导出【请填写功能名称】列表
      */
     @PreAuthorize("@ss.hasPermi('system:dets:export')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @Log(title = "检测器", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, EmsDets emsDets)
     {
         List<EmsDets> list = emsDetsService.selectEmsDetsList(emsDets);
         ExcelUtil<EmsDets> util = new ExcelUtil<EmsDets>(EmsDets.class);
-        util.exportExcel(response, list, "【请填写功能名称】数据");
+        util.exportExcel(response, list, "检测器数据");
     }
 
     /**
      * 获取【请填写功能名称】详细信息
      */
-    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @ApiOperation(value="获取检测器详细信息")
     @PreAuthorize("@ss.hasPermi('system:dets:query')")
     @GetMapping(value = "/{ID}")
-    public AjaxResult getInfo(@PathVariable("ID") String ID)
+    public AjaxResult getInfo(@PathVariable("ID") Long ID)
     {
         return success(emsDetsService.selectEmsDetsByID(ID));
     }
@@ -77,9 +77,9 @@ public class EmsDetsController extends BaseController
     /**
      * 新增【请填写功能名称】
      */
-    @ApiOperation(value="新增【请填写功能名称】")
+    @ApiOperation(value="新增检测器")
     @PreAuthorize("@ss.hasPermi('system:dets:add')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @Log(title = "检测器", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody EmsDets emsDets)
     {
@@ -90,9 +90,9 @@ public class EmsDetsController extends BaseController
     /**
      * 修改【请填写功能名称】
      */
-    @ApiOperation(value="修改【请填写功能名称】")
+    @ApiOperation(value="修改检测器")
     @PreAuthorize("@ss.hasPermi('system:dets:edit')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @Log(title = "检测器", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody EmsDets emsDets)
     {
@@ -101,13 +101,25 @@ public class EmsDetsController extends BaseController
     }
 
     /**
+     * 根据id删除检测器
+     */
+    @ApiOperation(value = "根据id删除检测器")
+    @PreAuthorize("@ss.hasPermi('system:dets:remove')")
+    @Log(title = "检测器", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody EmsDets emsDets){
+        Long id = emsDets.getId();
+        return toAjax(emsDetsService.deleteEmsDetsByID(id));
+    }
+
+    /**
      * 删除【请填写功能名称】
      */
-    @ApiOperation(value="删除【请填写功能名称】")
+    @ApiOperation(value="删除检测器")
     @PreAuthorize("@ss.hasPermi('system:dets:remove')")
-    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+    @Log(title = "检测器", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
-    public AjaxResult remove(@PathVariable String[] IDs)
+    public AjaxResult remove(@PathVariable Long[] IDs)
     {
         return toAjax(emsDetsService.deleteEmsDetsByIDs(IDs));
     }

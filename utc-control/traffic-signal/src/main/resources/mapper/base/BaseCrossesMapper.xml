@@ -42,7 +42,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
 
-    <select id="selectBaseCrossesByID" parameterType="String" resultMap="BaseCrossesResult">
+    <select id="selectBaseCrossesByID" parameterType="Long" resultMap="BaseCrossesResult">
         <include refid="selectBaseCrossesVo"/>
         where ID = #{id}
     </select>
@@ -97,11 +97,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where ID = #{id}
     </update>
 
-    <delete id="deleteBaseCrossesByID" parameterType="String">
+    <delete id="deleteBaseCrossesByID" parameterType="Long">
         delete from base_crosses where ID = #{id}
     </delete>
 
-    <delete id="deleteBaseCrossesByIDs" parameterType="String">
+    <delete id="deleteBaseCrossesByIDs" parameterType="Long">
         delete from base_crosses where ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
             #{id}
