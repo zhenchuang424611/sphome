@@ -85,6 +85,7 @@ public class UtcStageController extends BaseController
     {
         utcStage.setCreateBy(getUsername());
         utcStageService.insertUtcStage(utcStage);
+        System.out.println(Math.toIntExact(utcStage.getId()));
         return toAjax(Math.toIntExact(utcStage.getId()));
     }
 

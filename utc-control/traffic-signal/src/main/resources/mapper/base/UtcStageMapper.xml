@@ -42,7 +42,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where ID = #{id}
     </select>
 
-    <insert id="insertUtcStage" parameterType="UtcStage">
+    <insert id="insertUtcStage" parameterType="UtcStage" useGeneratedKeys="true" keyProperty="id">
         insert into utc_stage
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
