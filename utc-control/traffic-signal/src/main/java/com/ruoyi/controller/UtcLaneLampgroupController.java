@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("车道灯组关系接口")
+@Api(tags = "车道灯组关系接口")
 @RestController
 @RequestMapping("/system/laneLampgroup")
 public class UtcLaneLampgroupController extends BaseController

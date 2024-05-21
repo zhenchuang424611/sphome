@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("相位灯组关系接口")
+@Api(tags = "相位灯组关系接口")
 @RestController
 @RequestMapping("/system/phaseLampgroup")
 public class UtcPhaseLampgroupController extends BaseController

@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("车道接口")
+@Api(tags = "车道接口")
 @RestController
 @RequestMapping("/system/lanes")
 public class BaseLanesController extends BaseController

@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("信号机类型编码接口")
+@Api(tags = "信号机类型编码接口")
 @RestController
 @RequestMapping("/system/emsTypes")
 public class EmsTsControlerTypesController extends BaseController

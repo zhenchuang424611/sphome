@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("灯组类型接口")
+@Api(tags = "灯组类型接口")
 @RestController
 @RequestMapping("/system/lampgroupTypes")
 public class BaseLampgroupTypesController extends BaseController

@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-20
  */
-@Api("检测器接口")
+@Api(tags = "检测器接口")
 @RestController
 @RequestMapping("/system/dets")
 public class EmsDetsController extends BaseController

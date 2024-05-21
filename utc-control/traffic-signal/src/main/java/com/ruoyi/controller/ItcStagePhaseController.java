@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-15
  */
-@Api("相位阶段接口")
+@Api(tags = "相位阶段接口")
 @RestController
 @RequestMapping("/system/stagePhase")
 public class ItcStagePhaseController extends BaseController

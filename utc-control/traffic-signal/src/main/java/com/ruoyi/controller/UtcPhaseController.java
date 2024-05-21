@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-15
  */
-@Api("相位参数接口")
+@Api(tags = "相位参数接口")
 @RestController
 @RequestMapping("/system/phase")
 public class UtcPhaseController extends BaseController
