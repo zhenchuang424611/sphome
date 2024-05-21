@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.UtcPlanMapper">
+
+    <resultMap type="UtcPlan" id="UtcPlanResult">
+        <result property="id"    column="ID"    />
+        <result property="crossId"    column="CROSS_ID"    />
+        <result property="planNo"    column="PLAN_NO"    />
+        <result property="cycleLen"    column="CYCLE_LEN"    />
+        <result property="coordPhaseNo"    column="COORD_PHASE_NO"    />
+        <result property="offSet"    column="OFF_SET"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+    </resultMap>
+
+    <sql id="selectUtcPlanVo">
+        select ID, CROSS_ID, PLAN_NO, CYCLE_LEN, COORD_PHASE_NO, OFF_SET, UPDATE_TIME from utc_plan
+    </sql>
+
+    <select id="selectUtcPlanList" parameterType="UtcPlan" resultMap="UtcPlanResult">
+        <include refid="selectUtcPlanVo"/>
+        <where>
+            <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
+            <if test="planNo != null "> and PLAN_NO = #{planNo}</if>
+            <if test="cycleLen != null "> and CYCLE_LEN = #{cycleLen}</if>
+            <if test="coordPhaseNo != null "> and COORD_PHASE_NO = #{coordPhaseNo}</if>
+            <if test="offSet != null "> and OFF_SET = #{offSet}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+        </where>
+    </select>
+
+    <select id="selectUtcPlanByID" parameterType="Long" resultMap="UtcPlanResult">
+        <include refid="selectUtcPlanVo"/>
+        where ID = #{id}
+    </select>
+
+    <insert id="insertUtcPlan" parameterType="UtcPlan">
+        insert into utc_plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">ID,</if>
+            <if test="crossId != null and crossId != ''">CROSS_ID,</if>
+            <if test="planNo != null">PLAN_NO,</if>
+            <if test="cycleLen != null">CYCLE_LEN,</if>
+            <if test="coordPhaseNo != null">COORD_PHASE_NO,</if>
+            <if test="offSet != null">OFF_SET,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="crossId != null and crossId != ''">#{crossId},</if>
+            <if test="planNo != null">#{planNo},</if>
+            <if test="cycleLen != null">#{cycleLen},</if>
+            <if test="coordPhaseNo != null">#{coordPhaseNo},</if>
+            <if test="offSet != null">#{offSet},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUtcPlan" parameterType="UtcPlan">
+        update utc_plan
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
+            <if test="planNo != null">PLAN_NO = #{planNo},</if>
+            <if test="cycleLen != null">CYCLE_LEN = #{cycleLen},</if>
+            <if test="coordPhaseNo != null">COORD_PHASE_NO = #{coordPhaseNo},</if>
+            <if test="offSet != null">OFF_SET = #{offSet},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteUtcPlanByID" parameterType="Long">
+        delete from utc_plan where ID = #{id}
+    </delete>
+
+    <delete id="deleteUtcPlanByIDs" parameterType="String">
+        delete from utc_plan where ID in
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

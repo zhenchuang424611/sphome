@@ -21,7 +21,7 @@ public class UtcPhase extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 相位id */
-    private Long ID;
+    private Long id;
 
     /** $column.columnComment */
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
@@ -41,7 +41,7 @@ public class UtcPhase extends BaseEntity
     /** 相位特征：是否为关键相位 0/1 */
     @Excel(name = "相位特征：是否为关键相位 0/1")
     @ApiModelProperty(value="相位特征：是否为关键相位 0/1")
-    private Integer FEATURE;
+    private Integer feature;
 
     /** 行人绿灯-s    0-255 */
     @Excel(name = "行人绿灯-s    0-255")
@@ -86,7 +86,7 @@ public class UtcPhase extends BaseEntity
     /** 扩展 */
     @Excel(name = "扩展")
     @ApiModelProperty(value="扩展")
-    private Long ADDITIONAL;
+    private Long additional;
 
     /** 是否固定相位 */
     @Excel(name = "是否固定相位")
@@ -147,15 +147,14 @@ public class UtcPhase extends BaseEntity
     @ApiModelProperty(value = "渠化信息")
     private String channelization;
 
-    public void setID(Long ID)
-    {
-        this.ID = ID;
+    public Long getId() {
+        return id;
     }
 
-    public Long getID()
-    {
-        return ID;
+    public void setId(Long id) {
+        this.id = id;
     }
+
     public void setCrossId(String crossId)
     {
         this.crossId = crossId;
@@ -183,15 +182,15 @@ public class UtcPhase extends BaseEntity
     {
         return phaseName;
     }
-    public void setFEATURE(Integer FEATURE)
-    {
-        this.FEATURE = FEATURE;
+
+    public Integer getFeature() {
+        return feature;
     }
 
-    public Integer getFEATURE()
-    {
-        return FEATURE;
+    public void setFeature(Integer feature) {
+        this.feature = feature;
     }
+
     public void setPedestrianCross(Long pedestrianCross)
     {
         this.pedestrianCross = pedestrianCross;
@@ -264,15 +263,15 @@ public class UtcPhase extends BaseEntity
     {
         return flashGreen;
     }
-    public void setADDITIONAL(Long ADDITIONAL)
-    {
-        this.ADDITIONAL = ADDITIONAL;
+
+    public Long getAdditional() {
+        return additional;
     }
 
-    public Long getADDITIONAL()
-    {
-        return ADDITIONAL;
+    public void setAdditional(Long additional) {
+        this.additional = additional;
     }
+
     public void setIsFixed(Integer isFixed)
     {
         this.isFixed = isFixed;
@@ -384,11 +383,11 @@ public class UtcPhase extends BaseEntity
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("ID", getID())
+            .append("ID", getId())
             .append("crossId", getCrossId())
             .append("phaseNo", getPhaseNo())
             .append("phaseName", getPhaseName())
-            .append("FEATURE", getFEATURE())
+            .append("FEATURE", getFeature())
             .append("updateTime", getUpdateTime())
             .append("pedestrianCross", getPedestrianCross())
             .append("pedestrianClear", getPedestrianClear())
@@ -398,7 +397,7 @@ public class UtcPhase extends BaseEntity
             .append("maxGreen2", getMaxGreen2())
             .append("regularGreen", getRegularGreen())
             .append("flashGreen", getFlashGreen())
-            .append("ADDITIONAL", getADDITIONAL())
+            .append("ADDITIONAL", getAdditional())
             .append("isFixed", getIsFixed())
             .append("isTbd", getIsTbd())
             .append("isElastic", getIsElastic())

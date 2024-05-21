@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.BaseLanesMapper">
+
+    <resultMap type="BaseLanes" id="BaseLanesResult">
+        <result property="id"    column="ID"    />
+        <result property="crossId"    column="CROSS_ID"    />
+        <result property="laneNo"    column="LANE_NO"    />
+        <result property="direction"    column="DIRECTION"    />
+        <result property="attribute"    column="ATTRIBUTE"    />
+        <result property="movement"    column="MOVEMENT"    />
+        <result property="feature"    column="FEATURE"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+    </resultMap>
+
+    <sql id="selectBaseLanesVo">
+        select ID, CROSS_ID, LANE_NO, DIRECTION, ATTRIBUTE, MOVEMENT, FEATURE, UPDATE_TIME from base_lanes
+    </sql>
+
+    <select id="selectBaseLanesList" parameterType="BaseLanes" resultMap="BaseLanesResult">
+        <include refid="selectBaseLanesVo"/>
+        <where>
+            <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
+            <if test="laneNo != null "> and LANE_NO = #{laneNo}</if>
+            <if test="DIRECTION != null  and DIRECTION != ''"> and DIRECTION = #{direction}</if>
+            <if test="ATTRIBUTE != null  and ATTRIBUTE != ''"> and ATTRIBUTE = #{attribute}</if>
+            <if test="MOVEMENT != null  and MOVEMENT != ''"> and MOVEMENT = #{movement}</if>
+            <if test="FEATURE != null  and FEATURE != ''"> and FEATURE = #{feature}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+        </where>
+    </select>
+
+    <select id="selectBaseLanesByID" parameterType="Long" resultMap="BaseLanesResult">
+        <include refid="selectBaseLanesVo"/>
+        where ID = #{id}
+    </select>
+
+    <insert id="insertBaseLanes" parameterType="BaseLanes">
+        insert into base_lanes
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">ID,</if>
+            <if test="crossId != null and crossId != ''">CROSS_ID,</if>
+            <if test="laneNo != null">LANE_NO,</if>
+            <if test="direction != null">DIRECTION,</if>
+            <if test="attribute != null">ATTRIBUTE,</if>
+            <if test="movement != null">MOVEMENT,</if>
+            <if test="feature != null">FEATURE,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="crossId != null and crossId != ''">#{crossId},</if>
+            <if test="laneNo != null">#{laneNo},</if>
+            <if test="direction != null">#{direction},</if>
+            <if test="attribute != null">#{attribute},</if>
+            <if test="movement != null">#{movement},</if>
+            <if test="feature != null">#{feature},</if>
+            <if test="updateTime != null">now(),</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseLanes" parameterType="BaseLanes">
+        update base_lanes
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
+            <if test="laneNo != null">LANE_NO = #{laneNo},</if>
+            <if test="direction != null">DIRECTION = #{direction},</if>
+            <if test="attribute != null">ATTRIBUTE = #{attribute},</if>
+            <if test="movement != null">MOVEMENT = #{movement},</if>
+            <if test="feature != null">FEATURE = #{feature},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+        </trim>
+        where ID = #{id}
+    </update>
+
+    <delete id="deleteBaseLanesByID" parameterType="Long">
+        delete from base_lanes where ID = #{id}
+    </delete>
+
+    <delete id="deleteBaseLanesByIDs" parameterType="String">
+        delete from base_lanes where ID in
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

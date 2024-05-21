@@ -9,7 +9,7 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 /**
  * 【请填写功能名称】对象 utc_stage_plan
- * 
+ *
  * @author ruoyi
  * @date 2024-05-14
  */
@@ -19,7 +19,7 @@ public class UtcStagePlan extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 阶段配时方案ID */
-    private Long stageplanId;
+    private Long stagePlanId;
 
     /** 阶段ID */
     private Long stageId;
@@ -44,57 +44,56 @@ public class UtcStagePlan extends BaseEntity
     @ApiModelProperty(value="相位阶段禁止标志")
     private Integer forbidFlag;
 
-    public void setStageplanId(Long stageplanId) 
-    {
-        this.stageplanId = stageplanId;
+    public Long getStagePlanId() {
+        return stagePlanId;
     }
 
-    public Long getStageplanId() 
-    {
-        return stageplanId;
+    public void setStagePlanId(Long stagePlanId) {
+        this.stagePlanId = stagePlanId;
     }
-    public void setStageId(Long stageId) 
+
+    public void setStageId(Long stageId)
     {
         this.stageId = stageId;
     }
 
-    public Long getStageId() 
+    public Long getStageId()
     {
         return stageId;
     }
-    public void setStageSn(Integer stageSn) 
+    public void setStageSn(Integer stageSn)
     {
         this.stageSn = stageSn;
     }
 
-    public Integer getStageSn() 
+    public Integer getStageSn()
     {
         return stageSn;
     }
-    public void setStageTime(Integer stageTime) 
+    public void setStageTime(Integer stageTime)
     {
         this.stageTime = stageTime;
     }
 
-    public Integer getStageTime() 
+    public Integer getStageTime()
     {
         return stageTime;
     }
-    public void setShieldFlag(Integer shieldFlag) 
+    public void setShieldFlag(Integer shieldFlag)
     {
         this.shieldFlag = shieldFlag;
     }
 
-    public Integer getShieldFlag() 
+    public Integer getShieldFlag()
     {
         return shieldFlag;
     }
-    public void setForbidFlag(Integer forbidFlag) 
+    public void setForbidFlag(Integer forbidFlag)
     {
         this.forbidFlag = forbidFlag;
     }
 
-    public Integer getForbidFlag() 
+    public Integer getForbidFlag()
     {
         return forbidFlag;
     }
@@ -102,7 +101,7 @@ public class UtcStagePlan extends BaseEntity
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("stageplanId", getStageplanId())
+            .append("stageplanId", getStagePlanId())
             .append("stageId", getStageId())
             .append("stageSn", getStageSn())
             .append("stageTime", getStageTime())

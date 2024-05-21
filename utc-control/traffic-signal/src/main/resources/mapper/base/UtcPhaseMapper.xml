@@ -5,11 +5,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 <mapper namespace="com.ruoyi.mapper.UtcPhaseMapper">
 
     <resultMap type="UtcPhase" id="UtcPhaseResult">
-        <result property="ID"    column="ID"    />
+        <result property="id"    column="ID"    />
         <result property="crossId"    column="CROSS_ID"    />
         <result property="phaseNo"    column="PHASE_NO"    />
         <result property="phaseName"    column="PHASE_NAME"    />
-        <result property="FEATURE"    column="FEATURE"    />
+        <result property="feature"    column="FEATURE"    />
         <result property="updateTime"    column="UPDATE_TIME"    />
         <result property="pedestrianCross"    column="PEDESTRIAN_CROSS"    />
         <result property="pedestrianClear"    column="PEDESTRIAN_CLEAR"    />
@@ -19,7 +19,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="maxGreen2"    column="MAX_GREEN2"    />
         <result property="regularGreen"    column="REGULAR_GREEN"    />
         <result property="flashGreen"    column="FLASH_GREEN"    />
-        <result property="ADDITIONAL"    column="ADDITIONAL"    />
+        <result property="additional"    column="ADDITIONAL"    />
         <result property="isFixed"    column="IS_FIXED"    />
         <result property="isTbd"    column="IS_TBD"    />
         <result property="isElastic"    column="IS_ELASTIC"    />
@@ -47,7 +47,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
             <if test="phaseNo != null "> and PHASE_NO = #{phaseNo}</if>
             <if test="phaseName != null  and phaseName != ''"> and PHASE_NAME like concat('%', #{phaseName}, '%')</if>
-            <if test="FEATURE != null "> and FEATURE = #{FEATURE}</if>
+            <if test="feature != null "> and FEATURE = #{feature}</if>
             <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
             <if test="pedestrianCross != null "> and PEDESTRIAN_CROSS = #{pedestrianCross}</if>
             <if test="pedestrianClear != null "> and PEDESTRIAN_CLEAR = #{pedestrianClear}</if>
@@ -57,7 +57,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maxGreen2 != null "> and MAX_GREEN2 = #{maxGreen2}</if>
             <if test="regularGreen != null "> and REGULAR_GREEN = #{regularGreen}</if>
             <if test="flashGreen != null "> and FLASH_GREEN = #{flashGreen}</if>
-            <if test="ADDITIONAL != null "> and ADDITIONAL = #{ADDITIONAL}</if>
+            <if test="additional != null "> and ADDITIONAL = #{additional}</if>
             <if test="isFixed != null "> and IS_FIXED = #{isFixed}</if>
             <if test="isTbd != null "> and IS_TBD = #{isTbd}</if>
             <if test="isElastic != null "> and IS_ELASTIC = #{isElastic}</if>
@@ -80,17 +80,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectUtcPhaseByID" parameterType="Long" resultMap="UtcPhaseResult">
         <include refid="selectUtcPhaseVo"/>
-        where ID = #{ID}
+        where ID = #{id}
     </select>
 
     <insert id="insertUtcPhase" parameterType="UtcPhase">
         insert into utc_phase
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="ID != null">ID,</if>
+            <if test="id != null">ID,</if>
             <if test="crossId != null and crossId != ''">CROSS_ID,</if>
             <if test="phaseNo != null">PHASE_NO,</if>
             <if test="phaseName != null">PHASE_NAME,</if>
-            <if test="FEATURE != null">FEATURE,</if>
+            <if test="feature != null">FEATURE,</if>
             <if test="updateTime != null">UPDATE_TIME,</if>
             <if test="pedestrianCross != null">PEDESTRIAN_CROSS,</if>
             <if test="pedestrianClear != null">PEDESTRIAN_CLEAR,</if>
@@ -100,7 +100,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maxGreen2 != null">MAX_GREEN2,</if>
             <if test="regularGreen != null">REGULAR_GREEN,</if>
             <if test="flashGreen != null">FLASH_GREEN,</if>
-            <if test="ADDITIONAL != null">ADDITIONAL,</if>
+            <if test="additional != null">ADDITIONAL,</if>
             <if test="isFixed != null">IS_FIXED,</if>
             <if test="isTbd != null">IS_TBD,</if>
             <if test="isElastic != null">IS_ELASTIC,</if>
@@ -115,11 +115,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="channelization != null">CHANNELIZATION,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="ID != null">#{ID},</if>
+            <if test="id != null">#{id},</if>
             <if test="crossId != null and crossId != ''">#{crossId},</if>
             <if test="phaseNo != null">#{phaseNo},</if>
             <if test="phaseName != null">#{phaseName},</if>
-            <if test="FEATURE != null">#{FEATURE},</if>
+            <if test="feature != null">#{feature},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="pedestrianCross != null">#{pedestrianCross},</if>
             <if test="pedestrianClear != null">#{pedestrianClear},</if>
@@ -129,7 +129,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maxGreen2 != null">#{maxGreen2},</if>
             <if test="regularGreen != null">#{regularGreen},</if>
             <if test="flashGreen != null">#{flashGreen},</if>
-            <if test="ADDITIONAL != null">#{ADDITIONAL},</if>
+            <if test="additional != null">#{additional},</if>
             <if test="isFixed != null">#{isFixed},</if>
             <if test="isTbd != null">#{isTbd},</if>
             <if test="isElastic != null">#{isElastic},</if>
@@ -151,7 +151,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
             <if test="phaseNo != null">PHASE_NO = #{phaseNo},</if>
             <if test="phaseName != null">PHASE_NAME = #{phaseName},</if>
-            <if test="FEATURE != null">FEATURE = #{FEATURE},</if>
+            <if test="feature != null">FEATURE = #{feature},</if>
             <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
             <if test="pedestrianCross != null">PEDESTRIAN_CROSS = #{pedestrianCross},</if>
             <if test="pedestrianClear != null">PEDESTRIAN_CLEAR = #{pedestrianClear},</if>
@@ -161,7 +161,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maxGreen2 != null">MAX_GREEN2 = #{maxGreen2},</if>
             <if test="regularGreen != null">REGULAR_GREEN = #{regularGreen},</if>
             <if test="flashGreen != null">FLASH_GREEN = #{flashGreen},</if>
-            <if test="ADDITIONAL != null">ADDITIONAL = #{ADDITIONAL},</if>
+            <if test="additional != null">ADDITIONAL = #{additional},</if>
             <if test="isFixed != null">IS_FIXED = #{isFixed},</if>
             <if test="isTbd != null">IS_TBD = #{isTbd},</if>
             <if test="isElastic != null">IS_ELASTIC = #{isElastic},</if>
@@ -175,17 +175,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="isEnabled != null">IS_ENABLED = #{isEnabled},</if>
             <if test="channelization != null">CHANNELIZATION = #{channelization},</if>
         </trim>
-        where ID = #{ID}
+        where ID = #{id}
     </update>
 
     <delete id="deleteUtcPhaseByID" parameterType="Long">
-        delete from utc_phase where ID = #{ID}
+        delete from utc_phase where ID = #{id}
     </delete>
 
     <delete id="deleteUtcPhaseByIDs" parameterType="String">
         delete from utc_phase where ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
-            #{ID}
+            #{id}
         </foreach>
     </delete>
 </mapper>

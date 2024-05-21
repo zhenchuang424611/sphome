@@ -1,0 +1,112 @@
+package com.ruoyi.controller;
+
+import java.util.List;
+import javax.servlet.http.HttpServletResponse;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import com.ruoyi.common.annotation.Log;
+import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
+import com.ruoyi.common.enums.BusinessType;
+import com.ruoyi.domain.UtcSchedulPlan;
+import com.ruoyi.service.IUtcSchedulPlanService;
+import com.ruoyi.common.utils.poi.ExcelUtil;
+import com.ruoyi.common.core.page.TableDataInfo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+
+/**
+ * 【请填写功能名称】Controller
+ *
+ * @author ruoyi
+ * @date 2024-05-20
+ */
+@Api("【请填写功能名称】")
+@RestController
+@RequestMapping("/system/schedulePlan")
+public class UtcSchedulPlanController extends BaseController
+{
+    @Autowired
+    private IUtcSchedulPlanService utcSchedulPlanService;
+
+    /**
+     * 查询【请填写功能名称】列表
+     */
+    @ApiOperation(value="查询【请填写功能名称】列表")
+    @PreAuthorize("@ss.hasPermi('system:plan:list')")
+    @GetMapping("/list")
+    public TableDataInfo list(UtcSchedulPlan utcSchedulPlan)
+    {
+        startPage();
+        List<UtcSchedulPlan> list = utcSchedulPlanService.selectUtcSchedulPlanList(utcSchedulPlan);
+        return getDataTable(list);
+    }
+
+    /**
+     * 导出【请填写功能名称】列表
+     */
+    @PreAuthorize("@ss.hasPermi('system:plan:export')")
+    @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
+    @PostMapping("/export")
+    public void export(HttpServletResponse response, UtcSchedulPlan utcSchedulPlan)
+    {
+        List<UtcSchedulPlan> list = utcSchedulPlanService.selectUtcSchedulPlanList(utcSchedulPlan);
+        ExcelUtil<UtcSchedulPlan> util = new ExcelUtil<UtcSchedulPlan>(UtcSchedulPlan.class);
+        util.exportExcel(response, list, "【请填写功能名称】数据");
+    }
+
+    /**
+     * 获取【请填写功能名称】详细信息
+     */
+    @ApiOperation(value="获取【请填写功能名称】详细信息")
+    @PreAuthorize("@ss.hasPermi('system:plan:query')")
+    @GetMapping(value = "/{ID}")
+    public AjaxResult getInfo(@PathVariable("ID") Long ID)
+    {
+        return success(utcSchedulPlanService.selectUtcSchedulPlanByID(ID));
+    }
+
+    /**
+     * 新增【请填写功能名称】
+     */
+    @ApiOperation(value="新增【请填写功能名称】")
+    @PreAuthorize("@ss.hasPermi('system:plan:add')")
+    @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
+    @PostMapping
+    public AjaxResult add(@RequestBody UtcSchedulPlan utcSchedulPlan)
+    {
+        return toAjax(utcSchedulPlanService.insertUtcSchedulPlan(utcSchedulPlan));
+    }
+
+    /**
+     * 修改【请填写功能名称】
+     */
+    @ApiOperation(value="修改【请填写功能名称】")
+    @PreAuthorize("@ss.hasPermi('system:plan:edit')")
+    @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
+    @PutMapping
+    public AjaxResult edit(@RequestBody UtcSchedulPlan utcSchedulPlan)
+    {
+        return toAjax(utcSchedulPlanService.updateUtcSchedulPlan(utcSchedulPlan));
+    }
+
+    /**
+     * 删除【请填写功能名称】
+     */
+    @ApiOperation(value="删除【请填写功能名称】")
+    @PreAuthorize("@ss.hasPermi('system:plan:remove')")
+    @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
+	@DeleteMapping("/{IDs}")
+    public AjaxResult remove(@PathVariable Long[] IDs)
+    {
+        return toAjax(utcSchedulPlanService.deleteUtcSchedulPlanByIDs(IDs));
+    }
+}

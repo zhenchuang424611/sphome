@@ -1,6 +1,8 @@
 package com.ruoyi.domain;
 
 import java.math.BigDecimal;
+
+import lombok.Getter;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
@@ -10,7 +12,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
  * 路口信息对象 base_crosses
- * 
+ *
  * @author ruoyi
  * @date 2024-05-14
  */
@@ -20,7 +22,7 @@ public class BaseCrosses extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 路口ID全局唯一区域ID码+5-sn */
-    private String ID;
+    private String id;
 
     /** 区域ID码[6+3]+3 */
     @Excel(name = "区域ID码[6+3]+3")
@@ -38,9 +40,10 @@ public class BaseCrosses extends BaseEntity
     private String crossName;
 
     /** 路口特征 */
+    @Getter
     @Excel(name = "路口特征")
     @ApiModelProperty(value="路口特征")
-    private String FEATURE;
+    private String feature;
 
     /** 是否关键路口：1，是；0，不是 */
     @Excel(name = "是否关键路口：1，是；0，不是")
@@ -50,127 +53,122 @@ public class BaseCrosses extends BaseEntity
     /** 纬度 */
     @Excel(name = "纬度")
     @ApiModelProperty(value="纬度")
-    private BigDecimal LAT;
+    private BigDecimal lat;
 
     /** 经度 */
     @Excel(name = "经度")
     @ApiModelProperty(value="经度")
-    private BigDecimal LON;
+    private BigDecimal lon;
 
     /** 路口渠化图片 */
     @Excel(name = "路口渠化图片")
     @ApiModelProperty(value="路口渠化图片")
-    private String IMAGE;
+    private String image;
 
     /** 矢量图二进制存储 */
     @Excel(name = "矢量图二进制存储")
     @ApiModelProperty(value="矢量图二进制存储")
-    private String VECTOGRAM;
+    private String vecToGram;
 
-    public void setID(String ID) 
-    {
-        this.ID = ID;
+    public String getId() {
+        return id;
     }
 
-    public String getID() 
-    {
-        return ID;
+    public void setId(String id) {
+        this.id = id;
     }
-    public void setRegionId(String regionId) 
+
+    public void setRegionId(String regionId)
     {
         this.regionId = regionId;
     }
 
-    public String getRegionId() 
+    public String getRegionId()
     {
         return regionId;
     }
-    public void setTsControlerId(String tsControlerId) 
+    public void setTsControlerId(String tsControlerId)
     {
         this.tsControlerId = tsControlerId;
     }
 
-    public String getTsControlerId() 
+    public String getTsControlerId()
     {
         return tsControlerId;
     }
-    public void setCrossName(String crossName) 
+    public void setCrossName(String crossName)
     {
         this.crossName = crossName;
     }
 
-    public String getCrossName() 
+    public String getCrossName()
     {
         return crossName;
     }
-    public void setFEATURE(String FEATURE) 
-    {
-        this.FEATURE = FEATURE;
+
+    public void setFeature(String feature) {
+        this.feature = feature;
     }
 
-    public String getFEATURE() 
-    {
-        return FEATURE;
+    public String getFeature() {
+        return feature;
     }
-    public void setIsKey(Integer isKey) 
+
+    public void setIsKey(Integer isKey)
     {
         this.isKey = isKey;
     }
 
-    public Integer getIsKey() 
+    public Integer getIsKey()
     {
         return isKey;
     }
-    public void setLAT(BigDecimal LAT) 
-    {
-        this.LAT = LAT;
+
+    public BigDecimal getLat() {
+        return lat;
     }
 
-    public BigDecimal getLAT() 
-    {
-        return LAT;
-    }
-    public void setLON(BigDecimal LON) 
-    {
-        this.LON = LON;
+    public void setLat(BigDecimal lat) {
+        this.lat = lat;
     }
 
-    public BigDecimal getLON() 
-    {
-        return LON;
-    }
-    public void setIMAGE(String IMAGE) 
-    {
-        this.IMAGE = IMAGE;
+    public BigDecimal getLon() {
+        return lon;
     }
 
-    public String getIMAGE() 
-    {
-        return IMAGE;
-    }
-    public void setVECTOGRAM(String VECTOGRAM) 
-    {
-        this.VECTOGRAM = VECTOGRAM;
+    public void setLon(BigDecimal lon) {
+        this.lon = lon;
     }
 
-    public String getVECTOGRAM() 
-    {
-        return VECTOGRAM;
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public String getVecToGram() {
+        return vecToGram;
+    }
+
+    public void setVecToGram(String vecToGram) {
+        this.vecToGram = vecToGram;
     }
 
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("ID", getID())
+            .append("ID", getId())
             .append("regionId", getRegionId())
             .append("tsControlerId", getTsControlerId())
             .append("crossName", getCrossName())
-            .append("FEATURE", getFEATURE())
+            .append("FEATURE", getFeature())
             .append("isKey", getIsKey())
-            .append("LAT", getLAT())
-            .append("LON", getLON())
-            .append("IMAGE", getIMAGE())
-            .append("VECTOGRAM", getVECTOGRAM())
+            .append("LAT", getLat())
+            .append("LON", getLon())
+            .append("IMAGE", getImage())
+            .append("VECTOGRAM", getVecToGram())
             .toString();
     }
 }

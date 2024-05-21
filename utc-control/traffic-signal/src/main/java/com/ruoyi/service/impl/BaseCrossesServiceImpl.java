@@ -129,7 +129,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
         if (node.getId().equals(regionId)){
             // 创建TreeSelect对象并添加到当前节点的children
             TreeSelect baseCrossNode = new TreeSelect();
-            baseCrossNode.setId(Long.parseLong(baseCross.getID()));
+            baseCrossNode.setId(Long.parseLong(baseCross.getId()));
             baseCrossNode.setLabel(baseCross.getCrossName());
             baseCrossNode.setChildren(new ArrayList<>());
             node.getChildren().add(baseCrossNode);

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.UtcPhaseLampgroupMapper">
+
+    <resultMap type="UtcPhaseLampgroup" id="UtcPhaseLampgroupResult">
+        <result property="lampgroupId"    column="LAMPGROUP_ID"    />
+        <result property="phaseId"    column="PHASE_ID"    />
+    </resultMap>
+
+    <sql id="selectUtcPhaseLampgroupVo">
+        select LAMPGROUP_ID, PHASE_ID from utc_phase_lampgroup
+    </sql>
+
+    <select id="selectUtcPhaseLampgroupList" parameterType="UtcPhaseLampgroup" resultMap="UtcPhaseLampgroupResult">
+        <include refid="selectUtcPhaseLampgroupVo"/>
+        <where>
+        </where>
+    </select>
+
+    <select id="selectUtcPhaseLampgroupByLampgroupId" parameterType="Long" resultMap="UtcPhaseLampgroupResult">
+        <include refid="selectUtcPhaseLampgroupVo"/>
+        where LAMPGROUP_ID = #{lampgroupId}
+    </select>
+
+    <insert id="insertUtcPhaseLampgroup" parameterType="UtcPhaseLampgroup">
+        insert into utc_phase_lampgroup
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="lampgroupId != null">LAMPGROUP_ID,</if>
+            <if test="phaseId != null">PHASE_ID,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="lampgroupId != null">#{lampgroupId},</if>
+            <if test="phaseId != null">#{phaseId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUtcPhaseLampgroup" parameterType="UtcPhaseLampgroup">
+        update utc_phase_lampgroup
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="phaseId != null">PHASE_ID = #{phaseId},</if>
+        </trim>
+        where LAMPGROUP_ID = #{lampgroupId}
+    </update>
+
+    <delete id="deleteUtcPhaseLampgroupByLampgroupId" parameterType="Long">
+        delete from utc_phase_lampgroup where LAMPGROUP_ID = #{lampgroupId}
+    </delete>
+
+    <delete id="deleteUtcPhaseLampgroupByLampgroupIds" parameterType="String">
+        delete from utc_phase_lampgroup where LAMPGROUP_ID in
+        <foreach item="lampgroupId" collection="array" open="(" separator="," close=")">
+            #{lampgroupId}
+        </foreach>
+    </delete>
+</mapper>

@@ -3,9 +3,9 @@
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ruoyi.mapper.UtcStagePlanMapper">
-    
+
     <resultMap type="com.ruoyi.domain.UtcStagePlan" id="UtcStagePlanResult">
-        <result property="stageplanId"    column="STAGEPLAN_ID"    />
+        <result property="stagePlanId"    column="STAGEPLAN_ID"    />
         <result property="stageId"    column="STAGE_ID"    />
         <result property="stageSn"    column="STAGE_SN"    />
         <result property="stageTime"    column="STAGE_TIME"    />
@@ -19,23 +19,23 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectUtcStagePlanList" parameterType="UtcStagePlan" resultMap="UtcStagePlanResult">
         <include refid="selectUtcStagePlanVo"/>
-        <where>  
+        <where>
             <if test="stageSn != null "> and STAGE_SN = #{stageSn}</if>
             <if test="stageTime != null "> and STAGE_TIME = #{stageTime}</if>
             <if test="shieldFlag != null "> and SHIELD_FLAG = #{shieldFlag}</if>
             <if test="forbidFlag != null "> and FORBID_FLAG = #{forbidFlag}</if>
         </where>
     </select>
-    
+
     <select id="selectUtcStagePlanByStageplanId" parameterType="Long" resultMap="UtcStagePlanResult">
         <include refid="selectUtcStagePlanVo"/>
-        where STAGEPLAN_ID = #{stageplanId}
+        where STAGEPLAN_ID = #{stagePlanId}
     </select>
-        
+
     <insert id="insertUtcStagePlan" parameterType="UtcStagePlan">
         insert into utc_stage_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="stageplanId != null">STAGEPLAN_ID,</if>
+            <if test="stagePlanId != null">STAGEPLAN_ID,</if>
             <if test="stageId != null">STAGE_ID,</if>
             <if test="stageSn != null">STAGE_SN,</if>
             <if test="stageTime != null">STAGE_TIME,</if>
@@ -43,7 +43,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="forbidFlag != null">FORBID_FLAG,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="stageplanId != null">#{stageplanId},</if>
+            <if test="stagePlanId != null">#{stagePlanId},</if>
             <if test="stageId != null">#{stageId},</if>
             <if test="stageSn != null">#{stageSn},</if>
             <if test="stageTime != null">#{stageTime},</if>
@@ -61,17 +61,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="shieldFlag != null">SHIELD_FLAG = #{shieldFlag},</if>
             <if test="forbidFlag != null">FORBID_FLAG = #{forbidFlag},</if>
         </trim>
-        where STAGEPLAN_ID = #{stageplanId}
+        where STAGEPLAN_ID = #{stagePlanId}
     </update>
 
     <delete id="deleteUtcStagePlanByStageplanId" parameterType="Long">
-        delete from utc_stage_plan where STAGEPLAN_ID = #{stageplanId}
+        delete from utc_stage_plan where STAGEPLAN_ID = #{stagePlanId}
     </delete>
 
     <delete id="deleteUtcStagePlanByStageplanIds" parameterType="String">
-        delete from utc_stage_plan where STAGEPLAN_ID in 
+        delete from utc_stage_plan where STAGEPLAN_ID in
         <foreach item="stageplanId" collection="array" open="(" separator="," close=")">
-            #{stageplanId}
+            #{stagePlanId}
         </foreach>
     </delete>
 </mapper>
