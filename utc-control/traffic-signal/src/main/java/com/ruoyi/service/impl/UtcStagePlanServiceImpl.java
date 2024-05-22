@@ -1,12 +1,15 @@
 package com.ruoyi.service.impl;
 
 ;
+import com.ruoyi.domain.UtcPlan;
 import com.ruoyi.domain.UtcStagePlan;
+import com.ruoyi.mapper.UtcPlanMapper;
 import com.ruoyi.mapper.UtcStagePlanMapper;
 import com.ruoyi.service.IUtcStagePlanService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +25,9 @@ public class UtcStagePlanServiceImpl implements IUtcStagePlanService
 {
     @Autowired
     private UtcStagePlanMapper utcStagePlanMapper;
+
+    @Autowired
+    private UtcPlanMapper utcPlanMapper;
 
     /**
      * 查询阶段方案配时
@@ -53,6 +59,23 @@ public class UtcStagePlanServiceImpl implements IUtcStagePlanService
     @Override
     public List<UtcStagePlan> selectUtcStagePlansByStageId(Long stageId){
         return utcStagePlanMapper.selectUtcStagePlansByStageId(stageId);
+    }
+
+    /**
+     * 根据路口id，在utcPlan表获取配时方案后，基于方案的id
+     * 寻找utcStagePlan表中的stagePlanId，获取所有数据
+     */
+    public List<UtcStagePlan> selectUtcStagePlansByCrossId(Long crossId){
+        List<UtcPlan> plans = utcPlanMapper.selectUtcPlansByCrossId(crossId);
+        if (plans.size() == 0){
+            return null;
+        }
+        Long[] stageplanIds = new Long[plans.size()];
+        for (int i = 0; i < plans.size(); i++) {
+            stageplanIds[i] = plans.get(i).getId();
+        }
+        List<UtcStagePlan> results = utcStagePlanMapper.selectUtcStagePlansBystageplanIds(stageplanIds);
+        return results;
     }
 
     /**

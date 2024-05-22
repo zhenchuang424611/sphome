@@ -42,6 +42,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where STAGE_ID = #{stageId}
     </select>
 
+    <select id="selectUtcStagePlansBystageplanIds" parameterType="Long" resultMap="UtcStagePlanResult">
+        select * from utc_stage_plan
+        where STAGEPLAN_ID in
+        <foreach item="stageplanId" collection="array" open="(" separator="," close=")">
+            #{stageplanId}
+        </foreach>
+    </select>
+
     <insert id="insertUtcStagePlan" parameterType="UtcStagePlan">
         insert into utc_stage_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">

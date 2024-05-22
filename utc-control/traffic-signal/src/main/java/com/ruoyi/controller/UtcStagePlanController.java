@@ -23,7 +23,7 @@ import java.util.List;
  * @author ruoyi
  * @date 2024-05-14
  */
-@Api(tags = "阶段配时方案")
+@Api(tags = "阶段配时方案接口")
 @RestController
 @RequestMapping("/utcplan/plan")
 public class UtcStagePlanController extends BaseController
@@ -73,6 +73,22 @@ public class UtcStagePlanController extends BaseController
     @GetMapping("stage")
     public AjaxResult getByStageId(@RequestParam Long stageId){
         return success(utcStagePlanService.selectUtcStagePlansByStageId(stageId));
+    }
+
+    /**
+     * 根据路口id，在utcPlan表获取配时方案后，基于方案的id
+     * 寻找utcStagePlan表中的stagePlanId，获取所有数据
+     */
+    @ApiOperation(value="根据路口id，在utcPlan表获取配时方案后，基于方案的id寻找utcStagePlan表中的stagePlanId，获取所有数据")
+    @PreAuthorize("@ss.hasPermi('system:plan:query')")
+    @GetMapping("cross")
+    public AjaxResult getByCrossId(Long crossId){
+        List<UtcStagePlan> stagePlans = utcStagePlanService.selectUtcStagePlansByCrossId(crossId);
+        if (stagePlans != null){
+            return success(stagePlans);
+        } else {
+            return warn("未找到该路口的配时方案");
+        }
     }
 
     /**

@@ -37,6 +37,11 @@ public interface UtcStagePlanMapper
     public List<UtcStagePlan> selectUtcStagePlansByStageId(Long stageId);
 
     /**
+     * 基于一组stagePlanId进行查询
+     */
+    public List<UtcStagePlan> selectUtcStagePlansBystageplanIds(Long[] stageplanIds);
+
+    /**
      * 新增阶段方案配时
      *
      * @param utcStagePlan 阶段方案配时

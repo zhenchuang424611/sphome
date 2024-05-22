@@ -34,6 +34,12 @@ public interface IUtcStagePlanService
     public List<UtcStagePlan> selectUtcStagePlansByStageId(Long stageId);
 
     /**
+     * 根据路口id，在utcPlan表获取配时方案后，基于方案的id
+     * 寻找utcStagePlan表中的stagePlanId，获取所有数据
+     */
+    public List<UtcStagePlan> selectUtcStagePlansByCrossId(Long crossId);
+
+    /**
      * 新增阶段方案配时
      *
      * @param utcStagePlan 阶段方案配时
