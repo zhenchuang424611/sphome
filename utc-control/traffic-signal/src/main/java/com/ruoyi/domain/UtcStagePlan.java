@@ -4,6 +4,7 @@ import com.ruoyi.common.annotation.Excel;
 import com.ruoyi.common.core.domain.BaseEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
@@ -43,6 +44,11 @@ public class UtcStagePlan extends BaseEntity
     @Excel(name = "相位阶段禁止标志")
     @ApiModelProperty(value="相位阶段禁止标志")
     private Integer forbidFlag;
+
+    /** 渠化信息 */
+    @Excel(name = "渠化信息")
+    @ApiModelProperty(value="渠化信息")
+    private String channelization;
 
     public Long getStagePlanId() {
         return stagePlanId;
@@ -98,6 +104,14 @@ public class UtcStagePlan extends BaseEntity
         return forbidFlag;
     }
 
+    public String getChannelization() {
+        return channelization;
+    }
+
+    public void setChannelization(String channelization) {
+        this.channelization = channelization;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -107,6 +121,7 @@ public class UtcStagePlan extends BaseEntity
             .append("stageTime", getStageTime())
             .append("shieldFlag", getShieldFlag())
             .append("forbidFlag", getForbidFlag())
+            .append("channelization", getChannelization())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())
             .append("updateBy", getUpdateBy())
