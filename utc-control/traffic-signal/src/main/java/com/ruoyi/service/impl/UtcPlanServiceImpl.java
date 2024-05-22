@@ -45,6 +45,14 @@ public class UtcPlanServiceImpl implements IUtcPlanService
     }
 
     /**
+     * 根据路口id获取配时方案
+     */
+    @Override
+    public List<UtcPlan> selectUtcPlansByCrossId(Long crossId){
+        return utcPlanMapper.selectUtcPlansByCrossId(crossId);
+    }
+
+    /**
      * 新增配时方案
      *
      * @param utcPlan 配时方案

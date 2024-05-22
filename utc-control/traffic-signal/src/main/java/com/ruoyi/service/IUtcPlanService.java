@@ -28,6 +28,11 @@ public interface IUtcPlanService
     public List<UtcPlan> selectUtcPlanList(UtcPlan utcPlan);
 
     /**
+     * 根据路口id获取配时方案
+     */
+    public List<UtcPlan> selectUtcPlansByCrossId(Long crossId);
+
+    /**
      * 新增配时方案
      *
      * @param utcPlan 配时方案

@@ -38,6 +38,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where ID = #{id}
     </select>
 
+    <select id="selectUtcPlansByCrossId" parameterType="Long" resultMap="UtcPlanResult">
+        <include refid="selectUtcPlanVo"></include>
+        where CROSS_ID = #{crossId}
+    </select>
+
     <insert id="insertUtcPlan" parameterType="UtcPlan">
         insert into utc_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">

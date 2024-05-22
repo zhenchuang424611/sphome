@@ -48,6 +48,14 @@ public class UtcStagePlanServiceImpl implements IUtcStagePlanService
     }
 
     /**
+     * 根据阶段id获取阶段方案配时列表
+     */
+    @Override
+    public List<UtcStagePlan> selectUtcStagePlansByStageId(Long stageId){
+        return utcStagePlanMapper.selectUtcStagePlansByStageId(stageId);
+    }
+
+    /**
      * 新增阶段方案配时
      *
      * @param utcStagePlan 阶段方案配时

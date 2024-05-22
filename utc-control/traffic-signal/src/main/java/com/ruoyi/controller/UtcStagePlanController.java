@@ -66,6 +66,16 @@ public class UtcStagePlanController extends BaseController
     }
 
     /**
+     * 根据阶段id获取阶段配时方案详细信息
+     */
+    @ApiOperation(value="根据阶段id获取阶段配时方案详细信息")
+    @PreAuthorize("@ss.hasPermi('system:plan:query')")
+    @GetMapping("stage")
+    public AjaxResult getByStageId(@RequestParam Long stageId){
+        return success(utcStagePlanService.selectUtcStagePlansByStageId(stageId));
+    }
+
+    /**
      * 新增阶段方案配时
      */
     @ApiOperation(value="新增阶段配时间方案")

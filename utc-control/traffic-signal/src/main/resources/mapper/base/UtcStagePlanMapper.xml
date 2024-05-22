@@ -37,6 +37,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where STAGEPLAN_ID = #{stagePlanId}
     </select>
 
+    <select id="selectUtcStagePlansByStageId" parameterType="Long" resultMap="UtcStagePlanResult">
+        <include refid="selectUtcStagePlanVo"></include>
+        where STAGE_ID = #{stageId}
+    </select>
+
     <insert id="insertUtcStagePlan" parameterType="UtcStagePlan">
         insert into utc_stage_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">
