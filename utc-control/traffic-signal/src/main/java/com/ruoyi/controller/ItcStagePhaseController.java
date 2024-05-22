@@ -101,8 +101,10 @@ public class ItcStagePhaseController extends BaseController
 
     @ApiOperation(value = "根据stageId和phaseId删除数据")
     @PreAuthorize("@ss.hasPermi('system:phase:remove')")
-    @DeleteMapping()
-    public AjaxResult removeByStageIdAndPhaseId(@RequestParam Long stageId ,@RequestParam Long phaseId){
+    @DeleteMapping
+    public AjaxResult removeByStageIdAndPhaseId(@RequestBody ItcStagePhase itcStagePhase){
+        Long stageId = itcStagePhase.getStageId();
+        Long phaseId = itcStagePhase.getPhaseId();
         return success(itcStagePhaseService.deleteItcStagePhaseByStageIdAndPhaseId(stageId,phaseId));
     }
 
