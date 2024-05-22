@@ -46,6 +46,11 @@ public class UtcPlan extends BaseEntity
     @ApiModelProperty(value="协调相位差")
     private Long offSet;
 
+    /** 渠化信息 */
+    @Excel(name = "渠化信息")
+    @ApiModelProperty(value="渠化信息")
+    private String channelization;
+
     public Long getId() {
         return id;
     }
@@ -100,6 +105,14 @@ public class UtcPlan extends BaseEntity
         return offSet;
     }
 
+    public String getChannelization() {
+        return channelization;
+    }
+
+    public void setChannelization(String channelization) {
+        this.channelization = channelization;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -109,6 +122,7 @@ public class UtcPlan extends BaseEntity
             .append("cycleLen", getCycleLen())
             .append("coordPhaseNo", getCoordPhaseNo())
             .append("offSet", getOffSet())
+            .append("channelization", getChannelization())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())
             .append("updateBy", getUpdateBy())
