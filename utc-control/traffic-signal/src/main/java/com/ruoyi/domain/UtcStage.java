@@ -58,6 +58,11 @@ public class UtcStage extends BaseEntity
     @ApiModelProperty(value="全红时间")
     private Long allRed;
 
+    /** 渠化信息 */
+    @Excel(name = "渠化信息")
+    @ApiModelProperty(value="渠化信息")
+    private String channelization;
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -125,6 +130,18 @@ public class UtcStage extends BaseEntity
         return allRed;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public String getChannelization() {
+        return channelization;
+    }
+
+    public void setChannelization(String channelization) {
+        this.channelization = channelization;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -136,6 +153,7 @@ public class UtcStage extends BaseEntity
             .append("redYellow", getRedYellow())
             .append("YELLOW", getYellow())
             .append("allRed", getAllRed())
+            .append("channelization", getChannelization())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())
             .append("updateBy", getUpdateBy())

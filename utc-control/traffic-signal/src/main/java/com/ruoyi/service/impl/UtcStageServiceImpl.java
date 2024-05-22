@@ -45,6 +45,13 @@ public class UtcStageServiceImpl implements IUtcStageService
     }
 
     /**
+     * 根据路口id获取所有的阶段信息
+     */
+    public List<UtcStage> selectUtcStagesByCrossId(Long crossId){
+        return utcStageMapper.selectUtcStagesByCrossId(crossId);
+    }
+
+    /**
      * 新增阶段
      *
      * @param utcStage 阶段

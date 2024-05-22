@@ -75,6 +75,16 @@ public class UtcStageController extends BaseController
     }
 
     /**
+     * 根据路口id获取所有的阶段信息
+     */
+    @ApiOperation(value="根据路口id获取所有的阶段信息")
+    @PreAuthorize("@ss.hasPermi('system:stage:query')")
+    @GetMapping("/cross")
+    public AjaxResult getByCrossId(Long crossId){
+        return success(utcStageService.selectUtcStagesByCrossId(crossId));
+    }
+
+    /**
      * 新增阶段信息
      */
     @ApiOperation(value="新增阶段参数接口")

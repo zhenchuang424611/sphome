@@ -42,6 +42,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where ID = #{id}
     </select>
 
+    <select id="selectUtcStagesByCrossId" parameterType="Long" resultMap="UtcStageResult">
+        select * from utc_stage
+        where CROSS_ID = #{crossId}
+    </select>
+
     <insert id="insertUtcStage" parameterType="UtcStage" useGeneratedKeys="true" keyProperty="id">
         insert into utc_stage
         <trim prefix="(" suffix=")" suffixOverrides=",">
