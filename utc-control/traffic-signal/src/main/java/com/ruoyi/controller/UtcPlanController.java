@@ -87,7 +87,8 @@ public class UtcPlanController extends BaseController
     public AjaxResult add(@RequestBody UtcPlan utcPlan)
     {
         utcPlan.setCreateBy(getUsername());
-        return toAjax(utcPlanService.insertUtcPlan(utcPlan));
+        utcPlanService.insertUtcPlan(utcPlan);
+        return toAjax(Math.toIntExact(utcPlan.getId()));
     }
 
     /**

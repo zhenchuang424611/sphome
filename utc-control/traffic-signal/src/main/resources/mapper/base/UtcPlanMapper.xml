@@ -43,7 +43,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where CROSS_ID = #{crossId}
     </select>
 
-    <insert id="insertUtcPlan" parameterType="UtcPlan">
+    <insert id="insertUtcPlan" parameterType="UtcPlan" useGeneratedKeys="true" keyProperty="id">
         insert into utc_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
