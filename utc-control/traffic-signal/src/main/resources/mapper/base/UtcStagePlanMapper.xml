@@ -59,6 +59,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="stageTime != null">STAGE_TIME,</if>
             <if test="shieldFlag != null">SHIELD_FLAG,</if>
             <if test="forbidFlag != null">FORBID_FLAG,</if>
+            <if test="channelization != null">CHENNELIZATION,</if>
             <if test="createBy != null and createBy != ''">CREATE_BY,</if>
             CREATE_TIME
          </trim>
@@ -69,6 +70,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="stageTime != null">#{stageTime},</if>
             <if test="shieldFlag != null">#{shieldFlag},</if>
             <if test="forbidFlag != null">#{forbidFlag},</if>
+            <if test="channelization != null">#{channelization},</if>
             <if test="createBy != null and createBy != ''">#{createBy},</if>
             sysdate()
          </trim>
