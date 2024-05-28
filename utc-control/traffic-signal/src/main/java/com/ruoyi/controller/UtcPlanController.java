@@ -80,7 +80,7 @@ public class UtcPlanController extends BaseController
     @ApiOperation(value="通过crossId查找数据")
     @PreAuthorize("@ss.hasPermi('system:plan:query')")
     @GetMapping(value = "/cross")
-    public AjaxResult getByCrossId(@PathVariable("crossId")Long crossId){
+    public AjaxResult getByCrossId(Long crossId){
         return success(utcPlanService.selectUtcPlanByCrossId(crossId));
     }
 
