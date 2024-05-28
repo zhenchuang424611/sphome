@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.UtcPlanSchemeMapper">
+
+    <resultMap type="UtcPlanScheme" id="UtcPlanSchemeResult">
+        <result property="crossId"    column="CROSS_ID"    />
+        <result property="startTime"    column="START_TIME"    />
+        <result property="operatingMode"    column="OPERATING_MODE"    />
+        <result property="schemeId"    column="SCHEME_ID"    />
+        <result property="planId"    column="PLAN_ID"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
+    </resultMap>
+
+    <sql id="selectUtcPlanSchemeVo">
+        select CROSS_ID, START_TIME, OPERATING_MODE, SCHEME_ID, PLAN_ID,
+               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_plan_scheme
+    </sql>
+
+    <select id="selectUtcPlanSchemeList" parameterType="UtcPlanScheme" resultMap="UtcPlanSchemeResult">
+        <include refid="selectUtcPlanSchemeVo"/>
+        <where>
+            <if test="crossId != null "> and CROSS_ID = #{crossId}</if>
+            <if test="startTime != null "> and START_TIME = #{startTime}</if>
+            <if test="operatingMode != null "> and OPERATING_MODE = #{operatingMode}</if>
+            <if test="schemeId != null "> and SCHEME_ID = #{schemeId}</if>
+            <if test="planId != null "> and PLAN_ID = #{planId}</if>
+        </where>
+    </select>
+
+    <select id="selectUtcPlanSchemeByCrossId" parameterType="Long" resultMap="UtcPlanSchemeResult">
+        <include refid="selectUtcPlanSchemeVo"/>
+        where CROSS_ID = #{crossId}
+    </select>
+
+    <insert id="insertUtcPlanScheme" parameterType="UtcPlanScheme">
+        insert into utc_plan_scheme
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="crossId != null">CROSS_ID,</if>
+            <if test="startTime != null">START_TIME,</if>
+            <if test="operatingMode != null">OPERATING_MODE,</if>
+            <if test="schemeId != null">SCHEME_ID,</if>
+            <if test="planId != null">PLAN_ID,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="crossId != null">#{crossId},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="operatingMode != null">#{operatingMode},</if>
+            <if test="schemeId != null">#{schemeId},</if>
+            <if test="planId != null">#{planId},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+         </trim>
+    </insert>
+
+    <update id="updateUtcPlanScheme" parameterType="UtcPlanScheme">
+        update utc_plan_scheme
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="startTime != null">START_TIME = #{startTime},</if>
+            <if test="operatingMode != null">OPERATING_MODE = #{operatingMode},</if>
+            <if test="schemeId != null">SCHEME_ID = #{schemeId},</if>
+            <if test="planId != null">PLAN_ID = #{planId},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
+        </trim>
+        where CROSS_ID = #{crossId}
+    </update>
+
+    <delete id="deleteUtcPlanSchemeByCrossId" parameterType="Long">
+        delete from utc_plan_scheme where CROSS_ID = #{crossId}
+    </delete>
+
+    <delete id="deleteUtcPlanSchemeByCrossIds" parameterType="String">
+        delete from utc_plan_scheme where CROSS_ID in
+        <foreach item="crossId" collection="array" open="(" separator="," close=")">
+            #{crossId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByPlanIdAndSchemeId" parameterType="java.util.Map">
+        delete from utc_plan_scheme
+            where PLAN_ID = #{planId}
+            and SCHEME_ID = #{schemeId}
+    </delete>
+</mapper>

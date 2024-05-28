@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.UtcPlanMapper">
+
+    <resultMap type="UtcPlan" id="UtcPlanResult">
+        <result property="crossId"    column="CROSS_ID"    />
+        <result property="planId"    column="PLAN_ID"    />
+        <result property="planName"    column="PLAN_NAME"    />
+        <result property="createBy"     column="CREATE_BY"    />
+        <result property="createTime"   column="CREATE_TIME"  />
+        <result property="updateBy"     column="UPDATE_BY"    />
+        <result property="updateTime"   column="UPDATE_TIME"  />
+    </resultMap>
+
+    <sql id="selectUtcPlanVo">
+        select CROSS_ID, PLAN_ID, PLAN_NAME, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_plan
+    </sql>
+
+    <select id="selectUtcPlanList" parameterType="UtcPlan" resultMap="UtcPlanResult">
+        <include refid="selectUtcPlanVo"/>
+        <where>
+            <if test="crossId != null "> and CROSS_ID = #{crossId}</if>
+            <if test="planName != null  and planName != ''"> and PLAN_NAME like concat('%', #{planName}, '%')</if>
+        </where>
+    </select>
+
+    <select id="selectUtcPlanByPlanId" parameterType="Long" resultMap="UtcPlanResult">
+        <include refid="selectUtcPlanVo"/>
+        where PLAN_ID = #{planId}
+    </select>
+
+    <select id="selectUtcPlanByCrossId" parameterType="Long" resultMap="UtcPlanResult">
+        <include refid="selectUtcPlanVo"/>
+        where CROSS_ID = #{crossId}
+    </select>
+
+    <insert id="insertUtcPlan" parameterType="UtcPlan" useGeneratedKeys="true" keyProperty="planId">
+        insert into utc_plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="crossId != null">CROSS_ID,</if>
+            <if test="planName != null">PLAN_NAME,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="crossId != null">#{crossId},</if>
+            <if test="planName != null">#{planName},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+         </trim>
+    </insert>
+
+    <update id="updateUtcPlan" parameterType="UtcPlan">
+        update utc_plan
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="crossId != null">CROSS_ID = #{crossId},</if>
+            <if test="planName != null">PLAN_NAME = #{planName},</if>
+            <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
+            UPDATE_TIME = sysdate()
+        </trim>
+        where PLAN_ID = #{planId}
+    </update>
+
+    <delete id="deleteUtcPlanByPlanId" parameterType="Long">
+        delete from utc_plan where PLAN_ID = #{planId}
+    </delete>
+
+    <delete id="deleteUtcPlanByPlanIds" parameterType="String">
+        delete from utc_plan where PLAN_ID in
+        <foreach item="planId" collection="array" open="(" separator="," close=")">
+            #{planId}
+        </foreach>
+    </delete>
+</mapper>

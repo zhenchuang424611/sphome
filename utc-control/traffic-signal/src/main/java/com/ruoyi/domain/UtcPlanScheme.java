@@ -1,0 +1,102 @@
+package com.ruoyi.domain;
+
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+import com.ruoyi.common.annotation.Excel;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import com.ruoyi.common.core.domain.BaseEntity;
+
+/**
+ * 日计划与方案关系对象 utc_plan_scheme
+ *
+ * @author ruoyi
+ * @date 2024-05-28
+ */
+@ApiModel(value="日计划与方案关系")
+public class UtcPlanScheme extends BaseEntity
+{
+    private static final long serialVersionUID = 1L;
+
+    /** 路口id */
+    @Excel(name = "路口id")
+    @ApiModelProperty(value="路口id")
+    private Long crossId;
+
+    /** 开始时间相较0点偏移分钟数 */
+    @Excel(name = "开始时间相较0点偏移分钟数")
+    @ApiModelProperty(value="开始时间相较0点偏移分钟数")
+    private Long startTime;
+
+    /** 运行模式 */
+    @Excel(name = "运行模式")
+    @ApiModelProperty(value="运行模式")
+    private Long operatingMode;
+
+    /** 方案id */
+    @Excel(name = "方案id")
+    @ApiModelProperty(value="方案id")
+    private Long schemeId;
+
+    /** $column.columnComment */
+    @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
+    @ApiModelProperty(value="${comment}")
+    private Long planId;
+
+    public void setCrossId(Long crossId)
+    {
+        this.crossId = crossId;
+    }
+
+    public Long getCrossId()
+    {
+        return crossId;
+    }
+    public void setStartTime(Long startTime)
+    {
+        this.startTime = startTime;
+    }
+
+    public Long getStartTime()
+    {
+        return startTime;
+    }
+    public void setOperatingMode(Long operatingMode)
+    {
+        this.operatingMode = operatingMode;
+    }
+
+    public Long getOperatingMode()
+    {
+        return operatingMode;
+    }
+    public void setSchemeId(Long schemeId)
+    {
+        this.schemeId = schemeId;
+    }
+
+    public Long getSchemeId()
+    {
+        return schemeId;
+    }
+    public void setPlanId(Long planId)
+    {
+        this.planId = planId;
+    }
+
+    public Long getPlanId()
+    {
+        return planId;
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
+            .append("crossId", getCrossId())
+            .append("startTime", getStartTime())
+            .append("operatingMode", getOperatingMode())
+            .append("schemeId", getSchemeId())
+            .append("planId", getPlanId())
+            .toString();
+    }
+}
