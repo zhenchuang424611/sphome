@@ -33,7 +33,7 @@ public interface IUtcPlanService
      * @param crossId 路口id
      * @return 结果
      */
-    public UtcPlan selectUtcPlanByCrossId(Long crossId);
+    public List<UtcPlan> selectUtcPlanByCrossId(Long crossId);
 
     /**
      * 新增日计划

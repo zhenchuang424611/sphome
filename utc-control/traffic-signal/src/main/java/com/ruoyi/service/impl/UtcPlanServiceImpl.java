@@ -50,7 +50,7 @@ public class UtcPlanServiceImpl implements IUtcPlanService
      * @return 结果
      */
     @Override
-    public UtcPlan selectUtcPlanByCrossId(Long crossId){
+    public List<UtcPlan> selectUtcPlanByCrossId(Long crossId){
         return utcPlanMapper.selectUtcPlanByCrossId(crossId);
     }
 
