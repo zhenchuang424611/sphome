@@ -30,7 +30,7 @@ public class UtcPlanSchemeServiceImpl implements IUtcPlanSchemeService
      * @return 日计划与方案关系
      */
     @Override
-    public UtcPlanScheme selectUtcPlanSchemeByCrossId(Long crossId)
+    public List<UtcPlanScheme> selectUtcPlanSchemeByCrossId(Long crossId)
     {
         return utcPlanSchemeMapper.selectUtcPlanSchemeByCrossId(crossId);
     }

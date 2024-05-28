@@ -20,7 +20,7 @@ public interface UtcPlanSchemeMapper
      * @param crossId 日计划与方案关系主键
      * @return 日计划与方案关系
      */
-    public UtcPlanScheme selectUtcPlanSchemeByCrossId(Long crossId);
+    public List<UtcPlanScheme> selectUtcPlanSchemeByCrossId(Long crossId);
 
     /**
      * 查询日计划与方案关系列表
