@@ -2,10 +2,10 @@
 <!DOCTYPE mapper
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.ruoyi.mapper.UtcStagePlanMapper">
+<mapper namespace="com.ruoyi.mapper.UtcStageSchemeMapper">
 
-    <resultMap type="com.ruoyi.domain.UtcStagePlan" id="UtcStagePlanResult">
-        <result property="stagePlanId"    column="STAGEPLAN_ID"    />
+    <resultMap type="com.ruoyi.domain.UtcStageScheme" id="UtcStageSchemeResult">
+        <result property="stageSchemeId"    column="STAGESCHEME_ID"    />
         <result property="stageId"    column="STAGE_ID"    />
         <result property="stageSn"    column="STAGE_SN"    />
         <result property="stageTime"    column="STAGE_TIME"    />
@@ -17,13 +17,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
-    <sql id="selectUtcStagePlanVo">
-        select STAGEPLAN_ID, STAGE_ID, STAGE_SN, STAGE_TIME, SHIELD_FLAG, FORBID_FLAG,
-               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_stage_plan
+    <sql id="selectUtcStageSchemeVo">
+        select STAGESCHEME_ID, STAGE_ID, STAGE_SN, STAGE_TIME, SHIELD_FLAG, FORBID_FLAG,
+               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_stage_scheme
     </sql>
 
-    <select id="selectUtcStagePlanList" parameterType="UtcStagePlan" resultMap="UtcStagePlanResult">
-        <include refid="selectUtcStagePlanVo"/>
+    <select id="selectUtcStageSchemeList" parameterType="UtcStageScheme" resultMap="UtcStageSchemeResult">
+        <include refid="selectUtcStageSchemeVo"/>
         <where>
             <if test="stageSn != null "> and STAGE_SN = #{stageSn}</if>
             <if test="stageTime != null "> and STAGE_TIME = #{stageTime}</if>
@@ -32,28 +32,28 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
 
-    <select id="selectUtcStagePlanByStageplanId" parameterType="Long" resultMap="UtcStagePlanResult">
-        <include refid="selectUtcStagePlanVo"/>
-        where STAGEPLAN_ID = #{stagePlanId}
+    <select id="selectUtcStageSchemeByStageSchemeId" parameterType="Long" resultMap="UtcStageSchemeResult">
+        <include refid="selectUtcStageSchemeVo"/>
+        where STAGESCHEME_ID = #{stageSchemeId}
     </select>
 
-    <select id="selectUtcStagePlansByStageId" parameterType="Long" resultMap="UtcStagePlanResult">
-        <include refid="selectUtcStagePlanVo"></include>
+    <select id="selectUtcStageSchemesByStageId" parameterType="Long" resultMap="UtcStageSchemeResult">
+        <include refid="selectUtcStageSchemeVo"></include>
         where STAGE_ID = #{stageId}
     </select>
 
-    <select id="selectUtcStagePlansBystageplanIds" parameterType="Long" resultMap="UtcStagePlanResult">
-        select * from utc_stage_plan
-        where STAGEPLAN_ID in
-        <foreach item="stageplanId" collection="array" open="(" separator="," close=")">
-            #{stageplanId}
+    <select id="selectUtcStageSchemesByStageSchemeIds" parameterType="Long" resultMap="UtcStageSchemeResult">
+        select * from utc_stage_scheme
+        where STAGESCHEME_ID in
+        <foreach item="stageSchemeId" collection="array" open="(" separator="," close=")">
+            #{stageSchemeId}
         </foreach>
     </select>
 
-    <insert id="insertUtcStagePlan" parameterType="UtcStagePlan">
-        insert into utc_stage_plan
+    <insert id="insertUtcStageScheme" parameterType="UtcStageScheme">
+        insert into utc_stage_scheme
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="stagePlanId != null">STAGEPLAN_ID,</if>
+            <if test="stageSchemeId != null">STAGESCHEME_ID,</if>
             <if test="stageId != null">STAGE_ID,</if>
             <if test="stageSn != null">STAGE_SN,</if>
             <if test="stageTime != null">STAGE_TIME,</if>
@@ -64,7 +64,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="stagePlanId != null">#{stagePlanId},</if>
+            <if test="stageSchemeId != null">#{stageSchemeId},</if>
             <if test="stageId != null">#{stageId},</if>
             <if test="stageSn != null">#{stageSn},</if>
             <if test="stageTime != null">#{stageTime},</if>
@@ -76,8 +76,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="updateUtcStagePlan" parameterType="UtcStagePlan">
-        update utc_stage_plan
+    <update id="updateUtcStageScheme" parameterType="UtcStageScheme">
+        update utc_stage_scheme
         <trim prefix="SET" suffixOverrides=",">
             <if test="stageId != null">STAGE_ID = #{stageId},</if>
             <if test="stageSn != null">STAGE_SN = #{stageSn},</if>
@@ -87,23 +87,23 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
             UPDATE_TIME = sysdate()
         </trim>
-        where STAGEPLAN_ID = #{stagePlanId}
+        where STAGESCHEME_ID = #{stageSchemeId}
     </update>
 
-    <delete id="deleteUtcStagePlanByStageplanId" parameterType="Long">
-        delete from utc_stage_plan where STAGEPLAN_ID = #{stagePlanId}
+    <delete id="deleteUtcStageSchemeByStageSchemeId" parameterType="Long">
+        delete from utc_stage_scheme where STAGESCHEME_ID = #{stageSchemeId}
     </delete>
 
-    <delete id="deleteUtcStagePlanByStageplanIds" parameterType="String">
-        delete from utc_stage_plan where STAGEPLAN_ID in
-        <foreach item="stageplanId" collection="array" open="(" separator="," close=")">
-            #{stagePlanId}
+    <delete id="deleteUtcStageSchemeByStageSchemeIds" parameterType="String">
+        delete from utc_stage_scheme where STAGESCHEME_ID in
+        <foreach item="StageSchemeId" collection="array" open="(" separator="," close=")">
+            #{stageSchemeId}
         </foreach>
     </delete>
 
-    <delete id="deleteUtcStagePlanByStageplanIdAndStageId" parameterType="java.util.Map">
-        delete from utc_stage_plan
-               where STAGEPLAN_ID = #{stagePlanId}
+    <delete id="deleteUtcStageSchemeByStageSchemeIdAndStageId" parameterType="java.util.Map">
+        delete from utc_stage_scheme
+               where STAGESCHEME_ID = #{stageSchemeId}
                  and STAGE_ID = #{stageId}
     </delete>
 </mapper>

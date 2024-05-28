@@ -2,12 +2,12 @@
 <!DOCTYPE mapper
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.ruoyi.mapper.UtcPlanMapper">
+<mapper namespace="com.ruoyi.mapper.UtcSchemeMapper">
 
-    <resultMap type="UtcPlan" id="UtcPlanResult">
+    <resultMap type="com.ruoyi.domain.UtcScheme" id="UtcSchemeResult">
         <result property="id"    column="ID"    />
         <result property="crossId"    column="CROSS_ID"    />
-        <result property="planNo"    column="PLAN_NO"    />
+        <result property="schemeNo"    column="SCHEME_NO"    />
         <result property="cycleLen"    column="CYCLE_LEN"    />
         <result property="coordPhaseNo"    column="COORD_PHASE_NO"    />
         <result property="offSet"    column="OFF_SET"    />
@@ -17,38 +17,38 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateTime"   column="UPDATE_TIME"  />
     </resultMap>
 
-    <sql id="selectUtcPlanVo">
-        select ID, CROSS_ID, PLAN_NO, CYCLE_LEN, COORD_PHASE_NO, OFF_SET,
-               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_plan
+    <sql id="selectUtcSchemeVo">
+        select ID, CROSS_ID, SCHEME_NO, CYCLE_LEN, COORD_PHASE_NO, OFF_SET,
+               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_scheme
     </sql>
 
-    <select id="selectUtcPlanList" parameterType="UtcPlan" resultMap="UtcPlanResult">
-        <include refid="selectUtcPlanVo"/>
+    <select id="selectUtcSchemeList" parameterType="UtcScheme" resultMap="UtcSchemeResult">
+        <include refid="selectUtcSchemeVo"/>
         <where>
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
-            <if test="planNo != null "> and PLAN_NO = #{planNo}</if>
+            <if test="schemeNo != null "> and SCHEME_NO = #{schemeNo}</if>
             <if test="cycleLen != null "> and CYCLE_LEN = #{cycleLen}</if>
             <if test="coordPhaseNo != null "> and COORD_PHASE_NO = #{coordPhaseNo}</if>
             <if test="offSet != null "> and OFF_SET = #{offSet}</if>
         </where>
     </select>
 
-    <select id="selectUtcPlanByID" parameterType="Long" resultMap="UtcPlanResult">
-        <include refid="selectUtcPlanVo"/>
+    <select id="selectUtcSchemeByID" parameterType="Long" resultMap="UtcSchemeResult">
+        <include refid="selectUtcSchemeVo"/>
         where ID = #{id}
     </select>
 
-    <select id="selectUtcPlansByCrossId" parameterType="Long" resultMap="UtcPlanResult">
-        <include refid="selectUtcPlanVo"></include>
+    <select id="selectUtcSchemesByCrossId" parameterType="Long" resultMap="UtcSchemeResult">
+        <include refid="selectUtcSchemeVo"></include>
         where CROSS_ID = #{crossId}
     </select>
 
-    <insert id="insertUtcPlan" parameterType="UtcPlan" useGeneratedKeys="true" keyProperty="id">
-        insert into utc_plan
+    <insert id="insertUtcScheme" parameterType="UtcScheme" useGeneratedKeys="true" keyProperty="id">
+        insert into utc_scheme
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
             <if test="crossId != null and crossId != ''">CROSS_ID,</if>
-            <if test="planNo != null">PLAN_NO,</if>
+            <if test="schemeNo != null">SCHEME_NO,</if>
             <if test="cycleLen != null">CYCLE_LEN,</if>
             <if test="coordPhaseNo != null">COORD_PHASE_NO,</if>
             <if test="offSet != null">OFF_SET,</if>
@@ -58,7 +58,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="crossId != null and crossId != ''">#{crossId},</if>
-            <if test="planNo != null">#{planNo},</if>
+            <if test="schemeNo != null">#{schemeNo},</if>
             <if test="cycleLen != null">#{cycleLen},</if>
             <if test="coordPhaseNo != null">#{coordPhaseNo},</if>
             <if test="offSet != null">#{offSet},</if>
@@ -67,26 +67,26 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="updateUtcPlan" parameterType="UtcPlan">
-        update utc_plan
+    <update id="updateUtcScheme" parameterType="UtcScheme">
+        update utc_scheme
         <trim prefix="SET" suffixOverrides=",">
             <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
-            <if test="planNo != null">PLAN_NO = #{planNo},</if>
+            <if test="schemeNo != null">SCHEME_NO = #{schemeNo},</if>
             <if test="cycleLen != null">CYCLE_LEN = #{cycleLen},</if>
             <if test="coordPhaseNo != null">COORD_PHASE_NO = #{coordPhaseNo},</if>
             <if test="offSet != null">OFF_SET = #{offSet},</if>
             <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
             UPDATE_TIME = sysdate()
         </trim>
-        where ID = #{ID}
+        where ID = #{id}
     </update>
 
-    <delete id="deleteUtcPlanByID" parameterType="Long">
-        delete from utc_plan where ID = #{id}
+    <delete id="deleteUtcSchemeByID" parameterType="Long">
+        delete from utc_scheme where ID = #{id}
     </delete>
 
-    <delete id="deleteUtcPlanByIDs" parameterType="String">
-        delete from utc_plan where ID in
+    <delete id="deleteUtcSchemeByIDs" parameterType="String">
+        delete from utc_scheme where ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>

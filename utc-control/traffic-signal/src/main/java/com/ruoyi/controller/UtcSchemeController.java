@@ -9,8 +9,8 @@ import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.enums.BusinessType;
-import com.ruoyi.domain.UtcPlan;
-import com.ruoyi.service.IUtcPlanService;
+import com.ruoyi.domain.UtcScheme;
+import com.ruoyi.service.IUtcSchemeService;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.common.core.page.TableDataInfo;
 import io.swagger.annotations.Api;
@@ -24,11 +24,11 @@ import io.swagger.annotations.ApiOperation;
  */
 @Api(tags = "配时方案接口")
 @RestController
-@RequestMapping("/system/plan")
-public class UtcPlanController extends BaseController
+@RequestMapping("/system/scheme")
+public class UtcSchemeController extends BaseController
 {
     @Autowired
-    private IUtcPlanService utcPlanService;
+    private IUtcSchemeService utcSchemeService;
 
     /**
      * 查询配时方案列表
@@ -36,10 +36,10 @@ public class UtcPlanController extends BaseController
     @ApiOperation(value="查询配时方案列表")
     @PreAuthorize("@ss.hasPermi('system:plan:list')")
     @GetMapping("/list")
-    public TableDataInfo list(UtcPlan utcPlan)
+    public TableDataInfo list(UtcScheme utcScheme)
     {
         startPage();
-        List<UtcPlan> list = utcPlanService.selectUtcPlanList(utcPlan);
+        List<UtcScheme> list = utcSchemeService.selectUtcSchemeList(utcScheme);
         return getDataTable(list);
     }
 
@@ -49,10 +49,10 @@ public class UtcPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:plan:export')")
     @Log(title = "配时方案", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, UtcPlan utcPlan)
+    public void export(HttpServletResponse response, UtcScheme utcScheme)
     {
-        List<UtcPlan> list = utcPlanService.selectUtcPlanList(utcPlan);
-        ExcelUtil<UtcPlan> util = new ExcelUtil<UtcPlan>(UtcPlan.class);
+        List<UtcScheme> list = utcSchemeService.selectUtcSchemeList(utcScheme);
+        ExcelUtil<UtcScheme> util = new ExcelUtil<UtcScheme>(UtcScheme.class);
         util.exportExcel(response, list, "配时方案数据");
     }
 
@@ -64,7 +64,7 @@ public class UtcPlanController extends BaseController
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
     {
-        return success(utcPlanService.selectUtcPlanByID(ID));
+        return success(utcSchemeService.selectUtcSchemeByID(ID));
     }
 
     /**
@@ -74,7 +74,7 @@ public class UtcPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:plan:list')")
     @GetMapping("/cross")
     public AjaxResult getByCrossId(@RequestParam Long crossId){
-        return success(utcPlanService.selectUtcPlansByCrossId(crossId));
+        return success(utcSchemeService.selectUtcSchemesByCrossId(crossId));
     }
 
     /**
@@ -84,11 +84,11 @@ public class UtcPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:plan:add')")
     @Log(title = "配时方案", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody UtcPlan utcPlan)
+    public AjaxResult add(@RequestBody UtcScheme utcScheme)
     {
-        utcPlan.setCreateBy(getUsername());
-        utcPlanService.insertUtcPlan(utcPlan);
-        return toAjax(Math.toIntExact(utcPlan.getId()));
+        utcScheme.setCreateBy(getUsername());
+        utcSchemeService.insertUtcScheme(utcScheme);
+        return toAjax(Math.toIntExact(utcScheme.getId()));
     }
 
     /**
@@ -98,10 +98,10 @@ public class UtcPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:plan:edit')")
     @Log(title = "配时方案", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody UtcPlan utcPlan)
+    public AjaxResult edit(@RequestBody UtcScheme utcScheme)
     {
-        utcPlan.setUpdateBy(getUsername());
-        return toAjax(utcPlanService.updateUtcPlan(utcPlan));
+        utcScheme.setUpdateBy(getUsername());
+        return toAjax(utcSchemeService.updateUtcScheme(utcScheme));
     }
 
     /**
@@ -111,9 +111,9 @@ public class UtcPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:plan:remove')")
     @Log(title = "配时方案", businessType = BusinessType.DELETE)
     @DeleteMapping
-    public AjaxResult deleteById(@RequestBody UtcPlan utcPlan){
-        Long id = utcPlan.getId();
-        return toAjax(utcPlanService.deleteUtcPlanByID(id));
+    public AjaxResult deleteById(@RequestBody UtcScheme utcScheme){
+        Long id = utcScheme.getId();
+        return toAjax(utcSchemeService.deleteUtcSchemeByID(id));
     }
 
     /**
@@ -125,6 +125,6 @@ public class UtcPlanController extends BaseController
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs)
     {
-        return toAjax(utcPlanService.deleteUtcPlanByIDs(IDs));
+        return toAjax(utcSchemeService.deleteUtcSchemeByIDs(IDs));
     }
 }

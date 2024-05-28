@@ -4,7 +4,6 @@ import com.ruoyi.common.annotation.Excel;
 import com.ruoyi.common.core.domain.BaseEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
@@ -15,12 +14,12 @@ import org.apache.commons.lang3.builder.ToStringStyle;
  * @date 2024-05-14
  */
 @ApiModel(value="阶段方案配时")
-public class UtcStagePlan extends BaseEntity
+public class UtcStageScheme extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 阶段配时方案ID */
-    private Long stagePlanId;
+    private Long stageSchemeId;
 
     /** 阶段ID */
     private Long stageId;
@@ -50,12 +49,12 @@ public class UtcStagePlan extends BaseEntity
     @ApiModelProperty(value="渠化信息")
     private String channelization;
 
-    public Long getStagePlanId() {
-        return stagePlanId;
+    public Long getStageSchemeId() {
+        return stageSchemeId;
     }
 
-    public void setStagePlanId(Long stagePlanId) {
-        this.stagePlanId = stagePlanId;
+    public void setStageSchemeId(Long stageSchemeId) {
+        this.stageSchemeId = stageSchemeId;
     }
 
     public void setStageId(Long stageId)
@@ -115,7 +114,7 @@ public class UtcStagePlan extends BaseEntity
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("stageplanId", getStagePlanId())
+            .append("stageSchemeId", getStageSchemeId())
             .append("stageId", getStageId())
             .append("stageSn", getStageSn())
             .append("stageTime", getStageTime())

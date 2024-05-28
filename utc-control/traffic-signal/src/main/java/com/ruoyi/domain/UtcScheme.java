@@ -14,7 +14,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
  * @date 2024-05-20
  */
 @ApiModel(value="配时方案")
-public class UtcPlan extends BaseEntity
+public class UtcScheme extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
@@ -29,7 +29,7 @@ public class UtcPlan extends BaseEntity
     /** 方案序号 */
     @Excel(name = "方案序号")
     @ApiModelProperty(value="方案序号")
-    private Long planNo;
+    private Long schemeNo;
 
     /** 周期 */
     @Excel(name = "周期")
@@ -68,15 +68,16 @@ public class UtcPlan extends BaseEntity
     {
         return crossId;
     }
-    public void setPlanNo(Long planNo)
-    {
-        this.planNo = planNo;
+
+
+    public Long getSchemeNo() {
+        return schemeNo;
     }
 
-    public Long getPlanNo()
-    {
-        return planNo;
+    public void setSchemeNo(Long schemeNo) {
+        this.schemeNo = schemeNo;
     }
+
     public void setCycleLen(Long cycleLen)
     {
         this.cycleLen = cycleLen;
@@ -118,7 +119,7 @@ public class UtcPlan extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
             .append("crossId", getCrossId())
-            .append("planNo", getPlanNo())
+            .append("schemeNo", getSchemeNo())
             .append("cycleLen", getCycleLen())
             .append("coordPhaseNo", getCoordPhaseNo())
             .append("offSet", getOffSet())
