@@ -41,7 +41,7 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
      * @return 相位阶段信息
      */
     @Override
-    public List<ItcStagePhase> selectItcStagePhaseListByCrossId(String crossId){
+    public List<ItcStagePhase> selectItcStagePhaseListByCrossId(Long crossId){
         return itcStagePhaseMapper.selectItcStagePhaseListByCrossId(crossId);
     }
 

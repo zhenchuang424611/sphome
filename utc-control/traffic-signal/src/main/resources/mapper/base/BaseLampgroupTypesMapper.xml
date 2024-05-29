@@ -72,7 +72,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <delete id="deleteBaseLampgroupTypesByIDs" parameterType="String">
         delete from base_lampgroup_types blt where blt.ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
-            #{id}
+            #{ID}
         </foreach>
     </delete>
 </mapper>

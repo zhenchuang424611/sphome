@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-05-28
  */
-@Api("日计划与方案关系")
+@Api(tags = "日计划与方案关系")
 @RestController
 @RequestMapping("/system/planScheme")
 public class UtcPlanSchemeController extends BaseController

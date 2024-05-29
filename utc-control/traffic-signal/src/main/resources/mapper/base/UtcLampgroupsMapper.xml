@@ -84,7 +84,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <delete id="deleteUtcLampgroupsByIDs" parameterType="String">
         delete from utc_lampgroups where ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
-            #{id}
+            #{ID}
         </foreach>
     </delete>
 </mapper>

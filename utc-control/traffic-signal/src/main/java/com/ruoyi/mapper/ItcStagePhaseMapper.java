@@ -45,7 +45,7 @@ public interface ItcStagePhaseMapper
      * @param crossId 路口id
      * @return 相位阶段信息
      */
-    public List<ItcStagePhase> selectItcStagePhaseListByCrossId(String crossId);
+    public List<ItcStagePhase> selectItcStagePhaseListByCrossId(Long crossId);
 
     /**
      * 修改阶段相位

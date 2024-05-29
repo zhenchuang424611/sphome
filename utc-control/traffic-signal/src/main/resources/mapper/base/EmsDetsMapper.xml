@@ -104,7 +104,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <delete id="deleteEmsDetsByIDs" parameterType="Long">
         delete from ems_dets where ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
-            #{id}
+            #{ID}
         </foreach>
     </delete>
 </mapper>

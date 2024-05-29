@@ -93,7 +93,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <delete id="deleteUtcSchedulPlanByIDs" parameterType="String">
         delete from utc_schedul_plan where ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
-            #{id}
+            #{ID}
         </foreach>
     </delete>
 </mapper>

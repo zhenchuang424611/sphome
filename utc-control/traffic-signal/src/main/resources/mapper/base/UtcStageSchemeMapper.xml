@@ -94,7 +94,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         delete from utc_stage_scheme where STAGESCHEME_ID = #{stageSchemeId}
     </delete>
 
-    <delete id="deleteUtcStageSchemeByStageSchemeIds" parameterType="String">
+    <delete id="deleteUtcStageSchemeByStageSchemeIds" parameterType="Long">
         delete from utc_stage_scheme where STAGESCHEME_ID in
         <foreach item="StageSchemeId" collection="array" open="(" separator="," close=")">
             #{stageSchemeId}

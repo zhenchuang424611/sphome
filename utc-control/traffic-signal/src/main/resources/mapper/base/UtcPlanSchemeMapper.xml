@@ -76,7 +76,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         delete from utc_plan_scheme where CROSS_ID = #{crossId}
     </delete>
 
-    <delete id="deleteUtcPlanSchemeByCrossIds" parameterType="String">
+    <delete id="deleteUtcPlanSchemeByCrossIds" parameterType="Long">
         delete from utc_plan_scheme where CROSS_ID in
         <foreach item="crossId" collection="array" open="(" separator="," close=")">
             #{crossId}

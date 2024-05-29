@@ -85,7 +85,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         delete from itc_stage_phase where STAGE_ID = #{stageId}
     </delete>
 
-    <delete id="deleteItcStagePhaseByStageIds" parameterType="String">
+    <delete id="deleteItcStagePhaseByStageIds" parameterType="Long">
         delete from itc_stage_phase where STAGE_ID in
         <foreach item="stageId" collection="array" open="(" separator="," close=")">
             #{stageId}

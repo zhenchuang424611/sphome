@@ -67,7 +67,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         delete from utc_plan where PLAN_ID = #{planId}
     </delete>
 
-    <delete id="deleteUtcPlanByPlanIds" parameterType="String">
+    <delete id="deleteUtcPlanByPlanIds" parameterType="Long">
         delete from utc_plan where PLAN_ID in
         <foreach item="planId" collection="array" open="(" separator="," close=")">
             #{planId}

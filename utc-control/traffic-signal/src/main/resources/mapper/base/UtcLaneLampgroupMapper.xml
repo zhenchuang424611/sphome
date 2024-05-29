@@ -58,7 +58,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         delete from utc_lane_lampgroup where LAMP_ID = #{lampId}
     </delete>
 
-    <delete id="deleteUtcLaneLampgroupByLampIds" parameterType="String">
+    <delete id="deleteUtcLaneLampgroupByLampIds" parameterType="Long">
         delete from utc_lane_lampgroup where LAMP_ID in
         <foreach item="lampId" collection="array" open="(" separator="," close=")">
             #{lampId}

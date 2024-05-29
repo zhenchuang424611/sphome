@@ -118,7 +118,7 @@ public class BasePedestriansController extends BaseController
     @ApiOperation(value="删除人行道信号灯")
     @PreAuthorize("@ss.hasPermi('system:pedestrians:remove')")
     @Log(title = "人行道信号灯", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{IDs}")
+	@DeleteMapping("/{IDs}")    //请求路径示例：/system/pedestrians/1,2,3
     public AjaxResult remove(@PathVariable Long[] IDs)
     {
         return toAjax(basePedestriansService.deleteBasePedestriansByIDs(IDs));

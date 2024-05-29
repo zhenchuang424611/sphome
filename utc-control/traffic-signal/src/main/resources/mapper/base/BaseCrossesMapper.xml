@@ -104,7 +104,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <delete id="deleteBaseCrossesByIDs" parameterType="Long">
         delete from base_crosses where ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
-            #{id}
+            #{ID}
         </foreach>
     </delete>
 </mapper>

@@ -69,10 +69,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         delete from base_pedestrians where ID = #{id}
     </delete>
 
-    <delete id="deleteBasePedestriansByIDs" parameterType="String">
+    <delete id="deleteBasePedestriansByIDs">
         delete from base_pedestrians where ID in
         <foreach item="ID" collection="array" open="(" separator="," close=")">
-            #{id}
+            #{ID}
         </foreach>
     </delete>
 </mapper>
