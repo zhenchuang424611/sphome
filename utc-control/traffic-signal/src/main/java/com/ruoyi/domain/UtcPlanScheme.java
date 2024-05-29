@@ -1,11 +1,14 @@
 package com.ruoyi.domain;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import com.ruoyi.common.core.domain.BaseEntity;
+
+import java.util.Date;
 
 /**
  * 日计划与方案关系对象 utc_plan_scheme
@@ -26,7 +29,8 @@ public class UtcPlanScheme extends BaseEntity
     /** 开始时间相较0点偏移分钟数 */
     @Excel(name = "开始时间相较0点偏移分钟数")
     @ApiModelProperty(value="开始时间相较0点偏移分钟数")
-    private Long startTime;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date startTime;
 
     /** 运行模式 */
     @Excel(name = "运行模式")
@@ -52,15 +56,15 @@ public class UtcPlanScheme extends BaseEntity
     {
         return crossId;
     }
-    public void setStartTime(Long startTime)
-    {
+
+    public Date getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(Date startTime) {
         this.startTime = startTime;
     }
 
-    public Long getStartTime()
-    {
-        return startTime;
-    }
     public void setOperatingMode(Long operatingMode)
     {
         this.operatingMode = operatingMode;

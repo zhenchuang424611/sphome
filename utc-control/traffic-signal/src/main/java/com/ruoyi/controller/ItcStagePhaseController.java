@@ -108,6 +108,7 @@ public class ItcStagePhaseController extends BaseController
         return success(itcStagePhaseService.deleteItcStagePhaseByStageIdAndPhaseId(stageId,phaseId));
     }
 
+
     /**
      * 根据路口id获取相位阶段信息
      *
@@ -119,6 +120,5 @@ public class ItcStagePhaseController extends BaseController
     public AjaxResult getStagePhaseByCrossId(Long crossId){
         return success(itcStagePhaseService.selectItcStagePhaseListByCrossId(crossId));
     }
-
 
 }
