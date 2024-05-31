@@ -29,8 +29,7 @@ public class UtcPlanScheme extends BaseEntity
     /** 开始时间相较0点偏移分钟数 */
     @Excel(name = "开始时间相较0点偏移分钟数")
     @ApiModelProperty(value="开始时间相较0点偏移分钟数")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date startTime;
+    private String startTime;
 
     /** 运行模式 */
     @Excel(name = "运行模式")
@@ -57,16 +56,15 @@ public class UtcPlanScheme extends BaseEntity
         return crossId;
     }
 
-    public Date getStartTime() {
+    public String getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(Date startTime) {
+    public void setStartTime(String startTime) {
         this.startTime = startTime;
     }
 
-    public void setOperatingMode(Long operatingMode)
-    {
+    public void setOperatingMode(Long operatingMode) {
         this.operatingMode = operatingMode;
     }
 
