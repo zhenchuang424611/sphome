@@ -69,7 +69,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
             UPDATE_TIME = sysdate()
         </trim>
-        where CROSS_ID = #{crossId}
+        where PLAN_ID = #{planId}
+        and SCHEME_ID = #{schemeId}
     </update>
 
     <delete id="deleteUtcPlanSchemeByCrossId" parameterType="Long">
