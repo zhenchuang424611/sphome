@@ -29,32 +29,32 @@ public class UtcSchedulPlan extends BaseEntity
     /** 信号机ID取值12位交通管理部门机构代码+5位数字 */
     @Excel(name = "信号机ID取值12位交通管理部门机构代码+5位数字")
     @ApiModelProperty(value="信号机ID取值12位交通管理部门机构代码+5位数字")
-    private Long signalId;
+    private String crossId;
 
     /** 计划月份 */
     @Excel(name = "计划月份")
     @ApiModelProperty(value="计划月份")
-    private Long planMonth;
+    private int planMonth;
 
     /** 计划周 */
     @Excel(name = "计划周")
     @ApiModelProperty(value="计划周")
-    private Long planWeek;
+    private int planWeek;
 
     /** 计划日 */
     @Excel(name = "计划日")
     @ApiModelProperty(value="计划日")
-    private Long planDay;
+    private int planDay;
 
     /** 时段id */
     @Excel(name = "时段id")
-    @ApiModelProperty(value="时段id")
-    private Long intervalId;
+    @ApiModelProperty(value = "时段id")
+    private int timeType;
 
-    /** 调度计划号 */
-    @Excel(name = "调度计划号")
-    @ApiModelProperty(value="调度计划号")
-    private Long schedulNo;
+    /** 优先级 */
+    @Excel(name = "优先级")
+    @ApiModelProperty(value = "优先级")
+    private int priority;
 
     public Long getId() {
         return id;
@@ -73,59 +73,53 @@ public class UtcSchedulPlan extends BaseEntity
     {
         return planName;
     }
-    public void setSignalId(Long signalId)
-    {
-        this.signalId = signalId;
+
+    public String getCrossId() {
+        return crossId;
     }
 
-    public Long getSignalId()
-    {
-        return signalId;
+    public void setCrossId(String crossId) {
+        this.crossId = crossId;
     }
-    public void setPlanMonth(Long planMonth)
-    {
+
+    public int getPlanMonth() {
+        return planMonth;
+    }
+
+    public void setPlanMonth(int planMonth) {
         this.planMonth = planMonth;
     }
 
-    public Long getPlanMonth()
-    {
-        return planMonth;
+    public int getPlanWeek() {
+        return planWeek;
     }
-    public void setPlanWeek(Long planWeek)
-    {
+
+    public void setPlanWeek(int planWeek) {
         this.planWeek = planWeek;
     }
 
-    public Long getPlanWeek()
-    {
-        return planWeek;
+    public int getPlanDay() {
+        return planDay;
     }
-    public void setPlanDay(Long planDay)
-    {
+
+    public void setPlanDay(int planDay) {
         this.planDay = planDay;
     }
 
-    public Long getPlanDay()
-    {
-        return planDay;
-    }
-    public void setIntervalId(Long intervalId)
-    {
-        this.intervalId = intervalId;
+    public int getTimeType() {
+        return timeType;
     }
 
-    public Long getIntervalId()
-    {
-        return intervalId;
-    }
-    public void setSchedulNo(Long schedulNo)
-    {
-        this.schedulNo = schedulNo;
+    public void setTimeType(int timeType) {
+        this.timeType = timeType;
     }
 
-    public Long getSchedulNo()
-    {
-        return schedulNo;
+    public int getPriority() {
+        return priority;
+    }
+
+    public void setPriority(int priority) {
+        this.priority = priority;
     }
 
     @Override
@@ -133,12 +127,12 @@ public class UtcSchedulPlan extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
             .append("planName", getPlanName())
-            .append("signalId", getSignalId())
+            .append("crossId", getCrossId())
             .append("planMonth", getPlanMonth())
             .append("planWeek", getPlanWeek())
             .append("planDay", getPlanDay())
-            .append("intervalId", getIntervalId())
-            .append("schedulNo", getSchedulNo())
+            .append("timeType", getTimeType())
+            .append("priority", getPriority())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())
             .append("updateBy", getUpdateBy())

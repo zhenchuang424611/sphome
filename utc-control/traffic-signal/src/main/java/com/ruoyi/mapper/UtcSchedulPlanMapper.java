@@ -28,6 +28,12 @@ public interface UtcSchedulPlanMapper
     public List<UtcSchedulPlan> selectUtcSchedulPlanList(UtcSchedulPlan utcSchedulPlan);
 
     /**
+     * 根据路口id获取数据
+     *
+     */
+    public List<UtcSchedulPlan> selectByCrossId(String crossId);
+
+    /**
      * 新增调度计划
      *
      * @param utcSchedulPlan 调度计划
@@ -58,4 +64,6 @@ public interface UtcSchedulPlanMapper
      * @return 结果
      */
     public int deleteUtcSchedulPlanByIDs(Long[] IDs);
+
+    public int deleteUtcSchedulPlanByIdAndPlanName(UtcSchedulPlan utcSchedulPlan);
 }

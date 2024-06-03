@@ -21,6 +21,16 @@ public class EmsTsControlers extends BaseEntity
     /** 12位交管部门机构代码+5位序号 */
     private Long id;
 
+    /** 路口名 */
+    @Excel(name = "路口名")
+    @ApiModelProperty(value = "路口名")
+    private String crossName;
+
+    /** 所属区域 */
+    @Excel(name = "所属区域")
+    @ApiModelProperty(value = "所属区域")
+    private String regionName;
+
     /** 产品制造商id */
     @Excel(name = "产品制造商id")
     @ApiModelProperty(value="产品制造商id")
@@ -40,6 +50,48 @@ public class EmsTsControlers extends BaseEntity
     @Excel(name = "产品序列号")
     @ApiModelProperty(value="产品序列号")
     private String serialNo;
+
+    @Excel(name = "信号机状态")
+    @ApiModelProperty(value = "信号机状态")
+    private Long emsStatus;
+
+    @Excel(name = "施工单位")
+    @ApiModelProperty(value = "施工单位")
+    private String constructUnit;
+
+    @Excel(name = "录入人")
+    @ApiModelProperty(value = "录入人")
+    private String enterBy;
+
+    @Excel(name = "录入人联系方式")
+    @ApiModelProperty(value = "录入人联系方式")
+    private String enterTel;
+
+    @ApiModelProperty(value = "信号机制造商信息")
+    private EmsInfo emsInfo;
+
+    @ApiModelProperty(value = "信号机类型编码表")
+    private EmsTsControlerTypes emsTsControlerTypes;
+
+    @Excel(name = "信号机ip")
+    @ApiModelProperty(value = "信号机ip")
+    private String signalIp;
+
+    public String getCrossName() {
+        return crossName;
+    }
+
+    public void setCrossName(String crossName) {
+        this.crossName = crossName;
+    }
+
+    public String getRegionName() {
+        return regionName;
+    }
+
+    public void setRegionName(String regionName) {
+        this.regionName = regionName;
+    }
 
     public Long getId() {
         return id;
@@ -86,14 +138,76 @@ public class EmsTsControlers extends BaseEntity
         return serialNo;
     }
 
+    public Long getEmsStatus() {
+        return emsStatus;
+    }
+
+    public void setEmsStatus(Long status) {
+        this.emsStatus = status;
+    }
+
+    public String getConstructUnit() {
+        return constructUnit;
+    }
+
+    public void setConstructUnit(String constructUnit) {
+        this.constructUnit = constructUnit;
+    }
+
+    public String getEnterBy() {
+        return enterBy;
+    }
+
+    public void setEnterBy(String enterBy) {
+        this.enterBy = enterBy;
+    }
+
+    public String getEnterTel() {
+        return enterTel;
+    }
+
+    public void setEnterTel(String enterTel) {
+        this.enterTel = enterTel;
+    }
+
+    public EmsInfo getEmsInfo() {
+        return emsInfo;
+    }
+
+    public void setEmsInfo(EmsInfo emsInfo) {
+        this.emsInfo = emsInfo;
+    }
+
+    public EmsTsControlerTypes getEmsTsControlerTypes() {
+        return emsTsControlerTypes;
+    }
+
+    public void setEmsTsControlerTypes(EmsTsControlerTypes emsTsControlerTypes) {
+        this.emsTsControlerTypes = emsTsControlerTypes;
+    }
+
+    public String getSignalIp() {
+        return signalIp;
+    }
+
+    public void setSignalIp(String signalIp) {
+        this.signalIp = signalIp;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
+            .append("crossName", getCrossName())
+            .append("regionName", getRegionName())
             .append("emsId", getEmsId())
             .append("typeId", getTypeId())
             .append("protocolVerid", getProtocolVerid())
             .append("serialNo", getSerialNo())
+            .append("emsStatus", getEmsStatus())
+            .append("constructUnit", getConstructUnit())
+            .append("enterBy", getEnterBy())
+            .append("enterTel", getEnterTel())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())
             .append("updateBy", getUpdateBy())

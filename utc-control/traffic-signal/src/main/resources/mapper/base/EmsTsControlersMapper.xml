@@ -6,28 +6,77 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <resultMap type="EmsTsControlers" id="EmsTsControlersResult">
         <result property="id"    column="ID"    />
+        <result property="crossName"    column="CROSS_NAME" />
+        <result property="regionName"    column="REGION_NAME" />
         <result property="emsId"    column="EMS_ID"    />
         <result property="typeId"    column="TYPE_ID"    />
         <result property="protocolVerid"    column="PROTOCOL_VERID"    />
         <result property="serialNo"    column="SERIAL_NO"    />
+        <result property="emsStatus"    column="EMS_STATUS" />
+        <result property="constructUnit"    column="CONSTRUCT_UNIT" />
+        <result property="enterBy"  column="ENTER_BY" />
+        <result property="enterTel"     column="ENTER_TEL" />
+        <result property="signalIp"     column="SIGNAL_IP"  />
         <result property="createBy"     column="CREATE_BY"    />
         <result property="createTime"   column="CREATE_TIME"  />
         <result property="updateBy"     column="UPDATE_BY"    />
         <result property="updateTime"   column="UPDATE_TIME"  />
+        <association property="emsInfo"     javaType="EmsInfo"  resultMap="emsInfoResult" />
+        <association property="emsTsControlerTypes"     javaType="EmsTsControlerTypes" resultMap="emsTsControlerTypesResult" />
+    </resultMap>
+
+    <resultMap id="emsInfoResult" type="EmsInfo">
+        <result property="id"    column="ID"    />
+        <result property="code"     column="CODE"   />
+        <result property="name"     column="NAME"   />
+        <result property="comments" column="COMMENTS"   />
+    </resultMap>
+
+    <resultMap id="emsTsControlerTypesResult" type="EmsTsControlerTypes">
+        <result property="id"    column="ID"    />
+        <result property="code"     column="CODE"   />
+        <result property="name"     column="NAME"   />
+        <result property="comments" column="COMMENTS"   />
     </resultMap>
 
     <sql id="selectEmsTsControlersVo">
-        select ID, EMS_ID, TYPE_ID, PROTOCOL_VERID, SERIAL_NO, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
-        from ems_ts_controlers
+        select
+            etc.ID, etc.EMS_ID, etc.TYPE_ID, etc.PROTOCOL_VERID, etc.SERIAL_NO,
+            etc.EMS_STATUS, etc.CONSTRUCT_UNIT, etc.ENTER_BY, etc.ENTER_TEL, etc.SIGNAL_IP,
+            etc.CREATE_BY, etc.CREATE_TIME, etc.UPDATE_BY, etc.UPDATE_TIME,
+            ei.ID, ei.CODE, ei.NAME, ei.COMMENTS,
+            etct.ID, etct.CODE, etct.NAME, etct.COMMENTS,
+            bc.CROSS_NAME as CROSS_NAME, sd.dept_name as REGION_NAME
+            from
+                ems_ts_controlers etc
+            left join
+                ems_info ei on etc.EMS_ID = ei.ID
+            left join
+                ems_ts_controler_types etct on etc.TYPE_ID = etct.ID
+            left join
+                    base_crosses bc on bc.TS_CONTROLER_ID = etc.ID
+            left join
+                    sys_dept sd on sd.dept_id = bc.REGION_ID
     </sql>
 
     <select id="selectEmsTsControlersList" parameterType="EmsTsControlers" resultMap="EmsTsControlersResult">
         <include refid="selectEmsTsControlersVo"/>
         <where>
-            <if test="emsId != null "> and EMS_ID = #{emsId}</if>
-            <if test="typeId != null "> and TYPE_ID = #{typeId}</if>
-            <if test="protocolVerid != null "> and PROTOCOL_VERID = #{protocolVerid}</if>
-            <if test="serialNo != null  and serialNo != ''"> and SERIAL_NO = #{serialNo}</if>
+            <if test="emsId != null "> and etc.EMS_ID = #{emsId}</if>
+            <if test="typeId != null "> and etc.TYPE_ID = #{typeId}</if>
+            <if test="protocolVerid != null "> and etc.PROTOCOL_VERID = #{protocolVerid}</if>
+            <if test="serialNo != null  and serialNo != ''"> and etc.SERIAL_NO = #{serialNo}</if>
+            <if test="emsStatus != null "> and etc.EMS_STATUS = #{emsStatus}</if>
+            <if test="constructUnit != null  and constructUnit != ''"> and etc.CONSTRUCT_UNIT = #{constructUnit}</if>
+            <if test="enterBy != null  and enterBy != ''"> and etc.ENTER_BY = #{enterBy}</if>
+            <if test="enterTel != null  and enterTel != ''"> and etc.ENTER_TEL = #{enterTel}</if>
+            <if test="signalIp != null and signalIp != ''"> and etc.SIGNAL_IP = #{signalIp}</if>
+            <if test="emsInfo != null and emsInfo.code != null"> and ei.CODE = #{emsInfo.code}</if>
+            <if test="emsInfo != null and emsInfo.name != null"> and ei.NAME = #{emsInfo.name}</if>
+            <if test="crossName != null and crossName != ''"> and bc.CROSS_NAME = #{crossName}</if>
+            <if test="regionName != null and regionName != ''"> and br.REGION_NAME = #{regionName}</if>
+            <if test="emsTsControlerTypes != null and emsTsControlerTypes.code != null"> and etct.CODE = #{emsTsControlerTypes.code}</if>
+            <if test="emsTsControlerTypes != null and emsTsControlerTypes.name != null"> and etct.NAME = #{emsTsControlerTypes.name}</if>
         </where>
     </select>
 
@@ -44,6 +93,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="typeId != null">TYPE_ID,</if>
             <if test="protocolVerid != null">PROTOCOL_VERID,</if>
             <if test="serialNo != null">SERIAL_NO,</if>
+            <if test="emsStatus != null">EMS_STATUS,</if>
+            <if test="constructUnit != null">CONSTRUCT_UNIT,</if>
+            <if test="enterBy != null and enterBy != ''">ENTER_BY,</if>
+            <if test="enterTel != null and enterTel != ''">ENTER_TEL,</if>
             <if test="createBy != null and createBy != ''">CREATE_BY,</if>
             CREATE_TIME
          </trim>
@@ -53,6 +106,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="typeId != null">#{typeId},</if>
             <if test="protocolVerid != null">#{protocolVerid},</if>
             <if test="serialNo != null">#{serialNo},</if>
+            <if test="emsStatus != null">#{emsStatus},</if>
+            <if test="constructUnit != null">#{constructUnit},</if>
+            <if test="enterBy != null and enterBy != ''">#{enterBy},</if>
+            <if test="enterTel != null and enterTel != ''">#{enterTel},</if>
             <if test="createBy != null and createBy != ''">#{createBy},</if>
             sysdate()
          </trim>
@@ -65,6 +122,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="typeId != null">TYPE_ID = #{typeId},</if>
             <if test="protocolVerid != null">PROTOCOL_VERID = #{protocolVerid},</if>
             <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="emsStatus != null">EMS_STATUS = #{emsStatus},</if>
+            <if test="constructUnit != null">CONSTRUCT_UNIT = #{constructUnit},</if>
+            <if test="enterBy != null and enterBy != ''">ENTER_BY = #{enterBy},</if>
+            <if test="enterTel != null and enterTel != ''">ENTER_TEL = #{enterTel},</if>
             <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
             UPDATE_TIME = sysdate()
         </trim>

@@ -44,6 +44,15 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     }
 
     /**
+     * 通过路口id获取数据
+     *
+     */
+    @Override
+    public List<UtcSchedulPlan> selectByCrossId(String crossId){
+        return utcSchedulPlanMapper.selectByCrossId(crossId);
+    }
+
+    /**
      * 新增调度计划
      *
      * @param utcSchedulPlan 调度计划
@@ -90,4 +99,10 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     {
         return utcSchedulPlanMapper.deleteUtcSchedulPlanByID(ID);
     }
+
+    @Override
+    public int deleteUtcSchedulPlanByIdAndPlanName(UtcSchedulPlan utcSchedulPlan){
+        return utcSchedulPlanMapper.deleteUtcSchedulPlanByIdAndPlanName(utcSchedulPlan);
+    }
+
 }

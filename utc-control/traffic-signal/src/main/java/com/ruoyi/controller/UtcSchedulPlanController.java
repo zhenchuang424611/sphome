@@ -74,6 +74,13 @@ public class UtcSchedulPlanController extends BaseController
         return success(utcSchedulPlanService.selectUtcSchedulPlanByID(ID));
     }
 
+    @ApiOperation(value = "通过路口id获取详细信息")
+    @PreAuthorize("@ss.hasPermi('system:plan:query')")
+    @GetMapping
+    public AjaxResult getByCrossId(String crossId){
+        return success(utcSchedulPlanService.selectByCrossId(crossId));
+    }
+
     /**
      * 新增调度计划
      */
@@ -106,10 +113,18 @@ public class UtcSchedulPlanController extends BaseController
     @ApiOperation(value="根据id删除调度计划")
     @PreAuthorize("@ss.hasPermi('system:plan:remove')")
     @Log(title = "调度计划", businessType = BusinessType.DELETE)
-    @DeleteMapping
+    @DeleteMapping("/id")
     public AjaxResult deleteById(@RequestBody UtcSchedulPlan utcSchedulPlan){
         Long id = utcSchedulPlan.getId();
         return toAjax(utcSchedulPlanService.deleteUtcSchedulPlanByID(id));
+    }
+
+    @ApiOperation(value="根据id删除调度计划")
+    @PreAuthorize("@ss.hasPermi('system:plan:remove')")
+    @Log(title = "调度计划", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteByIdAndPlanName(@RequestBody UtcSchedulPlan utcSchedulPlan){
+        return toAjax(utcSchedulPlanService.deleteUtcSchedulPlanByIdAndPlanName(utcSchedulPlan));
     }
 
     /**
