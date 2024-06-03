@@ -83,6 +83,7 @@ public class UtcPlanSchemeController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody UtcPlanScheme utcPlanScheme)
     {
+        utcPlanScheme.setCreateBy(getUsername());
         return toAjax(utcPlanSchemeService.insertUtcPlanScheme(utcPlanScheme));
     }
 
@@ -95,6 +96,8 @@ public class UtcPlanSchemeController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody UtcPlanScheme utcPlanScheme)
     {
+        // 实际根据schemeId和planId删除
+        utcPlanScheme.setUpdateBy(getUsername());
         return toAjax(utcPlanSchemeService.updateUtcPlanScheme(utcPlanScheme));
     }
 

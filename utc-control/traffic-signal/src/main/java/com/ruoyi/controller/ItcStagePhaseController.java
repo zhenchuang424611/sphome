@@ -117,7 +117,7 @@ public class ItcStagePhaseController extends BaseController
     @ApiOperation(value = "根据路口id获取相位阶段信息")
     @PreAuthorize("@ss.hasPermi('system:phase:list')")
     @GetMapping("/cross")
-    public AjaxResult getStagePhaseByCrossId(Long crossId){
+    public AjaxResult getStagePhaseByCrossId(String crossId){
         return success(itcStagePhaseService.selectItcStagePhaseListByCrossId(crossId));
     }
 

@@ -33,7 +33,7 @@ public interface IItcStagePhaseService
      * @param crossId 路口id
      * @return 相位阶段信息
      */
-    public List<ItcStagePhase> selectItcStagePhaseListByCrossId(Long crossId);
+    public List<ItcStagePhase> selectItcStagePhaseListByCrossId(String crossId);
 
     /**
      * 新增阶段相位
