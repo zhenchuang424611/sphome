@@ -6,7 +6,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <resultMap type="UtcSchedulPlan" id="UtcSchedulPlanResult">
         <result property="id"    column="ID"    />
-        <result property="planName"    column="PLAN_NAME"    />
+        <result property="planId"    column="PLAN_ID"    />
         <result property="crossId"    column="CROSS_ID"    />
         <result property="planMonth"    column="PLAN_MONTH"    />
         <result property="planWeek"    column="PLAN_WEEK"    />
@@ -20,14 +20,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectUtcSchedulPlanVo">
-        select ID, PLAN_NAME, CROSS_ID, PLAN_MONTH, PLAN_WEEK, PLAN_DAY, TIME_TYPE,
+        select ID, PLAN_ID, CROSS_ID, PLAN_MONTH, PLAN_WEEK, PLAN_DAY, TIME_TYPE,
                PRIORITY, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_schedul_plan
     </sql>
 
     <select id="selectUtcSchedulPlanList" parameterType="UtcSchedulPlan" resultMap="UtcSchedulPlanResult">
         <include refid="selectUtcSchedulPlanVo"/>
         <where>
-            <if test="planName != null  and planName != ''"> and PLAN_NAME like concat('%', #{planName}, '%')</if>
+            <if test="planId != null  and planId != ''"> and PLAN_ID like concat('%', #{planId}, '%')</if>
             <if test="crossId != null "> and CROSS_ID = #{crossId}</if>
             <if test="planMonth != null "> and PLAN_MONTH = #{planMonth}</if>
             <if test="planWeek != null "> and PLAN_WEEK = #{planWeek}</if>
@@ -51,7 +51,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         insert into utc_schedul_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
-            <if test="planName != null">PLAN_NAME,</if>
+            <if test="planId != null">PLAN_ID,</if>
             <if test="crossId != null">CROSS_ID,</if>
             <if test="planMonth != null">PLAN_MONTH,</if>
             <if test="planWeek != null">PLAN_WEEK,</if>
@@ -63,7 +63,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
-            <if test="planName != null">#{planName},</if>
+            <if test="planId != null">#{planId},</if>
             <if test="crossId != null">#{crossId},</if>
             <if test="planMonth != null">#{planMonth},</if>
             <if test="planWeek != null">#{planWeek},</if>
@@ -78,7 +78,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateUtcSchedulPlan" parameterType="UtcSchedulPlan">
         update utc_schedul_plan
         <trim prefix="SET" suffixOverrides=",">
-            <if test="planName != null">PLAN_NAME = #{planName},</if>
+            <if test="planId != null">PLAN_ID = #{planId},</if>
             <if test="crossId != null">CROSS_ID = #{crossId},</if>
             <if test="planMonth != null">PLAN_MONTH = #{planMonth},</if>
             <if test="planWeek != null">PLAN_WEEK = #{planWeek},</if>
@@ -89,17 +89,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
-        and PLAN_NAME = #{planName}
+        and PLAN_ID = #{planId}
     </update>
 
     <delete id="deleteUtcSchedulPlanByID" parameterType="Long">
         delete from utc_schedul_plan where ID = #{id}
     </delete>
 
-    <delete id="deleteUtcSchedulPlanByIdAndPlanName" parameterType="UtcSchedulPlan">
+    <delete id="deleteUtcSchedulPlanByIdAndplanId" parameterType="UtcSchedulPlan">
         delete from utc_schedul_plan
         where ID = #{id}
-        and PLAN_NAME = #{planName}
+        and PLAN_ID = #{planId}
     </delete>
 
     <delete id="deleteUtcSchedulPlanByIDs" parameterType="String">

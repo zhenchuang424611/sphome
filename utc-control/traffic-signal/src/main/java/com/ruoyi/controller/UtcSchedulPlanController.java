@@ -2,6 +2,8 @@ package com.ruoyi.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import io.swagger.annotations.ApiParam;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -77,7 +79,7 @@ public class UtcSchedulPlanController extends BaseController
     @ApiOperation(value = "通过路口id获取详细信息")
     @PreAuthorize("@ss.hasPermi('system:plan:query')")
     @GetMapping
-    public AjaxResult getByCrossId(String crossId){
+    public AjaxResult getByCrossId(@ApiParam(value = "路口id",required = true) String crossId){
         return success(utcSchedulPlanService.selectByCrossId(crossId));
     }
 

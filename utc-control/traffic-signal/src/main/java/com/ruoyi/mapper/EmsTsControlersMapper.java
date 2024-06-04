@@ -27,6 +27,9 @@ public interface EmsTsControlersMapper
      */
     public List<EmsTsControlers> selectEmsTsControlersList(EmsTsControlers emsTsControlers);
 
+    /** 单独获取录入人和施工单位信息 */
+    public List<EmsTsControlers> getEnterByAndConstructUnit(EmsTsControlers emsTsControlers);
+
     /**
      * 新增信号机信息
      *

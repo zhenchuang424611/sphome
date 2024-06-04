@@ -22,9 +22,9 @@ public class UtcSchedulPlan extends BaseEntity
     private Long id;
 
     /** 计划名称 */
-    @Excel(name = "计划名称")
-    @ApiModelProperty(value="计划名称")
-    private String planName;
+    @Excel(name = "计划id")
+    @ApiModelProperty(value="计划id")
+    private Long planId;
 
     /** 信号机ID取值12位交通管理部门机构代码+5位数字 */
     @Excel(name = "信号机ID取值12位交通管理部门机构代码+5位数字")
@@ -64,14 +64,12 @@ public class UtcSchedulPlan extends BaseEntity
         this.id = id;
     }
 
-    public void setPlanName(String planName)
-    {
-        this.planName = planName;
+    public Long getPlanId() {
+        return planId;
     }
 
-    public String getPlanName()
-    {
-        return planName;
+    public void setPlanId(Long planId) {
+        this.planId = planId;
     }
 
     public String getCrossId() {
@@ -126,7 +124,7 @@ public class UtcSchedulPlan extends BaseEntity
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
-            .append("planName", getPlanName())
+            .append("planId", getPlanId())
             .append("crossId", getCrossId())
             .append("planMonth", getPlanMonth())
             .append("planWeek", getPlanWeek())

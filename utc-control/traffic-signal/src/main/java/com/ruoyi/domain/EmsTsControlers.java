@@ -67,15 +67,21 @@ public class EmsTsControlers extends BaseEntity
     @ApiModelProperty(value = "录入人联系方式")
     private String enterTel;
 
-    @ApiModelProperty(value = "信号机制造商信息")
-    private EmsInfo emsInfo;
-
-    @ApiModelProperty(value = "信号机类型编码表")
-    private EmsTsControlerTypes emsTsControlerTypes;
+//    @ApiModelProperty(value = "信号机制造商信息")
+//    private EmsInfo emsInfo;
+//
+//    @ApiModelProperty(value = "信号机类型编码表")
+//    private EmsTsControlerTypes emsTsControlerTypes;
 
     @Excel(name = "信号机ip")
     @ApiModelProperty(value = "信号机ip")
     private String signalIp;
+
+    @ApiModelProperty(value = "信号机制造商名")
+    private String emsInfoName;
+
+    @ApiModelProperty(value = "信号机类型名")
+    private String emsTsControlerTypesName;
 
     public String getCrossName() {
         return crossName;
@@ -170,20 +176,20 @@ public class EmsTsControlers extends BaseEntity
         this.enterTel = enterTel;
     }
 
-    public EmsInfo getEmsInfo() {
-        return emsInfo;
+    public String getEmsInfoName() {
+        return emsInfoName;
     }
 
-    public void setEmsInfo(EmsInfo emsInfo) {
-        this.emsInfo = emsInfo;
+    public void setEmsInfoName(String emsInfoName) {
+        this.emsInfoName = emsInfoName;
     }
 
-    public EmsTsControlerTypes getEmsTsControlerTypes() {
-        return emsTsControlerTypes;
+    public String getEmsTsControlerTypesName() {
+        return emsTsControlerTypesName;
     }
 
-    public void setEmsTsControlerTypes(EmsTsControlerTypes emsTsControlerTypes) {
-        this.emsTsControlerTypes = emsTsControlerTypes;
+    public void setEmsTsControlerTypesName(String emsTsControlerTypesName) {
+        this.emsTsControlerTypesName = emsTsControlerTypesName;
     }
 
     public String getSignalIp() {

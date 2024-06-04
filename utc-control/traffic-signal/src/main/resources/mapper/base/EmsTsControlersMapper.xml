@@ -17,12 +17,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="enterBy"  column="ENTER_BY" />
         <result property="enterTel"     column="ENTER_TEL" />
         <result property="signalIp"     column="SIGNAL_IP"  />
+        <result property="emsInfoName"  column="EI_NAME"    />
+        <result property="emsTsControlerTypesName" column="ETCT_NAME"   />
         <result property="createBy"     column="CREATE_BY"    />
         <result property="createTime"   column="CREATE_TIME"  />
         <result property="updateBy"     column="UPDATE_BY"    />
         <result property="updateTime"   column="UPDATE_TIME"  />
-        <association property="emsInfo"     javaType="EmsInfo"  resultMap="emsInfoResult" />
-        <association property="emsTsControlerTypes"     javaType="EmsTsControlerTypes" resultMap="emsTsControlerTypesResult" />
     </resultMap>
 
     <resultMap id="emsInfoResult" type="EmsInfo">
@@ -44,8 +44,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             etc.ID, etc.EMS_ID, etc.TYPE_ID, etc.PROTOCOL_VERID, etc.SERIAL_NO,
             etc.EMS_STATUS, etc.CONSTRUCT_UNIT, etc.ENTER_BY, etc.ENTER_TEL, etc.SIGNAL_IP,
             etc.CREATE_BY, etc.CREATE_TIME, etc.UPDATE_BY, etc.UPDATE_TIME,
-            ei.ID, ei.CODE, ei.NAME, ei.COMMENTS,
-            etct.ID, etct.CODE, etct.NAME, etct.COMMENTS,
+            ei.ID, ei.NAME as EI_NAME,
+            etct.ID, etct.NAME as ETCT_NAME,
             bc.CROSS_NAME as CROSS_NAME, sd.dept_name as REGION_NAME
             from
                 ems_ts_controlers etc
@@ -71,18 +71,21 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="enterBy != null  and enterBy != ''"> and etc.ENTER_BY = #{enterBy}</if>
             <if test="enterTel != null  and enterTel != ''"> and etc.ENTER_TEL = #{enterTel}</if>
             <if test="signalIp != null and signalIp != ''"> and etc.SIGNAL_IP = #{signalIp}</if>
-            <if test="emsInfo != null and emsInfo.code != null"> and ei.CODE = #{emsInfo.code}</if>
-            <if test="emsInfo != null and emsInfo.name != null"> and ei.NAME = #{emsInfo.name}</if>
+            <if test="emsInfoName != null and emsInfoName != ''"> and ei.NAME = #{emsInfoName}</if>
             <if test="crossName != null and crossName != ''"> and bc.CROSS_NAME = #{crossName}</if>
             <if test="regionName != null and regionName != ''"> and br.REGION_NAME = #{regionName}</if>
-            <if test="emsTsControlerTypes != null and emsTsControlerTypes.code != null"> and etct.CODE = #{emsTsControlerTypes.code}</if>
-            <if test="emsTsControlerTypes != null and emsTsControlerTypes.name != null"> and etct.NAME = #{emsTsControlerTypes.name}</if>
+            <if test="emsTsControlerTypesName != null and emsTsControlerTypesName != ''"> and etct.NAME = #{emsTsControlerTypesName}</if>
         </where>
     </select>
 
     <select id="selectEmsTsControlersByID" parameterType="Long" resultMap="EmsTsControlersResult">
         <include refid="selectEmsTsControlersVo"/>
         where ID = #{id}
+    </select>
+
+    <select id="getEnterByAndConstructUnit" parameterType="EmsTsControlers" resultMap="EmsTsControlersResult">
+        select distinct CONSTRUCT_UNIT, ENTER_BY
+        from ems_ts_controlers
     </select>
 
     <insert id="insertEmsTsControlers" parameterType="EmsTsControlers">

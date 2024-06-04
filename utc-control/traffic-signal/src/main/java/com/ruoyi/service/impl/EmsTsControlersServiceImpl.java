@@ -44,6 +44,12 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
         return emsTsControlersMapper.selectEmsTsControlersList(emsTsControlers);
     }
 
+    /** 单独获取录入人和施工单位信息 */
+    @Override
+    public List<EmsTsControlers> getEnterByAndConstructUnit(EmsTsControlers emsTsControlers){
+        return emsTsControlersMapper.getEnterByAndConstructUnit(emsTsControlers);
+    }
+
     /**
      * 新增信号机
      *

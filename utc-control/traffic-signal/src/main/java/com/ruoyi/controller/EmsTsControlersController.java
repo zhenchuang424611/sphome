@@ -49,9 +49,6 @@ public class EmsTsControlersController extends BaseController
     public TableDataInfo list(EmsTsControlers emsTsControlers)
     {
         startPage();
-        System.out.println(emsTsControlers);
-        emsTsControlers.setEmsTsControlerTypes(new EmsTsControlerTypes());
-        emsTsControlers.setEmsInfo(new EmsInfo());
         List<EmsTsControlers> list = emsTsControlersService.selectEmsTsControlersList(emsTsControlers);
         return getDataTable(list);
     }
@@ -78,6 +75,15 @@ public class EmsTsControlersController extends BaseController
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
     {
         return success(emsTsControlersService.selectEmsTsControlersByID(ID));
+    }
+
+    /** 单独获取录入人和施工单位信息 */
+    @ApiOperation(value = "单独获取录入人和施工单位信息")
+    @PreAuthorize("@ss.hasPermi('system:controlers:query')")
+    @GetMapping("/enterByAndConstructUnit")
+    public AjaxResult getEnterByAndConstructUnit(EmsTsControlers emsTsControlers)
+    {
+        return success(emsTsControlersService.getEnterByAndConstructUnit(emsTsControlers));
     }
 
     /**
