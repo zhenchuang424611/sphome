@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.UtcScheduleMapper">
+
+    <resultMap type="UtcSchedule" id="UtcScheduleResult">
+        <result property="crossId"    column="CROSS_ID"    />
+        <result property="scheduleId"    column="SCHEDULE_ID"    />
+        <result property="scheduleName"    column="SCHEDULE_NAME"    />
+    </resultMap>
+
+    <sql id="selectUtcScheduleVo">
+        select CROSS_ID, SCHEDULE_ID, SCHEDULE_NAME from utc_schedule
+    </sql>
+
+    <select id="selectUtcScheduleList" parameterType="UtcSchedule" resultMap="UtcScheduleResult">
+        <include refid="selectUtcScheduleVo"/>
+        <where>
+            <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
+            <if test="scheduleName != null  and scheduleName != ''"> and SCHEDULE_NAME like concat('%', #{scheduleName}, '%')</if>
+        </where>
+    </select>
+
+    <select id="selectUtcScheduleByScheduleId" parameterType="Long" resultMap="UtcScheduleResult">
+        <include refid="selectUtcScheduleVo"/>
+        where SCHEDULE_ID = #{scheduleId}
+    </select>
+
+    <select id="selectUtcScheduleByCrossId" parameterType="Long" resultMap="UtcScheduleResult">
+        <include refid="selectUtcScheduleVo"/>
+        where CROSS_ID = #{crossId}
+    </select>
+
+    <insert id="insertUtcSchedule" parameterType="UtcSchedule" useGeneratedKeys="true" keyProperty="scheduleId">
+        insert into utc_schedule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="crossId != null">CROSS_ID,</if>
+            <if test="scheduleName != null">SCHEDULE_NAME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="crossId != null">#{crossId},</if>
+            <if test="scheduleName != null">#{scheduleName},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUtcSchedule" parameterType="UtcSchedule">
+        update utc_schedule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="crossId != null">CROSS_ID = #{crossId},</if>
+            <if test="scheduleName != null">SCHEDULE_NAME = #{scheduleName},</if>
+        </trim>
+        where SCHEDULE_ID = #{scheduleId}
+    </update>
+
+    <delete id="deleteUtcScheduleByScheduleId" parameterType="Long">
+        delete from utc_schedule where SCHEDULE_ID = #{scheduleId}
+    </delete>
+
+    <delete id="deleteUtcScheduleByScheduleIds" parameterType="String">
+        delete from utc_schedule where SCHEDULE_ID in
+        <foreach item="scheduleId" collection="array" open="(" separator="," close=")">
+            #{scheduleId}
+        </foreach>
+    </delete>
+</mapper>
