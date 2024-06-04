@@ -101,8 +101,8 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     }
 
     @Override
-    public int deleteUtcSchedulPlanByIdAndPlanName(UtcSchedulPlan utcSchedulPlan){
-        return utcSchedulPlanMapper.deleteUtcSchedulPlanByIdAndPlanName(utcSchedulPlan);
+    public int deleteUtcSchedulPlanByIdAndCrossId(UtcSchedulPlan utcSchedulPlan){
+        return utcSchedulPlanMapper.deleteUtcSchedulPlanByIdAndCrossId(utcSchedulPlan);
     }
 
 }

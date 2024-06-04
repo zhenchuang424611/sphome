@@ -47,7 +47,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where CROSS_ID = #{crossId}
     </select>
 
-    <insert id="insertUtcSchedulPlan" parameterType="UtcSchedulPlan">
+    <insert id="insertUtcSchedulPlan" parameterType="UtcSchedulPlan" useGeneratedKeys="true" keyProperty="id">
         insert into utc_schedul_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
@@ -89,17 +89,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             UPDATE_TIME = sysdate()
         </trim>
         where ID = #{id}
-        and PLAN_ID = #{planId}
+        and CROSS_ID = #{crossId}
     </update>
 
     <delete id="deleteUtcSchedulPlanByID" parameterType="Long">
         delete from utc_schedul_plan where ID = #{id}
     </delete>
 
-    <delete id="deleteUtcSchedulPlanByIdAndplanId" parameterType="UtcSchedulPlan">
+    <delete id="deleteUtcSchedulPlanByIdAndCrossId" parameterType="UtcSchedulPlan">
         delete from utc_schedul_plan
         where ID = #{id}
-        and PLAN_ID = #{planId}
+        and CROSS_ID = #{crossId}
     </delete>
 
     <delete id="deleteUtcSchedulPlanByIDs" parameterType="String">

@@ -93,7 +93,8 @@ public class UtcSchedulPlanController extends BaseController
     public AjaxResult add(@RequestBody UtcSchedulPlan utcSchedulPlan)
     {
         utcSchedulPlan.setCreateBy(getUsername());
-        return toAjax(utcSchedulPlanService.insertUtcSchedulPlan(utcSchedulPlan));
+        utcSchedulPlanService.insertUtcSchedulPlan(utcSchedulPlan);
+        return toAjax(Math.toIntExact(utcSchedulPlan.getId()));
     }
 
     /**
@@ -126,7 +127,7 @@ public class UtcSchedulPlanController extends BaseController
     @Log(title = "调度计划", businessType = BusinessType.DELETE)
     @DeleteMapping
     public AjaxResult deleteByIdAndPlanName(@RequestBody UtcSchedulPlan utcSchedulPlan){
-        return toAjax(utcSchedulPlanService.deleteUtcSchedulPlanByIdAndPlanName(utcSchedulPlan));
+        return toAjax(utcSchedulPlanService.deleteUtcSchedulPlanByIdAndCrossId(utcSchedulPlan));
     }
 
     /**

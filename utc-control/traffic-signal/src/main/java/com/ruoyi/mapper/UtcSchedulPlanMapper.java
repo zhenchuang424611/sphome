@@ -65,5 +65,5 @@ public interface UtcSchedulPlanMapper
      */
     public int deleteUtcSchedulPlanByIDs(Long[] IDs);
 
-    public int deleteUtcSchedulPlanByIdAndPlanName(UtcSchedulPlan utcSchedulPlan);
+    public int deleteUtcSchedulPlanByIdAndCrossId(UtcSchedulPlan utcSchedulPlan);
 }
