@@ -77,9 +77,11 @@ public class EmsTsControlers extends BaseEntity
     @ApiModelProperty(value = "信号机ip")
     private String signalIp;
 
+    @Excel(name = "信号机制造商名称")
     @ApiModelProperty(value = "信号机制造商名")
     private String emsInfoName;
 
+    @Excel(name = "信号机类型名称")
     @ApiModelProperty(value = "信号机类型名")
     private String emsTsControlerTypesName;
 
