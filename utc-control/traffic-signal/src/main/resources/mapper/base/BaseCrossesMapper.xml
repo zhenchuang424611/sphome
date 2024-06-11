@@ -13,6 +13,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="isKey"    column="IS_KEY"    />
         <result property="lat"    column="LAT"    />
         <result property="lon"    column="LON"    />
+        <result property="channelization" column="CHANNELIZATION"   />
         <result property="image"    column="IMAGE"    />
         <result property="vecToGram"    column="VECTOGRAM"    />
         <result property="createBy"     column="CREATE_BY"    />
@@ -23,7 +24,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <sql id="selectBaseCrossesVo">
         select ID, REGION_ID, TS_CONTROLER_ID, CROSS_NAME, FEATURE, IS_KEY, LAT,
-               LON, IMAGE, VECTOGRAM , CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
+               LON, CHANNELIZATION, IMAGE, VECTOGRAM , CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
         from base_crosses
     </sql>
 
@@ -37,6 +38,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="isKey != null "> and IS_KEY = #{isKey}</if>
             <if test="lat != null "> and LAT = #{lat}</if>
             <if test="lon != null "> and LON = #{lon}</if>
+            <if test="channelization != null and channelization != ''"> and CHANNELIZATION = #{channelization}</if>
             <if test="image != null  and image != ''"> and IMAGE = #{image}</if>
             <if test="vecToGram != null  and vecToGram != ''"> and VECTOGRAM = #{vecToGram}</if>
         </where>
@@ -58,6 +60,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="isKey != null">IS_KEY,</if>
             <if test="lat != null">LAT,</if>
             <if test="lon != null">LON,</if>
+            <if test="channelization != null and channelization != ''">CHANNELIZATION,</if>
             <if test="image != null">IMAGE,</if>
             <if test="vecToGram != null">VECTOGRAM,</if>
             <if test="createBy != null and createBy != ''">CREATE_BY,</if>
@@ -72,6 +75,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="isKey != null">#{isKey},</if>
             <if test="lat != null">#{lat},</if>
             <if test="lon != null">#{lon},</if>
+            <if test="channelization != null and channelization != ''">#{channelization},</if>
             <if test="image != null">#{image},</if>
             <if test="vecToGram != null">#{vecToGram},</if>
             <if test="createBy != null and createBy != ''">#{createBy},</if>
@@ -89,6 +93,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="isKey != null">IS_KEY = #{isKey},</if>
             <if test="lat != null">LAT = #{lat},</if>
             <if test="lon != null">LON = #{lon},</if>
+            <if test="channelization != null and channelization != ''">CHANNELIZATION = #{channelization},</if>
             <if test="image != null">IMAGE = #{image},</if>
             <if test="vecToGram != null">VECTOGRAM = #{vecToGram},</if>
             <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>

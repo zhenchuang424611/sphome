@@ -60,6 +60,11 @@ public class BaseCrosses extends BaseEntity
     @ApiModelProperty(value="经度")
     private BigDecimal lon;
 
+    /* 渠化信息 */
+    @Excel(name = "渠化信息")
+    @ApiModelProperty(value = "渠化信息")
+    private String channelization;
+
     /** 路口渠化图片 */
     @Excel(name = "路口渠化图片")
     @ApiModelProperty(value="路口渠化图片")
@@ -136,6 +141,14 @@ public class BaseCrosses extends BaseEntity
         return lon;
     }
 
+    public String getChannelization() {
+        return channelization;
+    }
+
+    public void setChannelization(String channelization) {
+        this.channelization = channelization;
+    }
+
     public void setLon(BigDecimal lon) {
         this.lon = lon;
     }
@@ -167,6 +180,7 @@ public class BaseCrosses extends BaseEntity
             .append("isKey", getIsKey())
             .append("LAT", getLat())
             .append("LON", getLon())
+            .append("CHANNELIZATION", getChannelization())
             .append("IMAGE", getImage())
             .append("VECTOGRAM", getVecToGram())
             .append("createBy", getCreateBy())
