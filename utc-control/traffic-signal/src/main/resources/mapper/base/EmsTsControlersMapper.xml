@@ -125,6 +125,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="typeId != null">TYPE_ID = #{typeId},</if>
             <if test="protocolVerid != null">PROTOCOL_VERID = #{protocolVerid},</if>
             <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="signalIp != null and signalIp != ''">SIGNAL_IP = #{signalIp},</if>
             <if test="emsStatus != null">EMS_STATUS = #{emsStatus},</if>
             <if test="constructUnit != null">CONSTRUCT_UNIT = #{constructUnit},</if>
             <if test="enterBy != null and enterBy != ''">ENTER_BY = #{enterBy},</if>

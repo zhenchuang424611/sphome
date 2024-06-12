@@ -95,6 +95,14 @@ public class EmsTsControlersController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody EmsTsControlers emsTsControlers)
     {
+        String ip = emsTsControlers.getSignalIp();
+        if (!ip.matches("^([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])$")) {
+            // ip地址不符合ipv4格式
+            return AjaxResult.error("IP地址不符合IPv4格式！");
+        }
         emsTsControlers.setCreateBy(getUsername());
         return toAjax(emsTsControlersService.insertEmsTsControlers(emsTsControlers));
     }
@@ -108,6 +116,14 @@ public class EmsTsControlersController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody EmsTsControlers emsTsControlers)
     {
+        String ip = emsTsControlers.getSignalIp();
+        if (!ip.matches("^([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])$")) {
+            // ip地址不符合ipv4格式
+            return AjaxResult.error("IP地址不符合IPv4格式！");
+        }
         emsTsControlers.setUpdateBy(getUsername());
         return toAjax(emsTsControlersService.updateEmsTsControlers(emsTsControlers));
     }
