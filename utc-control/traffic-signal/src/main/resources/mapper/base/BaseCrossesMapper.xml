@@ -49,6 +49,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where ID = #{id}
     </select>
 
+    <select id="selectBaseCrossesByRegionId" parameterType="Long" resultMap="BaseCrossesResult">
+        <include refid="selectBaseCrossesVo" />
+        where REGION_ID = #{regionId}
+    </select>
+
     <insert id="insertBaseCrosses" parameterType="BaseCrosses">
         insert into base_crosses
         <trim prefix="(" suffix=")" suffixOverrides=",">

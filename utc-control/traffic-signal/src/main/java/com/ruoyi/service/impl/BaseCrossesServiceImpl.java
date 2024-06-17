@@ -5,11 +5,9 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import com.ruoyi.common.core.domain.TreeSelect;
-import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.domain.BaseCrosses;
 import com.ruoyi.mapper.BaseCrossesMapper;
 import com.ruoyi.service.IBaseCrossesService;
-import com.ruoyi.system.mapper.SysDeptMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

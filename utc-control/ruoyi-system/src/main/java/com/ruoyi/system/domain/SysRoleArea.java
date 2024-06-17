@@ -5,16 +5,16 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 /**
  * 角色和部门关联 sys_role_dept
- * 
+ *
  * @author ruoyi
  */
-public class SysRoleDept
+public class SysRoleArea
 {
     /** 角色ID */
     private Long roleId;
-    
-    /** 部门ID */
-    private Long deptId;
+
+    /** 区域ID */
+    private Long areaId;
 
     public Long getRoleId()
     {
@@ -26,21 +26,21 @@ public class SysRoleDept
         this.roleId = roleId;
     }
 
-    public Long getDeptId()
+    public Long getAreaId()
     {
-        return deptId;
+        return areaId;
     }
 
-    public void setDeptId(Long deptId)
+    public void setAreaId(Long areaId)
     {
-        this.deptId = deptId;
+        this.areaId = areaId;
     }
 
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("roleId", getRoleId())
-            .append("deptId", getDeptId())
+            .append("deptId", getAreaId())
             .toString();
     }
 }

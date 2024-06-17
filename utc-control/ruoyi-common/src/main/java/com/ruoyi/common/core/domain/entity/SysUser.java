@@ -14,7 +14,7 @@ import com.ruoyi.common.xss.Xss;
 
 /**
  * 用户对象 sys_user
- * 
+ *
  * @author ruoyi
  */
 public class SysUser extends BaseEntity
@@ -26,8 +26,8 @@ public class SysUser extends BaseEntity
     private Long userId;
 
     /** 部门ID */
-    @Excel(name = "部门编号", type = Type.IMPORT)
-    private Long deptId;
+    @Excel(name = "区域编号", type = Type.IMPORT)
+    private Long areaId;
 
     /** 用户账号 */
     @Excel(name = "登录名称")
@@ -75,7 +75,7 @@ public class SysUser extends BaseEntity
         @Excel(name = "部门名称", targetAttr = "deptName", type = Type.EXPORT),
         @Excel(name = "部门负责人", targetAttr = "leader", type = Type.EXPORT)
     })
-    private SysDept dept;
+    private SysArea area;
 
     /** 角色对象 */
     private List<SysRole> roles;
@@ -119,14 +119,12 @@ public class SysUser extends BaseEntity
         return userId != null && 1L == userId;
     }
 
-    public Long getDeptId()
-    {
-        return deptId;
+    public Long getAreaId() {
+        return areaId;
     }
 
-    public void setDeptId(Long deptId)
-    {
-        this.deptId = deptId;
+    public void setAreaId(Long areaId) {
+        this.areaId = areaId;
     }
 
     @Xss(message = "用户昵称不能包含脚本字符")
@@ -247,14 +245,14 @@ public class SysUser extends BaseEntity
         this.loginDate = loginDate;
     }
 
-    public SysDept getDept()
+    public SysArea getArea()
     {
-        return dept;
+        return area;
     }
 
-    public void setDept(SysDept dept)
+    public void setArea(SysArea area)
     {
-        this.dept = dept;
+        this.area = area;
     }
 
     public List<SysRole> getRoles()
@@ -301,7 +299,7 @@ public class SysUser extends BaseEntity
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("userId", getUserId())
-            .append("deptId", getDeptId())
+            .append("areaId", getAreaId())
             .append("userName", getUserName())
             .append("nickName", getNickName())
             .append("email", getEmail())
@@ -318,7 +316,7 @@ public class SysUser extends BaseEntity
             .append("updateBy", getUpdateBy())
             .append("updateTime", getUpdateTime())
             .append("remark", getRemark())
-            .append("dept", getDept())
+            .append("area", getArea())
             .toString();
     }
 }

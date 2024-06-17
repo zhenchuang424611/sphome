@@ -187,9 +187,9 @@ public class BaseController
     /**
      * 获取登录部门id
      */
-    public Long getDeptId()
+    public Long getAreaId()
     {
-        return getLoginUser().getDeptId();
+        return getLoginUser().getAreaId();
     }
 
     /**

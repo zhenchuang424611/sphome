@@ -1,7 +1,6 @@
 package com.ruoyi.service;
 
 import com.ruoyi.common.core.domain.TreeSelect;
-import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.domain.BaseCrosses;
 
 import java.util.List;

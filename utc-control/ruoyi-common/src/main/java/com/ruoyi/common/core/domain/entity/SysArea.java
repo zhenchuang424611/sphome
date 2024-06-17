@@ -11,16 +11,16 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
- * 部门表 sys_dept
- * 
+ * 部门表 sys_area
+ *
  * @author ruoyi
  */
-public class SysDept extends BaseEntity
+public class SysArea extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 部门ID */
-    private Long deptId;
+    /** 区域ID */
+    private Long areaId;
 
     /** 父部门ID */
     private Long parentId;
@@ -29,7 +29,7 @@ public class SysDept extends BaseEntity
     private String ancestors;
 
     /** 部门名称 */
-    private String deptName;
+    private String areaName;
 
     /** 显示顺序 */
     private Integer orderNum;
@@ -51,18 +51,16 @@ public class SysDept extends BaseEntity
 
     /** 父部门名称 */
     private String parentName;
-    
-    /** 子部门 */
-    private List<SysDept> children = new ArrayList<SysDept>();
 
-    public Long getDeptId()
-    {
-        return deptId;
+    /** 子部门 */
+    private List<SysArea> children = new ArrayList<SysArea>();
+
+    public Long getAreaId(){
+        return areaId;
     }
 
-    public void setDeptId(Long deptId)
-    {
-        this.deptId = deptId;
+    public void setAreaId(Long areaId) {
+        this.areaId = areaId;
     }
 
     public Long getParentId()
@@ -87,14 +85,14 @@ public class SysDept extends BaseEntity
 
     @NotBlank(message = "部门名称不能为空")
     @Size(min = 0, max = 30, message = "部门名称长度不能超过30个字符")
-    public String getDeptName()
+    public String getAreaName()
     {
-        return deptName;
+        return areaName;
     }
 
-    public void setDeptName(String deptName)
+    public void setAreaName(String areaName)
     {
-        this.deptName = deptName;
+        this.areaName = areaName;
     }
 
     @NotNull(message = "显示顺序不能为空")
@@ -171,12 +169,12 @@ public class SysDept extends BaseEntity
         this.parentName = parentName;
     }
 
-    public List<SysDept> getChildren()
+    public List<SysArea> getChildren()
     {
         return children;
     }
 
-    public void setChildren(List<SysDept> children)
+    public void setChildren(List<SysArea> children)
     {
         this.children = children;
     }
@@ -184,10 +182,10 @@ public class SysDept extends BaseEntity
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("deptId", getDeptId())
+            .append("areaId", getAreaId())
             .append("parentId", getParentId())
             .append("ancestors", getAncestors())
-            .append("deptName", getDeptName())
+            .append("areaName", getAreaName())
             .append("orderNum", getOrderNum())
             .append("leader", getLeader())
             .append("phone", getPhone())

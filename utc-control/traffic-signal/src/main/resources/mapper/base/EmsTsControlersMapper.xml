@@ -46,7 +46,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             etc.CREATE_BY, etc.CREATE_TIME, etc.UPDATE_BY, etc.UPDATE_TIME,
             ei.ID, ei.NAME as EI_NAME,
             etct.ID, etct.NAME as ETCT_NAME,
-            bc.CROSS_NAME as CROSS_NAME, sd.dept_name as REGION_NAME
+            bc.CROSS_NAME as CROSS_NAME, sd.area_name as REGION_NAME
             from
                 ems_ts_controlers etc
             left join
@@ -56,7 +56,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             left join
                 base_crosses bc on bc.TS_CONTROLER_ID = etc.ID
             left join
-                sys_dept sd on sd.dept_id = bc.REGION_ID
+                sys_area sd on sd.area_id = bc.REGION_ID
     </sql>
 
     <select id="selectEmsTsControlersList" parameterType="EmsTsControlers" resultMap="EmsTsControlersResult">
@@ -73,7 +73,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="signalIp != null and signalIp != ''"> and etc.SIGNAL_IP = #{signalIp}</if>
             <if test="emsInfoName != null and emsInfoName != ''"> and ei.NAME = #{emsInfoName}</if>
             <if test="crossName != null and crossName != ''"> and bc.CROSS_NAME = #{crossName}</if>
-            <if test="regionName != null and regionName != ''"> and sd.dept_name = #{regionName}</if>
+            <if test="regionName != null and regionName != ''"> and sd.area_name = #{regionName}</if>
             <if test="emsTsControlerTypesName != null and emsTsControlerTypesName != ''"> and etct.NAME = #{emsTsControlerTypesName}</if>
         </where>
     </select>

@@ -12,7 +12,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
  * 角色表 sys_role
- * 
+ *
  * @author ruoyi
  */
 public class SysRole extends BaseEntity
@@ -43,7 +43,7 @@ public class SysRole extends BaseEntity
     private boolean menuCheckStrictly;
 
     /** 部门树选择项是否关联显示（0：父子不互相关联显示 1：父子互相关联显示 ） */
-    private boolean deptCheckStrictly;
+    private boolean areaCheckStrictly;
 
     /** 角色状态（0正常 1停用） */
     @Excel(name = "角色状态", readConverterExp = "0=正常,1=停用")
@@ -149,14 +149,14 @@ public class SysRole extends BaseEntity
         this.menuCheckStrictly = menuCheckStrictly;
     }
 
-    public boolean isDeptCheckStrictly()
+    public boolean isAreaCheckStrictly()
     {
-        return deptCheckStrictly;
+        return areaCheckStrictly;
     }
 
-    public void setDeptCheckStrictly(boolean deptCheckStrictly)
+    public void setAreaCheckStrictly(boolean areaCheckStrictly)
     {
-        this.deptCheckStrictly = deptCheckStrictly;
+        this.areaCheckStrictly = areaCheckStrictly;
     }
 
     public String getStatus()
@@ -228,7 +228,7 @@ public class SysRole extends BaseEntity
             .append("roleSort", getRoleSort())
             .append("dataScope", getDataScope())
             .append("menuCheckStrictly", isMenuCheckStrictly())
-            .append("deptCheckStrictly", isDeptCheckStrictly())
+            .append("areaCheckStrictly", isAreaCheckStrictly())
             .append("status", getStatus())
             .append("delFlag", getDelFlag())
             .append("createBy", getCreateBy())

@@ -21,6 +21,11 @@ public interface BaseCrossesMapper
     public BaseCrosses selectBaseCrossesByID(Long ID);
 
     /**
+     * 根据区域id获取管辖的路口
+     */
+    public List<BaseCrosses> selectBaseCrossesByRegionId(Long regionId);
+
+    /**
      * 查询路口信息列表
      *
      * @param baseCrosses 路口信息

@@ -5,6 +5,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.ruoyi.domain.EmsInfo;
 import com.ruoyi.domain.EmsTsControlerTypes;
+import com.ruoyi.service.IBaseCrossesService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -40,6 +41,9 @@ public class EmsTsControlersController extends BaseController
     @Autowired
     private IEmsTsControlersService emsTsControlersService;
 
+    @Autowired
+    private IBaseCrossesService baseCrossesService;
+
     /**
      * 查询信号机信息列表
      */
@@ -49,6 +53,9 @@ public class EmsTsControlersController extends BaseController
     public TableDataInfo list(EmsTsControlers emsTsControlers)
     {
         startPage();
+        // 获取本部门信号机思路：获取当前用户部门id，获取本部门管辖路口，获取相应路口下的信号机
+        Long deptId = getAreaId();
+
         List<EmsTsControlers> list = emsTsControlersService.selectEmsTsControlersList(emsTsControlers);
         return getDataTable(list);
     }
