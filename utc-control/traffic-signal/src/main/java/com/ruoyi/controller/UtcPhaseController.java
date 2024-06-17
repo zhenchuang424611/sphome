@@ -77,10 +77,11 @@ public class UtcPhaseController extends BaseController
     @ApiOperation(value="新增相位参数")
     @PreAuthorize("@ss.hasPermi('system:phase:add')")
     @Log(title = "相位参数", businessType = BusinessType.INSERT)
-    @PostMapping("/add")
+    @PostMapping
     public AjaxResult add(@RequestBody UtcPhase utcPhase) {
         utcPhase.setCreateBy(getUsername());
-        return toAjax(utcPhaseService.insertUtcPhase(utcPhase));
+        utcPhaseService.insertUtcPhase(utcPhase);
+        return toAjax(Math.toIntExact(utcPhase.getId()));
     }
 
     /**

@@ -86,7 +86,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where ID = #{id}
     </select>
 
-    <insert id="insertUtcPhase" parameterType="UtcPhase">
+    <insert id="insertUtcPhase" parameterType="UtcPhase" useGeneratedKeys="true" keyProperty="id">
         insert into utc_phase
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
