@@ -134,12 +134,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
 	<update id="updateAreaChildren" parameterType="java.util.List">
 	    update sys_area set ancestors =
-	    <foreach collection="Areas" item="item" index="index"
+	    <foreach collection="areas" item="item" index="index"
 	        separator=" " open="case area_id" close="end">
 	        when #{item.areaId} then #{item.ancestors}
 	    </foreach>
 	    where Area_id in
-	    <foreach collection="Areas" item="item" index="index"
+	    <foreach collection="areas" item="item" index="index"
 	        separator="," open="(" close=")">
 	        #{item.areaId}
 	    </foreach>

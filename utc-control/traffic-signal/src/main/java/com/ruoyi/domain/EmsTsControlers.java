@@ -29,7 +29,7 @@ public class EmsTsControlers extends BaseEntity
     /** 所属区域 */
     @Excel(name = "所属区域")
     @ApiModelProperty(value = "所属区域")
-    private String regionName;
+    private String areaName;
 
     /** 产品制造商id */
     @Excel(name = "产品制造商id")
@@ -93,12 +93,12 @@ public class EmsTsControlers extends BaseEntity
         this.crossName = crossName;
     }
 
-    public String getRegionName() {
-        return regionName;
+    public String getAreaName() {
+        return areaName;
     }
 
-    public void setRegionName(String regionName) {
-        this.regionName = regionName;
+    public void setAreaName(String areaName) {
+        this.areaName = areaName;
     }
 
     public Long getId() {
@@ -207,7 +207,7 @@ public class EmsTsControlers extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
             .append("crossName", getCrossName())
-            .append("regionName", getRegionName())
+            .append("areaName", getAreaName())
             .append("emsId", getEmsId())
             .append("typeId", getTypeId())
             .append("protocolVerid", getProtocolVerid())

@@ -61,7 +61,7 @@ public class SysAreaController extends BaseController
      * 根据区域编号获取详细信息
      */
     @PreAuthorize("@ss.hasPermi('system:area:query')")
-    @GetMapping(value = "/{deptId}")
+    @GetMapping(value = "/{areaId}")
     public AjaxResult getInfo(@PathVariable Long areaId)
     {
         areaService.checkAreaDataScope(areaId);
@@ -92,17 +92,17 @@ public class SysAreaController extends BaseController
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysArea area)
     {
-        Long deptId = area.getAreaId();
-        areaService.checkAreaDataScope(deptId);
+        Long areaId = area.getAreaId();
+        areaService.checkAreaDataScope(areaId);
         if (!areaService.checkAreaNameUnique(area))
         {
             return error("修改区域'" + area.getAreaName() + "'失败，区域名称已存在");
         }
-        else if (area.getParentId().equals(deptId))
+        else if (area.getParentId().equals(areaId))
         {
             return error("修改区域'" + area.getAreaName() + "'失败，上级区域不能是自己");
         }
-        else if (StringUtils.equals(UserConstants.AREA_DISABLE, area.getStatus()) && areaService.selectNormalChildrenAreaById(deptId) > 0)
+        else if (StringUtils.equals(UserConstants.AREA_DISABLE, area.getStatus()) && areaService.selectNormalChildrenAreaById(areaId) > 0)
         {
             return error("该区域包含未停用的子区域！");
         }
