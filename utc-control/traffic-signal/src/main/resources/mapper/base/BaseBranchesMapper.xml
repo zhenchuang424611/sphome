@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.BaseBranchesMapper">
+
+    <resultMap type="BaseBranches" id="BaseBranchesResult">
+        <result property="ID"    column="ID"    />
+        <result property="crossId"    column="CROSS_ID"    />
+        <result property="branchOrder"      column="BRANCH_ORDER"   />
+        <result property="branchName"    column="BRANCH_NAME"    />
+        <result property="entranceNum"    column="ENTRANCE_NUM"    />
+        <result property="exitNum"    column="EXIT_NUM"    />
+        <result property="deflectionAngle"    column="DEFLECTION_ANGLE"    />
+        <result property="isPedestrian"    column="IS_PEDESTRIAN"    />
+        <result property="medianStrip"    column="MEDIAN_STRIP"    />
+        <result property="twiceCrossing"    column="TWICE_CROSSING"    />
+        <result property="signalNum"    column="SIGNAL_NUM"    />
+        <result property="isValid"      column="IS_VALID"   />
+        <result property="createBy"    column="CREATE_BY"    />
+        <result property="createTime"    column="CREATE_TIME"    />
+        <result property="updateBy"    column="UPDATE_BY"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+    </resultMap>
+
+    <sql id="selectBaseBranchesVo">
+        select ID, CROSS_ID, BRANCH_ORDER, BRANCH_NAME, ENTRANCE_NUM, EXIT_NUM, DEFLECTION_ANGLE, IS_PEDESTRIAN,
+               MEDIAN_STRIP, TWICE_CROSSING, SIGNAL_NUM, IS_VALID, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
+        from base_branches
+    </sql>
+
+    <select id="selectBaseBranchesList" parameterType="BaseBranches" resultMap="BaseBranchesResult">
+        <include refid="selectBaseBranchesVo"/>
+        <where>
+            <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
+            <if test="branchOrder != null and branchOrder != ''"> and BRANCH_ORDER = #{branchOrder}</if>
+            <if test="branchName != null  and branchName != ''"> and BRANCH_NAME like concat('%', #{branchName}, '%')</if>
+            <if test="entranceNum != null "> and ENTRANCE_NUM = #{entranceNum}</if>
+            <if test="exitNum != null "> and EXIT_NUM = #{exitNum}</if>
+            <if test="deflectionAngle != null "> and DEFLECTION_ANGLE = #{deflectionAngle}</if>
+            <if test="isPedestrian != null "> and IS_PEDESTRIAN = #{isPedestrian}</if>
+            <if test="medianStrip != null "> and MEDIAN_STRIP = #{medianStrip}</if>
+            <if test="twiceCrossing != null "> and TWICE_CROSSING = #{twiceCrossing}</if>
+            <if test="signalNum != null "> and SIGNAL_NUM = #{signalNum}</if>
+            <if test="isValid != null"> and IS_VALID = #{isValid}</if>
+            <if test="createBy != null  and createBy != ''"> and CREATE_BY = #{createBy}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="updateBy != null  and updateBy != ''"> and UPDATE_BY = #{updateBy}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+        </where>
+    </select>
+
+    <select id="selectBaseBranchesByID" parameterType="Long" resultMap="BaseBranchesResult">
+        <include refid="selectBaseBranchesVo"/>
+        where ID = #{ID}
+    </select>
+
+    <select id="selectBaseBranchesByCrossId" parameterType="String" resultMap="BaseBranchesResult">
+        <include refid="selectBaseBranchesVo"/>
+        where CROSS_ID = #{crossId} and IS_VALID = 1
+        order by BRANCH_ORDER
+    </select>
+
+    <select id="selectMaxBranchOrderByCrossId" parameterType="String" resultType="Long">
+        select MAX(BRANCH_ORDER) as MAX_BRANCH_ORDER
+        from base_branches
+        where CROSS_ID = #{crossId} and IS_VALID = 1
+    </select>
+
+    <insert id="insertBaseBranches" parameterType="BaseBranches">
+        insert into base_branches
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ID != null">ID,</if>
+            <if test="crossId != null and crossId != ''">CROSS_ID,</if>
+            <if test="branchOrder != null and branchOrder != ''">BRANCH_ORDER,</if>
+            <if test="branchName != null">BRANCH_NAME,</if>
+            <if test="entranceNum != null">ENTRANCE_NUM,</if>
+            <if test="exitNum != null">EXIT_NUM,</if>
+            <if test="deflectionAngle != null">DEFLECTION_ANGLE,</if>
+            <if test="isPedestrian != null">IS_PEDESTRIAN,</if>
+            <if test="medianStrip != null">MEDIAN_STRIP,</if>
+            <if test="twiceCrossing != null">TWICE_CROSSING,</if>
+            <if test="signalNum != null">SIGNAL_NUM,</if>
+            <if test="isValid != null">IS_VALID,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="updateBy != null">UPDATE_BY,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ID != null">#{ID},</if>
+            <if test="crossId != null and crossId != ''">#{crossId},</if>
+            <if test="branchOrder != null and branchOrder != ''">#{branchOrder},</if>
+            <if test="branchName != null">#{branchName},</if>
+            <if test="entranceNum != null">#{entranceNum},</if>
+            <if test="exitNum != null">#{exitNum},</if>
+            <if test="deflectionAngle != null">#{deflectionAngle},</if>
+            <if test="isPedestrian != null">#{isPedestrian},</if>
+            <if test="medianStrip != null">#{medianStrip},</if>
+            <if test="twiceCrossing != null">#{twiceCrossing},</if>
+            <if test="signalNum != null">#{signalNum},</if>
+            <if test="isValid != null">#{isValid},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseBranches" parameterType="BaseBranches">
+        update base_branches
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
+            <if test="branchOrder != null and branchOrder != ''">BRANCH_ORDER = #{branchOrder},</if>
+            <if test="branchName != null">BRANCH_NAME = #{branchName},</if>
+            <if test="entranceNum != null">ENTRANCE_NUM = #{entranceNum},</if>
+            <if test="exitNum != null">EXIT_NUM = #{exitNum},</if>
+            <if test="deflectionAngle != null">DEFLECTION_ANGLE = #{deflectionAngle},</if>
+            <if test="isPedestrian != null">IS_PEDESTRIAN = #{isPedestrian},</if>
+            <if test="medianStrip != null">MEDIAN_STRIP = #{medianStrip},</if>
+            <if test="twiceCrossing != null">TWICE_CROSSING = #{twiceCrossing},</if>
+            <if test="signalNum != null">SIGNAL_NUM = #{signalNum},</if>
+            <if test="isValid != null">IS_VALID = #{isValid},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="updateBy != null">UPDATE_BY = #{updateBy},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <update id="deleteBaseBranchesByID" parameterType="Long">
+        update base_branches set IS_VALID = 0 where ID = #{ID}
+    </update>
+
+    <update id="deleteBaseBranchesByIDs" parameterType="String">
+        update base_branches set IS_VALID = 0 where ID in
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </update>
+</mapper>

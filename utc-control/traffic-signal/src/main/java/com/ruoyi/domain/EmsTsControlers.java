@@ -21,6 +21,10 @@ public class EmsTsControlers extends BaseEntity
     /** 12位交管部门机构代码+5位序号 */
     private Long id;
 
+    /** 路口id */
+    @ApiModelProperty(value = "路口id")
+    private String crossId;
+
     /** 路口名 */
     @Excel(name = "路口名")
     @ApiModelProperty(value = "路口名")
@@ -84,6 +88,14 @@ public class EmsTsControlers extends BaseEntity
     @Excel(name = "信号机类型名称")
     @ApiModelProperty(value = "信号机类型名")
     private String emsTsControlerTypesName;
+
+    public String getCrossId() {
+        return crossId;
+    }
+
+    public void setCrossId(String crossId) {
+        this.crossId = crossId;
+    }
 
     public String getCrossName() {
         return crossName;
@@ -206,6 +218,7 @@ public class EmsTsControlers extends BaseEntity
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
+            .append("crossId", getCrossId())
             .append("crossName", getCrossName())
             .append("areaName", getAreaName())
             .append("emsId", getEmsId())

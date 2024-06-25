@@ -1,0 +1,132 @@
+package com.ruoyi.controller;
+
+import java.util.List;
+import javax.servlet.http.HttpServletResponse;
+
+import com.ruoyi.domain.EmsTsControlers;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import com.ruoyi.common.annotation.Log;
+import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
+import com.ruoyi.common.enums.BusinessType;
+import com.ruoyi.domain.BaseBranches;
+import com.ruoyi.service.IBaseBranchesService;
+import com.ruoyi.common.utils.poi.ExcelUtil;
+import com.ruoyi.common.core.page.TableDataInfo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+
+/**
+ * 分支信息Controller
+ *
+ * @author ruoyi
+ * @date 2024-06-24
+ */
+@Api("分支信息")
+@RestController
+@RequestMapping("/system/branches")
+public class BaseBranchesController extends BaseController
+{
+    @Autowired
+    private IBaseBranchesService baseBranchesService;
+
+    /**
+     * 查询分支信息列表
+     */
+    @ApiOperation(value="查询分支信息列表")
+    @PreAuthorize("@ss.hasPermi('system:branches:list')")
+    @GetMapping("/list")
+    public TableDataInfo list(BaseBranches baseBranches)
+    {
+        startPage();
+        List<BaseBranches> list = baseBranchesService.selectBaseBranchesList(baseBranches);
+        return getDataTable(list);
+    }
+
+    /**
+     * 导出分支信息列表
+     */
+    @PreAuthorize("@ss.hasPermi('system:branches:export')")
+    @Log(title = "分支信息", businessType = BusinessType.EXPORT)
+    @PostMapping("/export")
+    public void export(HttpServletResponse response, BaseBranches baseBranches)
+    {
+        List<BaseBranches> list = baseBranchesService.selectBaseBranchesList(baseBranches);
+        ExcelUtil<BaseBranches> util = new ExcelUtil<BaseBranches>(BaseBranches.class);
+        util.exportExcel(response, list, "分支信息数据");
+    }
+
+    /**
+     * 获取分支信息详细信息
+     */
+    @ApiOperation(value="获取分支信息详细信息")
+    @PreAuthorize("@ss.hasPermi('system:branches:query')")
+    @GetMapping(value = "/{ID}")
+    public AjaxResult getInfo(@PathVariable("ID") Long ID)
+    {
+        return success(baseBranchesService.selectBaseBranchesByID(ID));
+    }
+
+    /**
+     * 根据路口id获取分支信息
+     */
+    @ApiOperation(value = "根据路口id获取分支信息")
+    @PreAuthorize("@ss.hasPermi('system:branches:query')")
+    @GetMapping("/crossId/{crossId}")
+    public AjaxResult getInfoByCrossId(@PathVariable String crossId){
+        List<BaseBranches> list = baseBranchesService.selectBaseBranchesByCrossId(crossId);
+        return success(list);
+    }
+
+    /**
+     * 新增分支信息
+     */
+    @ApiOperation(value="新增分支信息")
+    @PreAuthorize("@ss.hasPermi('system:branches:add')")
+    @Log(title = "分支信息", businessType = BusinessType.INSERT)
+    @PostMapping
+    public AjaxResult add(@RequestBody BaseBranches baseBranches)
+    {
+        baseBranches.setCreateBy(getUsername());
+        System.out.println(baseBranches);
+        return toAjax(baseBranchesService.insertBaseBranches(baseBranches));
+    }
+
+    /**
+     * 修改分支信息
+     */
+    @ApiOperation(value="修改分支信息")
+    @PreAuthorize("@ss.hasPermi('system:branches:edit')")
+    @Log(title = "分支信息", businessType = BusinessType.UPDATE)
+    @PutMapping
+    public AjaxResult edit(@RequestBody BaseBranches baseBranches)
+    {
+        baseBranches.setUpdateBy(getUsername());
+        return toAjax(baseBranchesService.updateBaseBranches(baseBranches));
+    }
+
+    /**
+     * 删除单个分支信息
+     */
+    @ApiOperation(value = "删除单个分支信息")
+    @PreAuthorize("@ss.hasPermi('system:branches:remove')")
+    @Log(title = "分支信息", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult deleteById(@RequestBody BaseBranches baseBranches){
+        return toAjax(baseBranchesService.deleteBaseBranchesByID(baseBranches.getID()));
+    }
+
+    /**
+     * 删除分支信息
+     */
+    @ApiOperation(value="删除分支信息")
+    @PreAuthorize("@ss.hasPermi('system:branches:remove')")
+    @Log(title = "分支信息", businessType = BusinessType.DELETE)
+	@DeleteMapping("/{IDs}")
+    public AjaxResult remove(@PathVariable Long[] IDs)
+    {
+        return toAjax(baseBranchesService.deleteBaseBranchesByIDs(IDs));
+    }
+}

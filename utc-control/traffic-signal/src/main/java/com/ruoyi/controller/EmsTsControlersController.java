@@ -55,7 +55,6 @@ public class EmsTsControlersController extends BaseController
         startPage();
         // 获取本部门信号机思路：获取当前用户部门id，获取本部门管辖路口，获取相应路口下的信号机
         Long deptId = getAreaId();
-
         List<EmsTsControlers> list = emsTsControlersService.selectEmsTsControlersList(emsTsControlers);
         return getDataTable(list);
     }

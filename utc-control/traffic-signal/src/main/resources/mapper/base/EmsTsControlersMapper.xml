@@ -6,6 +6,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <resultMap type="EmsTsControlers" id="EmsTsControlersResult">
         <result property="id"    column="ID"    />
+        <result property="crossId"      column="CROSS_ID"   />
         <result property="crossName"    column="CROSS_NAME" />
         <result property="areaName"    column="AREA_NAME" />
         <result property="emsId"    column="EMS_ID"    />
@@ -46,7 +47,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             etc.CREATE_BY, etc.CREATE_TIME, etc.UPDATE_BY, etc.UPDATE_TIME,
             ei.ID, ei.NAME as EI_NAME,
             etct.ID, etct.NAME as ETCT_NAME,
-            bc.CROSS_NAME as CROSS_NAME, sa.area_name as AREA_NAME
+            bc.CROSS_NAME as CROSS_NAME, sa.area_name as AREA_NAME,
+            bc.ID as CROSS_ID
             from
                 ems_ts_controlers etc
             left join
@@ -72,6 +74,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="enterTel != null  and enterTel != ''"> and etc.ENTER_TEL = #{enterTel}</if>
             <if test="signalIp != null and signalIp != ''"> and etc.SIGNAL_IP = #{signalIp}</if>
             <if test="emsInfoName != null and emsInfoName != ''"> and ei.NAME = #{emsInfoName}</if>
+            <if test="crossId != null and crossId != ''"> and bc.ID = #{crossId}</if>
             <if test="crossName != null and crossName != ''"> and bc.CROSS_NAME = #{crossName}</if>
             <if test="areaName != null and areaName != ''"> and sa.area_name = #{areaName}</if>
             <if test="emsTsControlerTypesName != null and emsTsControlerTypesName != ''"> and etct.NAME = #{emsTsControlerTypesName}</if>
