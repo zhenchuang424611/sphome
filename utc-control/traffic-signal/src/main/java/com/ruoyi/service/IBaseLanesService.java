@@ -58,4 +58,9 @@ public interface IBaseLanesService
      * @return 结果
      */
     public int deleteBaseLanesByID(Long ID);
+
+    /**
+     * 根据分支id获取车道信息
+     */
+    public List<BaseLanes> getLanesByBranchId(Long branchId);
 }

@@ -75,6 +75,9 @@ public class BaseCrosses extends BaseEntity
     @ApiModelProperty(value="矢量图二进制存储")
     private String vecToGram;
 
+    @ApiModelProperty(value = "信号机对象")
+    private EmsTsControlers emsTsControlers;
+
     public Long getId() {
         return id;
     }
@@ -167,6 +170,14 @@ public class BaseCrosses extends BaseEntity
 
     public void setVecToGram(String vecToGram) {
         this.vecToGram = vecToGram;
+    }
+
+    public EmsTsControlers getEmsTsControlers() {
+        return emsTsControlers;
+    }
+
+    public void setEmsTsControlers(EmsTsControlers emsTsControlers) {
+        this.emsTsControlers = emsTsControlers;
     }
 
     @Override

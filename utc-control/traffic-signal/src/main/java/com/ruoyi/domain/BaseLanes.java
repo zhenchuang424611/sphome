@@ -26,12 +26,17 @@ public class BaseLanes extends BaseEntity
     @ApiModelProperty(value="路口ID编码12+5")
     private String crossId;
 
+    /** 所属分支编号 */
+    @ApiModelProperty(value="所属分支编号")
+    private Long branchId;
+
     /** 车道序号 */
     @Excel(name = "车道序号")
     @ApiModelProperty(value="车道序号")
     private Long laneNo;
 
     /** 进口车道所在的方向 取系统代码表 */
+    // 先以1、2、3、4表示直行、左转、右转、调头
     @Excel(name = "进口车道所在的方向 取系统代码表")
     @ApiModelProperty(value="进口车道所在的方向 取系统代码表")
     private String direction;
@@ -60,6 +65,15 @@ public class BaseLanes extends BaseEntity
     {
         return crossId;
     }
+
+    public Long getBranchId() {
+        return branchId;
+    }
+
+    public void setBranchId(Long branchId) {
+        this.branchId = branchId;
+    }
+
     public void setLaneNo(Long laneNo)
     {
         this.laneNo = laneNo;
@@ -115,6 +129,7 @@ public class BaseLanes extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("id", getId())
             .append("crossId", getCrossId())
+            .append("branchId", getBranchId())
             .append("laneNo", getLaneNo())
             .append("direction", getDirection())
             .append("attribute", getAttribute())

@@ -123,4 +123,15 @@ public class BaseLanesController extends BaseController
     {
         return toAjax(baseLanesService.deleteBaseLanesByIDs(IDs));
     }
+
+    /**
+     * 根据分支id获取车道数据
+     */
+    @ApiOperation(value="根据分支id获取车道数据")
+    @PreAuthorize("@ss.hasPermi('system:lanes:list')")
+    @GetMapping("/branch/{branchId}")
+    public AjaxResult getLanesByBranchId(@PathVariable Long branchId){
+        List<BaseLanes> list = baseLanesService.getLanesByBranchId(branchId);
+        return success(list);
+    }
 }

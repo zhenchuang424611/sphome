@@ -4,7 +4,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ruoyi.mapper.BaseBranchesMapper">
 
-    <resultMap type="BaseBranches" id="BaseBranchesResult">
+    <resultMap type="com.ruoyi.domain.BaseBranches" id="BaseBranchesResult">
         <result property="ID"    column="ID"    />
         <result property="crossId"    column="CROSS_ID"    />
         <result property="branchOrder"      column="BRANCH_ORDER"   />
@@ -29,7 +29,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         from base_branches
     </sql>
 
-    <select id="selectBaseBranchesList" parameterType="BaseBranches" resultMap="BaseBranchesResult">
+    <select id="selectBaseBranchesList" parameterType="com.ruoyi.domain.BaseBranches" resultMap="BaseBranchesResult">
         <include refid="selectBaseBranchesVo"/>
         <where>
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
@@ -67,7 +67,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where CROSS_ID = #{crossId} and IS_VALID = 1
     </select>
 
-    <insert id="insertBaseBranches" parameterType="BaseBranches">
+    <insert id="insertBaseBranches" parameterType="com.ruoyi.domain.BaseBranches">
         insert into base_branches
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="ID != null">ID,</if>
@@ -107,7 +107,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="updateBaseBranches" parameterType="BaseBranches">
+    <update id="updateBaseBranches" parameterType="com.ruoyi.domain.BaseBranches">
         update base_branches
         <trim prefix="SET" suffixOverrides=",">
             <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>

@@ -58,4 +58,9 @@ public interface BaseLanesMapper
      * @return 结果
      */
     public int deleteBaseLanesByIDs(Long[] IDs);
+
+    /**
+     * 根据分支id获取车道信息
+     */
+    public List<BaseLanes> getLanesByBranchId(Long branchId);
 }

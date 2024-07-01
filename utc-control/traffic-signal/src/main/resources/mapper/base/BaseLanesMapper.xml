@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="BaseLanes" id="BaseLanesResult">
         <result property="id"    column="ID"    />
         <result property="crossId"    column="CROSS_ID"    />
+        <result property="branchId"     column="BRANCH_ID"  />
         <result property="laneNo"    column="LANE_NO"    />
         <result property="direction"    column="DIRECTION"    />
         <result property="attribute"    column="ATTRIBUTE"    />
@@ -19,13 +20,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectBaseLanesVo">
-        select ID, CROSS_ID, LANE_NO, DIRECTION, ATTRIBUTE, MOVEMENT, FEATURE, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from base_lanes
+        select ID, CROSS_ID, BRANCH_ID, LANE_NO, DIRECTION,
+               ATTRIBUTE, MOVEMENT, FEATURE, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
+        from base_lanes
     </sql>
 
     <select id="selectBaseLanesList" parameterType="BaseLanes" resultMap="BaseLanesResult">
         <include refid="selectBaseLanesVo"/>
         <where>
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
+            <if test="branchId != null and branchId != ''"> and BRANCH_ID = #{branchId}</if>
             <if test="laneNo != null "> and LANE_NO = #{laneNo}</if>
             <if test="DIRECTION != null  and DIRECTION != ''"> and DIRECTION = #{direction}</if>
             <if test="ATTRIBUTE != null  and ATTRIBUTE != ''"> and ATTRIBUTE = #{attribute}</if>
@@ -44,6 +48,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
             <if test="crossId != null and crossId != ''">CROSS_ID,</if>
+            <if test="branchId != null and branchId != ''">BRANCH_ID,</if>
             <if test="laneNo != null">LANE_NO,</if>
             <if test="direction != null">DIRECTION,</if>
             <if test="attribute != null">ATTRIBUTE,</if>
@@ -55,6 +60,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="crossId != null and crossId != ''">#{crossId},</if>
+            <if test="branchId != null and branchId != ''">#{branchId},</if>
             <if test="laneNo != null">#{laneNo},</if>
             <if test="direction != null">#{direction},</if>
             <if test="attribute != null">#{attribute},</if>
@@ -69,6 +75,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update base_lanes
         <trim prefix="SET" suffixOverrides=",">
             <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
+            <if test="branchId != null and branchId != ''">BRANCH_ID = #{branchId},</if>
             <if test="laneNo != null">LANE_NO = #{laneNo},</if>
             <if test="direction != null">DIRECTION = #{direction},</if>
             <if test="attribute != null">ATTRIBUTE = #{attribute},</if>
@@ -90,4 +97,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{ID}
         </foreach>
     </delete>
+
+    <select id="getLanesByBranchId" parameterType="Long">
+        <include refid="selectBaseLanesVo"/>
+        where BRANCH_ID = #{branchId}
+    </select>
 </mapper>

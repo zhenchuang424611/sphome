@@ -92,4 +92,12 @@ public class BaseLanesServiceImpl implements IBaseLanesService
     {
         return baseLanesMapper.deleteBaseLanesByID(ID);
     }
+
+    /**
+     * 根据分支id获取车道信息
+     */
+    @Override
+    public List<BaseLanes> getLanesByBranchId(Long branchId){
+        return baseLanesMapper.getLanesByBranchId(branchId);
+    }
 }
