@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.BaseCrossBranchMapper">
+
+    <resultMap type="BaseCrossBranch" id="BaseCrossBranchResult">
+        <result property="crossId1"    column="cross_id1"    />
+        <result property="crossName1"    column="cross_name1"    />
+        <result property="lat1"    column="lat1"    />
+        <result property="lon1"    column="lon1"    />
+        <result property="crossId2"    column="cross_id2"    />
+        <result property="crossName2"    column="cross_name2"    />
+        <result property="lat2"    column="lat2"    />
+        <result property="lon2"    column="lon2"    />
+        <result property="createBy"    column="CREATE_BY"    />
+        <result property="createTime"    column="CREATE_TIME"    />
+        <result property="updateBy"    column="UPDATE_BY"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+    </resultMap>
+
+    <sql id="selectBaseCrossBranchVo">
+        select cross_id1, cross_name1, lat1, lon1, cross_id2, cross_name2, lat2, lon2, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from base_cross_branch
+    </sql>
+
+    <select id="selectBaseCrossBranchList" parameterType="BaseCrossBranch" resultMap="BaseCrossBranchResult">
+        <include refid="selectBaseCrossBranchVo"/>
+        <where>
+            <if test="crossId1 != null  and crossId1 != ''"> and cross_id1 = #{crossId1}</if>
+            <if test="crossName1 != null  and crossName1 != ''"> and cross_name1 = #{crossName1}</if>
+            <if test="lat1 != null "> and lat1 = #{lat1}</if>
+            <if test="lon1 != null "> and lon1 = #{lon1}</if>
+            <if test="crossId2 != null  and crossId2 != ''"> and cross_id2 = #{crossId2}</if>
+            <if test="crossName2 != null  and crossName2 != ''"> and cross_name2 = #{crossName2}</if>
+            <if test="lat2 != null "> and lat2 = #{lat2}</if>
+            <if test="lon2 != null "> and lon2 = #{lon2}</if>
+            <if test="createBy != null  and createBy != ''"> and CREATE_BY = #{createBy}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="updateBy != null  and updateBy != ''"> and UPDATE_BY = #{updateBy}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+        </where>
+    </select>
+
+    <select id="selectBaseCrossBranchByCrossId1" parameterType="String" resultMap="BaseCrossBranchResult">
+        <include refid="selectBaseCrossBranchVo"/>
+        where cross_id1 = #{crossId1}
+    </select>
+
+    <select id="selectBaseCrossBranchByCrossId" parameterType="String" resultMap="BaseCrossBranchResult">
+        <include refid="selectBaseCrossBranchVo" />
+        where cross_id1 = #{crossId}
+        or cross_id2 = #{crossId}
+    </select>
+
+    <insert id="insertBaseCrossBranch" parameterType="BaseCrossBranch">
+        insert into base_cross_branch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="crossId1 != null and crossId1 != ''">cross_id1,</if>
+            <if test="crossName1 != null">cross_name1,</if>
+            <if test="lat1 != null">lat1,</if>
+            <if test="lon1 != null">lon1,</if>
+            <if test="crossId2 != null">cross_id2,</if>
+            <if test="crossName2 != null">cross_name2,</if>
+            <if test="lat2 != null">lat2,</if>
+            <if test="lon2 != null">lon2,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="updateBy != null">UPDATE_BY,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="crossId1 != null and crossId1 != ''">#{crossId1},</if>
+            <if test="crossName1 != null">#{crossName1},</if>
+            <if test="lat1 != null">#{lat1},</if>
+            <if test="lon1 != null">#{lon1},</if>
+            <if test="crossId2 != null">#{crossId2},</if>
+            <if test="crossName2 != null">#{crossName2},</if>
+            <if test="lat2 != null">#{lat2},</if>
+            <if test="lon2 != null">#{lon2},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseCrossBranch" parameterType="BaseCrossBranch">
+        update base_cross_branch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="crossName1 != null">cross_name1 = #{crossName1},</if>
+            <if test="lat1 != null">lat1 = #{lat1},</if>
+            <if test="lon1 != null">lon1 = #{lon1},</if>
+            <if test="crossId2 != null">cross_id2 = #{crossId2},</if>
+            <if test="crossName2 != null">cross_name2 = #{crossName2},</if>
+            <if test="lat2 != null">lat2 = #{lat2},</if>
+            <if test="lon2 != null">lon2 = #{lon2},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="updateBy != null">UPDATE_BY = #{updateBy},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+        </trim>
+        where cross_id1 = #{crossId1}
+    </update>
+
+    <delete id="deleteBaseCrossBranchByCrossId1" parameterType="String">
+        delete from base_cross_branch where cross_id1 = #{crossId1}
+    </delete>
+
+    <delete id="deleteBaseCrossBranchByCrossId1s" parameterType="String">
+        delete from base_cross_branch where cross_id1 in
+        <foreach item="crossId1" collection="array" open="(" separator="," close=")">
+            #{crossId1}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByTwoId" parameterType="java.util.Map">
+        delete from base_cross_branch
+        where cross_id1 = #{crossId1}
+        and cross_id2 = #{crossId2}
+    </delete>
+</mapper>

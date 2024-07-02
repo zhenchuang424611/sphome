@@ -108,6 +108,23 @@ public class BaseBranchesController extends BaseController
     }
 
     /**
+     * 批量修改分支信息
+     */
+    @ApiOperation(value = "批量修改分支信息")
+    @PreAuthorize("@ss.hasPermi('system:branches:edit')")
+    @Log(title = "分支信息", businessType = BusinessType.UPDATE)
+    @PutMapping("/batch")
+    public AjaxResult batchEdit(@RequestBody List<BaseBranches> baseBranchesList){
+        String username = getUsername();
+        for(BaseBranches baseBranches : baseBranchesList){
+            baseBranches.setUpdateBy(username);
+            int rowsAffected = baseBranchesService.updateBaseBranches(baseBranches);
+        }
+
+        return success("批量更新完成");
+    }
+
+    /**
      * 删除单个分支信息
      */
     @ApiOperation(value = "删除单个分支信息")
