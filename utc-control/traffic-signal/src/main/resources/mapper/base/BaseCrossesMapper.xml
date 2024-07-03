@@ -127,7 +127,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </insert>
 
     <update id="updateBaseCrosses" parameterType="com.ruoyi.domain.BaseCrosses">
-        update base_crosses
+        update base_crosses bc
         <trim prefix="SET" suffixOverrides=",">
             <if test="regionId != null">REGION_ID = #{regionId},</if>
             <if test="tsControlerId != null">TS_CONTROLER_ID = #{tsControlerId},</if>

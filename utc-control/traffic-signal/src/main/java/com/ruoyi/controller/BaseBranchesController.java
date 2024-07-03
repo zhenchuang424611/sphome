@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-06-24
  */
-@Api("分支信息")
+@Api(tags = "分支信息")
 @RestController
 @RequestMapping("/system/branches")
 public class BaseBranchesController extends BaseController

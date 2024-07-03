@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiOperation;
  * @author ruoyi
  * @date 2024-07-02
  */
-@Api("路网信息")
+@Api(tags = "路网信息")
 @RestController
 @RequestMapping("/system/branch")
 public class BaseCrossBranchController extends BaseController
