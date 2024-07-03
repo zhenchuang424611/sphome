@@ -50,11 +50,10 @@ public class BaseCrossesController extends BaseController
     @ApiOperation(value="查询路口信息列表")
     @PreAuthorize("@ss.hasPermi('system:crosses:list')")
     @GetMapping("/list")
-    public TableDataInfo list(BaseCrosses baseCrosses)
+    public AjaxResult list(BaseCrosses baseCrosses)
     {
-        startPage();
         List<BaseCrosses> list = baseCrossesService.selectBaseCrossesList(baseCrosses);
-        return getDataTable(list);
+        return success(list);
     }
 
     /**

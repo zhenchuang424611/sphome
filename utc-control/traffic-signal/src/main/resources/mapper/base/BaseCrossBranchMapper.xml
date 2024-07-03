@@ -20,7 +20,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectBaseCrossBranchVo">
-        select cross_id1, cross_name1, lat1, lon1, cross_id2, cross_name2, lat2, lon2, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from base_cross_branch
+        select cross_id1, cross_name1, lat1, lon1, cross_id2, cross_name2, lat2, lon2,
+               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
+        from base_cross_branch
     </sql>
 
     <select id="selectBaseCrossBranchList" parameterType="BaseCrossBranch" resultMap="BaseCrossBranchResult">

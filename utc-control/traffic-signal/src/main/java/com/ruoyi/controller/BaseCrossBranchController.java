@@ -43,11 +43,10 @@ public class BaseCrossBranchController extends BaseController
     @ApiOperation(value="查询路网信息列表")
     @PreAuthorize("@ss.hasPermi('system:branch:list')")
     @GetMapping("/list")
-    public TableDataInfo list(BaseCrossBranch baseCrossBranch)
+    public AjaxResult list(BaseCrossBranch baseCrossBranch)
     {
-        startPage();
         List<BaseCrossBranch> list = baseCrossBranchService.selectBaseCrossBranchList(baseCrossBranch);
-        return getDataTable(list);
+        return success(list);
     }
 
     /**
