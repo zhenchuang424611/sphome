@@ -125,8 +125,13 @@ public class BaseCrossBranchController extends BaseController
     @ApiOperation(value = "删除路网信息")
     @PreAuthorize("@ss.hasPermi('system:branch:remove')")
     @Log(title = "路网信息", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{crossId1}/{crossId2}")
-    public AjaxResult deleteByTwoId(@PathVariable String crossId1, @PathVariable String crossId2){
+    @DeleteMapping()
+    public AjaxResult deleteByTwoId(@RequestBody BaseCrossBranch baseCrossBranch){
+        String crossId1 = baseCrossBranch.getCrossId1();
+        String crossId2 = baseCrossBranch.getCrossId2();
+        if(crossId1 == null || crossId2 == null){
+            return error("参数错误");
+        }
         return toAjax(baseCrossBranchService.deleteByTwoId(crossId1, crossId2));
     }
 
