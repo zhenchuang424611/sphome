@@ -93,21 +93,21 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </select>
 
     <insert id="insertBaseCrosses" parameterType="com.ruoyi.domain.BaseCrosses">
-        insert into base_crosses bc
+        insert into base_crosses
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null">bc.ID,</if>
-            <if test="regionId != null">bc.REGION_ID,</if>
-            <if test="tsControlerId != null">bc.TS_CONTROLER_ID,</if>
-            <if test="crossName != null">bc.CROSS_NAME,</if>
-            <if test="feature != null">bc.FEATURE,</if>
-            <if test="isKey != null">bc.IS_KEY,</if>
-            <if test="lat != null">bc.LAT,</if>
-            <if test="lon != null">bc.LON,</if>
-            <if test="channelization != null and channelization != ''">bc.CHANNELIZATION,</if>
-            <if test="image != null">bc.IMAGE,</if>
-            <if test="vecToGram != null">bc.VECTOGRAM,</if>
-            <if test="createBy != null and createBy != ''">bc.CREATE_BY,</if>
-            bc.CREATE_TIME
+            <if test="id != null">ID,</if>
+            <if test="regionId != null">REGION_ID,</if>
+            <if test="tsControlerId != null">TS_CONTROLER_ID,</if>
+            <if test="crossName != null">CROSS_NAME,</if>
+            <if test="feature != null">FEATURE,</if>
+            <if test="isKey != null">IS_KEY,</if>
+            <if test="lat != null">LAT,</if>
+            <if test="lon != null">LON,</if>
+            <if test="channelization != null and channelization != ''">CHANNELIZATION,</if>
+            <if test="image != null">IMAGE,</if>
+            <if test="vecToGram != null">VECTOGRAM,</if>
+            <if test="createBy != null and createBy != ''">CREATE_BY,</if>
+            CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
