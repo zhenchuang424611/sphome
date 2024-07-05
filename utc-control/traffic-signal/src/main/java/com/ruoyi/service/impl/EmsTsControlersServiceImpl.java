@@ -2,6 +2,7 @@ package com.ruoyi.service.impl;
 
 import java.util.List;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.system.mapper.SysAreaMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.EmsTsControlersMapper;
@@ -19,6 +20,9 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
 {
     @Autowired
     private EmsTsControlersMapper emsTsControlersMapper;
+
+    @Autowired
+    private SysAreaMapper sysAreaMapper;
 
     /**
      * 查询信号机
@@ -41,6 +45,12 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     @Override
     public List<EmsTsControlers> selectEmsTsControlersList(EmsTsControlers emsTsControlers)
     {
+        String areaName = emsTsControlers.getAreaName();
+        if (areaName != null){
+            Long areaId = sysAreaMapper.selectAreaIdByAreaName(areaName);
+            emsTsControlers.setAreaId(areaId);
+            emsTsControlers.setAreaName("");
+        }
         return emsTsControlersMapper.selectEmsTsControlersList(emsTsControlers);
     }
 

@@ -30,6 +30,11 @@ public class EmsTsControlers extends BaseEntity
     @ApiModelProperty(value = "路口名")
     private String crossName;
 
+    /** 区域id */
+    @Excel(name = "区域id")
+    @ApiModelProperty(value = "区域id")
+    private Long areaId;
+
     /** 所属区域 */
     @Excel(name = "所属区域")
     @ApiModelProperty(value = "所属区域")
@@ -103,6 +108,14 @@ public class EmsTsControlers extends BaseEntity
 
     public void setCrossName(String crossName) {
         this.crossName = crossName;
+    }
+
+    public Long getAreaId() {
+        return areaId;
+    }
+
+    public void setAreaId(Long areaId) {
+        this.areaId = areaId;
     }
 
     public String getAreaName() {
@@ -220,6 +233,7 @@ public class EmsTsControlers extends BaseEntity
             .append("ID", getId())
             .append("crossId", getCrossId())
             .append("crossName", getCrossName())
+            .append("areaId", getAreaId())
             .append("areaName", getAreaName())
             .append("emsId", getEmsId())
             .append("typeId", getTypeId())

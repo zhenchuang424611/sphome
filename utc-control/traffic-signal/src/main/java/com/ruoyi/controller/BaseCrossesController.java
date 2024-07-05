@@ -1,5 +1,6 @@
 package com.ruoyi.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
@@ -138,6 +139,8 @@ public class BaseCrossesController extends BaseController
     @GetMapping("/crossTree")
     public AjaxResult crossTree(BaseCrosses baseCrosses, SysArea sysArea){
         List<TreeSelect> deptsTree = sysDeptService.selectAreaTreeList(sysArea);
-        return success(baseCrossesService.selectBaseCrossTreeList(baseCrosses,deptsTree));
+        return success(baseCrossesService.selectBaseCrossTreeList(baseCrosses, deptsTree));
     }
+
+
 }

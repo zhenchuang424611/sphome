@@ -37,6 +37,11 @@ public interface SysAreaMapper
     public SysArea selectAreaById(Long areaId);
 
     /**
+     * 根据部门名称查询ID
+     */
+    public Long selectAreaIdByAreaName(String areaName);
+
+    /**
      * 根据ID查询所有子部门
      *
      * @param areaId 部门ID

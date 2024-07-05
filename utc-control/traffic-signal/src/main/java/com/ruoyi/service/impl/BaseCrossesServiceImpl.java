@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import com.ruoyi.common.core.domain.TreeSelect;
 import com.ruoyi.domain.BaseCrosses;
+import com.ruoyi.common.core.domain.TreeSelect;
 import com.ruoyi.mapper.BaseCrossesMapper;
 import com.ruoyi.service.IBaseCrossesService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -123,12 +124,17 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
 
     private static void addBaseCrossToTree(BaseCrosses baseCross, TreeSelect node, Map<Long, TreeSelect> nodeMap) {
         // 之前的错误：把整个baseCrossesList都作为参数传进去，使得在不同层级对baseCrossesList进行循环时产生了冗余
+        // 对非法数据进行判断
+        if (baseCross.getRegionId() == null){
+            return;
+        }
         Long regionId = Long.parseLong(baseCross.getRegionId());
         if (node.getId().equals(regionId)){
             // 创建TreeSelect对象并添加到当前节点的children
             TreeSelect baseCrossNode = new TreeSelect();
             baseCrossNode.setId(baseCross.getId());
             baseCrossNode.setLabel(baseCross.getCrossName());
+            baseCrossNode.setType("cross");
             baseCrossNode.setChildren(new ArrayList<>());
             node.getChildren().add(baseCrossNode);
         } else if (!node.getChildren().isEmpty()){

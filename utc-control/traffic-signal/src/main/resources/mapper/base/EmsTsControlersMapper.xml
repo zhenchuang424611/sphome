@@ -8,6 +8,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="id"    column="ID"    />
         <result property="crossId"      column="CROSS_ID"   />
         <result property="crossName"    column="CROSS_NAME" />
+        <result property="areaId"       column="AREA_ID"    />
         <result property="areaName"    column="AREA_NAME" />
         <result property="emsId"    column="EMS_ID"    />
         <result property="typeId"    column="TYPE_ID"    />
@@ -47,7 +48,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             etc.CREATE_BY, etc.CREATE_TIME, etc.UPDATE_BY, etc.UPDATE_TIME,
             ei.ID, ei.NAME as EI_NAME,
             etct.ID, etct.NAME as ETCT_NAME,
-            bc.CROSS_NAME as CROSS_NAME, sa.area_name as AREA_NAME,
+            bc.CROSS_NAME as CROSS_NAME, sa.area_name as AREA_NAME, sa.area_id as AREA_ID,
             bc.ID as CROSS_ID
             from
                 ems_ts_controlers etc
@@ -77,6 +78,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="crossId != null and crossId != ''"> and bc.ID = #{crossId}</if>
             <if test="crossName != null and crossName != ''"> and bc.CROSS_NAME = #{crossName}</if>
             <if test="areaName != null and areaName != ''"> and sa.area_name = #{areaName}</if>
+            <if test="areaId != null and areaId != ''"> and (
+                                                            sa.area_id = #{areaId}
+                                                            or sa.ancestors like concat('%', #{areaId}, ',%')
+                                                            or sa.ancestors like concat(#{areaId}, ',%')
+                                                            or sa.ancestors like concat('%', #{areaId})
+                )</if>
             <if test="emsTsControlerTypesName != null and emsTsControlerTypesName != ''"> and etct.NAME = #{emsTsControlerTypesName}</if>
         </where>
     </select>
