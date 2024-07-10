@@ -38,6 +38,14 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
     }
 
     /**
+     * 根据路口名查询路口信息
+     */
+    @Override
+    public List<BaseCrosses> selectBaseCrossesByCrossName(String crossName) {
+        return baseCrossesMapper.selectBaseCrossesByCrossName(crossName);
+    }
+
+    /**
      * 查询路口信息列表
      *
      * @param baseCrosses 路口信息

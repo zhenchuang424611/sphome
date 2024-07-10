@@ -37,6 +37,11 @@ public class BaseBranches extends BaseEntity
     @ApiModelProperty(value="分支名称")
     private String branchName;
 
+    /** 分支方向 */
+    @Excel(name = "分支方向")
+    @ApiModelProperty(value="分支方向")
+    private Long location;
+
     /** 进口车道数 */
     @Excel(name = "进口车道数")
     @ApiModelProperty(value="进口车道数")
@@ -112,6 +117,15 @@ public class BaseBranches extends BaseEntity
     {
         return branchName;
     }
+
+    public Long getLocation() {
+        return location;
+    }
+
+    public void setLocation(Long location) {
+        this.location = location;
+    }
+
     public void setEntranceNum(Long entranceNum)
     {
         this.entranceNum = entranceNum;

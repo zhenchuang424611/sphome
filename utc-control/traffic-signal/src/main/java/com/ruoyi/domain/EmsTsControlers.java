@@ -64,6 +64,10 @@ public class EmsTsControlers extends BaseEntity
     @ApiModelProperty(value = "信号机状态")
     private Long emsStatus;
 
+    @Excel(name = "项目名称")
+    @ApiModelProperty(value = "项目名称")
+    private String projectName;
+
     @Excel(name = "施工单位")
     @ApiModelProperty(value = "施工单位")
     private String constructUnit;
@@ -179,6 +183,14 @@ public class EmsTsControlers extends BaseEntity
         this.emsStatus = status;
     }
 
+    public String getProjectName() {
+        return projectName;
+    }
+
+    public void setProjectName(String projectName) {
+        this.projectName = projectName;
+    }
+
     public String getConstructUnit() {
         return constructUnit;
     }
@@ -240,6 +252,7 @@ public class EmsTsControlers extends BaseEntity
             .append("protocolVerid", getProtocolVerid())
             .append("serialNo", getSerialNo())
             .append("emsStatus", getEmsStatus())
+            .append("projectName", getProjectName())
             .append("constructUnit", getConstructUnit())
             .append("enterBy", getEnterBy())
             .append("enterTel", getEnterTel())

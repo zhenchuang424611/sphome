@@ -26,6 +26,11 @@ public interface BaseCrossesMapper
     public List<BaseCrosses> selectBaseCrossesByRegionId(Long regionId);
 
     /**
+     * 根据路口名查询路口信息
+     */
+    public List<BaseCrosses> selectBaseCrossesByCrossName(String crossName);
+
+    /**
      * 查询路口信息列表
      *
      * @param baseCrosses 路口信息

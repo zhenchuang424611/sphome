@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="com.ruoyi.domain.BaseCrosses" id="BaseCrossesResult">
         <result property="id"    column="ID"    />
         <result property="regionId"    column="REGION_ID"    />
+        <result property="regionName"   column="AREA_NAME"    />
         <result property="tsControlerId"    column="TS_CONTROLER_ID"    />
         <result property="crossName"    column="CROSS_NAME"    />
         <result property="feature"    column="FEATURE"    />
@@ -90,6 +91,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectBaseCrossesByRegionId" parameterType="Long" resultMap="BaseCrossesResult">
         <include refid="selectBaseCrossesVo" />
         where REGION_ID = #{regionId}
+    </select>
+
+    <select id="selectBaseCrossesByCrossName" parameterType="String" resultMap="BaseCrossesResult">
+        <include refid="selectBaseCrossesVo" />
+        where CROSS_NAME = #{crossName}
     </select>
 
     <insert id="insertBaseCrosses" parameterType="com.ruoyi.domain.BaseCrosses">

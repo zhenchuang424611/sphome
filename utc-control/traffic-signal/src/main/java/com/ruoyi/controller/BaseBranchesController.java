@@ -91,7 +91,9 @@ public class BaseBranchesController extends BaseController
     {
         baseBranches.setCreateBy(getUsername());
         System.out.println(baseBranches);
-        return toAjax(baseBranchesService.insertBaseBranches(baseBranches));
+        baseBranchesService.insertBaseBranches(baseBranches);
+        Long id = baseBranches.getID();
+        return toAjax(Math.toIntExact(id));
     }
 
     /**

@@ -29,6 +29,11 @@ public class BaseCrosses extends BaseEntity
     @ApiModelProperty(value="区域ID码[6+3]+3")
     private String regionId;
 
+    /** 区域名 */
+    @Excel(name = "区域名")
+    @ApiModelProperty(value = "区域名")
+    private String regionName;
+
     /** 信号机ID码 TCC12+5 */
     @Excel(name = "信号机ID码 TCC12+5")
     @ApiModelProperty(value="信号机ID码 TCC12+5")
@@ -95,6 +100,15 @@ public class BaseCrosses extends BaseEntity
     {
         return regionId;
     }
+
+    public String getRegionName() {
+        return regionName;
+    }
+
+    public void setRegionName(String regionName) {
+        this.regionName = regionName;
+    }
+
     public void setTsControlerId(String tsControlerId)
     {
         this.tsControlerId = tsControlerId;
@@ -185,6 +199,7 @@ public class BaseCrosses extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
             .append("regionId", getRegionId())
+            .append("regionName", getRegionName())
             .append("tsControlerId", getTsControlerId())
             .append("crossName", getCrossName())
             .append("FEATURE", getFeature())

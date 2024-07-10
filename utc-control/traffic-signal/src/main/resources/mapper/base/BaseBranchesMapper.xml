@@ -9,6 +9,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="crossId"    column="CROSS_ID"    />
         <result property="branchOrder"      column="BRANCH_ORDER"   />
         <result property="branchName"    column="BRANCH_NAME"    />
+        <result property="location"     column="LOCATION"   />
         <result property="entranceNum"    column="ENTRANCE_NUM"    />
         <result property="exitNum"    column="EXIT_NUM"    />
         <result property="deflectionAngle"    column="DEFLECTION_ANGLE"    />
@@ -24,7 +25,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectBaseBranchesVo">
-        select ID, CROSS_ID, BRANCH_ORDER, BRANCH_NAME, ENTRANCE_NUM, EXIT_NUM, DEFLECTION_ANGLE, IS_PEDESTRIAN,
+        select ID, CROSS_ID, BRANCH_ORDER, BRANCH_NAME, LOCATION, ENTRANCE_NUM, EXIT_NUM, DEFLECTION_ANGLE, IS_PEDESTRIAN,
                MEDIAN_STRIP, TWICE_CROSSING, SIGNAL_NUM, IS_VALID, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
         from base_branches
     </sql>
@@ -35,6 +36,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
             <if test="branchOrder != null and branchOrder != ''"> and BRANCH_ORDER = #{branchOrder}</if>
             <if test="branchName != null  and branchName != ''"> and BRANCH_NAME like concat('%', #{branchName}, '%')</if>
+            <if test="location != null and location != ''"> and LOCATION = #{location}</if>
             <if test="entranceNum != null "> and ENTRANCE_NUM = #{entranceNum}</if>
             <if test="exitNum != null "> and EXIT_NUM = #{exitNum}</if>
             <if test="deflectionAngle != null "> and DEFLECTION_ANGLE = #{deflectionAngle}</if>
@@ -67,13 +69,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where CROSS_ID = #{crossId} and IS_VALID = 1
     </select>
 
-    <insert id="insertBaseBranches" parameterType="com.ruoyi.domain.BaseBranches">
+    <insert id="insertBaseBranches" parameterType="com.ruoyi.domain.BaseBranches" useGeneratedKeys="true" keyProperty="ID">
         insert into base_branches
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="ID != null">ID,</if>
             <if test="crossId != null and crossId != ''">CROSS_ID,</if>
             <if test="branchOrder != null and branchOrder != ''">BRANCH_ORDER,</if>
             <if test="branchName != null">BRANCH_NAME,</if>
+            <if test="location != null">LOCATION,</if>
             <if test="entranceNum != null">ENTRANCE_NUM,</if>
             <if test="exitNum != null">EXIT_NUM,</if>
             <if test="deflectionAngle != null">DEFLECTION_ANGLE,</if>
@@ -92,6 +95,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="crossId != null and crossId != ''">#{crossId},</if>
             <if test="branchOrder != null and branchOrder != ''">#{branchOrder},</if>
             <if test="branchName != null">#{branchName},</if>
+            <if test="location != null">#{location},</if>
             <if test="entranceNum != null">#{entranceNum},</if>
             <if test="exitNum != null">#{exitNum},</if>
             <if test="deflectionAngle != null">#{deflectionAngle},</if>
@@ -113,6 +117,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
             <if test="branchOrder != null and branchOrder != ''">BRANCH_ORDER = #{branchOrder},</if>
             <if test="branchName != null">BRANCH_NAME = #{branchName},</if>
+            <if test="location != null and location != ''">LOCATION = #{location},</if>
             <if test="entranceNum != null">ENTRANCE_NUM = #{entranceNum},</if>
             <if test="exitNum != null">EXIT_NUM = #{exitNum},</if>
             <if test="deflectionAngle != null">DEFLECTION_ANGLE = #{deflectionAngle},</if>

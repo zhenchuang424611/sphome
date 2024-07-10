@@ -15,6 +15,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="protocolVerid"    column="PROTOCOL_VERID"    />
         <result property="serialNo"    column="SERIAL_NO"    />
         <result property="emsStatus"    column="EMS_STATUS" />
+        <result property="projectName"    column="PROJECT_NAME"     />
         <result property="constructUnit"    column="CONSTRUCT_UNIT" />
         <result property="enterBy"  column="ENTER_BY" />
         <result property="enterTel"     column="ENTER_TEL" />
@@ -44,7 +45,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <sql id="selectEmsTsControlersVo">
         select
             etc.ID, etc.EMS_ID, etc.TYPE_ID, etc.PROTOCOL_VERID, etc.SERIAL_NO,
-            etc.EMS_STATUS, etc.CONSTRUCT_UNIT, etc.ENTER_BY, etc.ENTER_TEL, etc.SIGNAL_IP,
+            etc.EMS_STATUS, etc.CONSTRUCT_UNIT, etc.PROJECT_NAME, etc.ENTER_BY, etc.ENTER_TEL, etc.SIGNAL_IP,
             etc.CREATE_BY, etc.CREATE_TIME, etc.UPDATE_BY, etc.UPDATE_TIME,
             ei.ID, ei.NAME as EI_NAME,
             etct.ID, etct.NAME as ETCT_NAME,
@@ -70,6 +71,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="protocolVerid != null "> and etc.PROTOCOL_VERID = #{protocolVerid}</if>
             <if test="serialNo != null  and serialNo != ''"> and etc.SERIAL_NO = #{serialNo}</if>
             <if test="emsStatus != null "> and etc.EMS_STATUS = #{emsStatus}</if>
+            <if test="projectName != null and projectName != ''"> and etc.PROJECT_NAME = #{projectName}</if>
             <if test="constructUnit != null  and constructUnit != ''"> and etc.CONSTRUCT_UNIT = #{constructUnit}</if>
             <if test="enterBy != null  and enterBy != ''"> and etc.ENTER_BY = #{enterBy}</if>
             <if test="enterTel != null  and enterTel != ''"> and etc.ENTER_TEL = #{enterTel}</if>
@@ -107,6 +109,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="protocolVerid != null">PROTOCOL_VERID,</if>
             <if test="serialNo != null">SERIAL_NO,</if>
             <if test="emsStatus != null">EMS_STATUS,</if>
+            <if test="projectName != null">PROJECT_NAME,</if>
             <if test="constructUnit != null">CONSTRUCT_UNIT,</if>
             <if test="enterBy != null and enterBy != ''">ENTER_BY,</if>
             <if test="enterTel != null and enterTel != ''">ENTER_TEL,</if>
@@ -120,6 +123,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="protocolVerid != null">#{protocolVerid},</if>
             <if test="serialNo != null">#{serialNo},</if>
             <if test="emsStatus != null">#{emsStatus},</if>
+            <if test="projectName != null">#{projectName},</if>
             <if test="constructUnit != null">#{constructUnit},</if>
             <if test="enterBy != null and enterBy != ''">#{enterBy},</if>
             <if test="enterTel != null and enterTel != ''">#{enterTel},</if>
@@ -137,6 +141,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
             <if test="signalIp != null and signalIp != ''">SIGNAL_IP = #{signalIp},</if>
             <if test="emsStatus != null">EMS_STATUS = #{emsStatus},</if>
+            <if test="projectName != null and projectName != ''">PROJECT_NAME = #{projectName},</if>
             <if test="constructUnit != null">CONSTRUCT_UNIT = #{constructUnit},</if>
             <if test="enterBy != null and enterBy != ''">ENTER_BY = #{enterBy},</if>
             <if test="enterTel != null and enterTel != ''">ENTER_TEL = #{enterTel},</if>

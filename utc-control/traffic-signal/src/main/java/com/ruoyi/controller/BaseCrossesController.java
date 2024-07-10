@@ -81,6 +81,17 @@ public class BaseCrossesController extends BaseController
         return success(baseCrossesService.selectBaseCrossesByID(ID));
     }
 
+    /** 根据路口名获取路口信息 */
+    @ApiOperation(value = "根据路口名获取路口信息")
+    @PreAuthorize("@ss.hasPermi('system:crosses:query')")
+    @GetMapping("/crossName/{crossName}")
+    public AjaxResult getInfoByCrossName(@PathVariable("crossName") String crossName){
+        if (crossName != null) {
+            return success(baseCrossesService.selectBaseCrossesByCrossName(crossName));
+        }
+        return error("illegal crossName");
+    }
+
     /**
      * 新增路口信息
      */
