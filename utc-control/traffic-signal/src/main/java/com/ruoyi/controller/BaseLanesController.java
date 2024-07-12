@@ -1,6 +1,10 @@
 package com.ruoyi.controller;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -75,6 +79,17 @@ public class BaseLanesController extends BaseController
     }
 
     /**
+     * 根据分支id获取车道数据
+     */
+    @ApiOperation(value="根据分支id获取车道数据")
+    @PreAuthorize("@ss.hasPermi('system:lanes:list')")
+    @GetMapping("/branch/{branchId}")
+    public AjaxResult getLanesByBranchId(@PathVariable Long branchId){
+        List<BaseLanes> list = baseLanesService.getLanesByBranchId(branchId);
+        return success(list);
+    }
+
+    /**
      * 新增车道
      */
     @ApiOperation(value="新增车道")
@@ -101,6 +116,64 @@ public class BaseLanesController extends BaseController
     }
 
     /**
+     * 批量修改车道
+     * 需要对传回的车道列表做检查，向车道表添加回传车道列表中未在车道表出现过的，
+     * 删除在车道表中存在而回传车道列表中未出现的
+     * 每次传回的List都属于同一个分支
+     */
+    @ApiOperation(value = "批量修改车道")
+    @PreAuthorize("@ss.hasPermi('system:lanes:edit')")
+    @Log(title = "车道", businessType = BusinessType.UPDATE)
+    @PutMapping("/batch")
+    public AjaxResult editBatch(@RequestBody List<BaseLanes> baseLanesList){
+        if (baseLanesList.isEmpty()) {
+            return AjaxResult.error("车道列表不能为空");
+        }
+        BaseLanes firstLane = baseLanesList.get(0);
+        Long branchId = firstLane.getBranchId();
+        List<BaseLanes> originBranchLanes = baseLanesService.getLanesByBranchId(branchId);
+
+        List<BaseLanes> lanesToAdd = new ArrayList<>();
+        List<BaseLanes> lanesToUpdate = new ArrayList<>();
+        Set<Long> lanesToDelete = new HashSet<>();
+
+        Set<Long> existingLaneIds = originBranchLanes.stream().map(BaseLanes::getId).collect(Collectors.toSet());
+
+        // 遍历传入的车道列表
+        for (BaseLanes lane : baseLanesList) {
+            Long laneId = lane.getId();
+            if (laneId == null) {
+                lanesToAdd.add(lane);
+            } else {
+                // 如果车道ID在现有车道ID集合中，则从集合中移除这个id
+                existingLaneIds.remove(laneId);
+                // 如果车道ID在现有车道ID集合中，将车道添加到更新集合中
+                lanesToUpdate.add(lane);
+            }
+        }
+
+        // 剩余的ID集合即为需要删除的车道ID
+        lanesToDelete.addAll(existingLaneIds);
+
+        // 添加车道
+        for (BaseLanes lane : lanesToAdd) {
+            lane.setCreateBy(getUsername());
+            baseLanesService.insertBaseLanes(lane);
+        }
+        // 修改车道
+        for (BaseLanes lane : lanesToUpdate) {
+            lane.setUpdateBy(getUsername());
+            baseLanesService.updateBaseLanes(lane);
+        }
+        // 删除车道
+        for (Long id : lanesToDelete) {
+            baseLanesService.deleteBaseLanesByID(id);
+        }
+
+        return toAjax(1);
+    }
+
+    /**
      * 根据车道id删除车道
      */
     @ApiOperation(value = "根据车道id删除车道")
@@ -124,14 +197,4 @@ public class BaseLanesController extends BaseController
         return toAjax(baseLanesService.deleteBaseLanesByIDs(IDs));
     }
 
-    /**
-     * 根据分支id获取车道数据
-     */
-    @ApiOperation(value="根据分支id获取车道数据")
-    @PreAuthorize("@ss.hasPermi('system:lanes:list')")
-    @GetMapping("/branch/{branchId}")
-    public AjaxResult getLanesByBranchId(@PathVariable Long branchId){
-        List<BaseLanes> list = baseLanesService.getLanesByBranchId(branchId);
-        return success(list);
-    }
 }

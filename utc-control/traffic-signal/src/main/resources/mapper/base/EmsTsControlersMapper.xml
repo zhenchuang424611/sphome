@@ -100,13 +100,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         from ems_ts_controlers
     </select>
 
-    <insert id="insertEmsTsControlers" parameterType="EmsTsControlers">
+    <insert id="insertEmsTsControlers" parameterType="EmsTsControlers" useGeneratedKeys="true" keyProperty="id">
         insert into ems_ts_controlers
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
             <if test="emsId != null">EMS_ID,</if>
             <if test="typeId != null">TYPE_ID,</if>
             <if test="protocolVerid != null">PROTOCOL_VERID,</if>
+            <if test="signalIp != null">SIGNAL_IP,</if>
             <if test="serialNo != null">SERIAL_NO,</if>
             <if test="emsStatus != null">EMS_STATUS,</if>
             <if test="projectName != null">PROJECT_NAME,</if>
@@ -121,6 +122,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="emsId != null">#{emsId},</if>
             <if test="typeId != null">#{typeId},</if>
             <if test="protocolVerid != null">#{protocolVerid},</if>
+            <if test="signalIp != null">#{signalIp},</if>
             <if test="serialNo != null">#{serialNo},</if>
             <if test="emsStatus != null">#{emsStatus},</if>
             <if test="projectName != null">#{projectName},</if>

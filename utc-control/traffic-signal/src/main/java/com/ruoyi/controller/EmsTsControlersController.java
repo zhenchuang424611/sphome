@@ -110,7 +110,9 @@ public class EmsTsControlersController extends BaseController
             return AjaxResult.error("IP地址不符合IPv4格式！");
         }
         emsTsControlers.setCreateBy(getUsername());
-        return toAjax(emsTsControlersService.insertEmsTsControlers(emsTsControlers));
+        emsTsControlersService.insertEmsTsControlers(emsTsControlers);
+        Long id = emsTsControlers.getId();
+        return toAjax(Math.toIntExact(id));
     }
 
     /**

@@ -11,6 +11,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="stageTime"    column="STAGE_TIME"    />
         <result property="shieldFlag"    column="SHIELD_FLAG"    />
         <result property="forbidFlag"    column="FORBID_FLAG"    />
+        <result property="channelization" column="CHANNELIZATION"   />
         <result property="createBy"     column="CREATE_BY"    />
         <result property="createTime"   column="CREATE_TIME"  />
         <result property="updateBy"     column="UPDATE_BY"    />
@@ -18,7 +19,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectUtcStageSchemeVo">
-        select STAGESCHEME_ID, STAGE_ID, STAGE_SN, STAGE_TIME, SHIELD_FLAG, FORBID_FLAG,
+        select STAGESCHEME_ID, STAGE_ID, STAGE_SN, STAGE_TIME, SHIELD_FLAG, FORBID_FLAG, CHANNELIZATION,
                CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_stage_scheme
     </sql>
 
@@ -29,6 +30,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="stageTime != null "> and STAGE_TIME = #{stageTime}</if>
             <if test="shieldFlag != null "> and SHIELD_FLAG = #{shieldFlag}</if>
             <if test="forbidFlag != null "> and FORBID_FLAG = #{forbidFlag}</if>
+            <if test="channelization != null"> and CHANNELIZATION = #{channelization}</if>
         </where>
     </select>
 
@@ -59,7 +61,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="stageTime != null">STAGE_TIME,</if>
             <if test="shieldFlag != null">SHIELD_FLAG,</if>
             <if test="forbidFlag != null">FORBID_FLAG,</if>
-            <if test="channelization != null">CHENNELIZATION,</if>
+            <if test="channelization != null">CHANNELIZATION,</if>
             <if test="createBy != null and createBy != ''">CREATE_BY,</if>
             CREATE_TIME
          </trim>
@@ -84,6 +86,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="stageTime != null">STAGE_TIME = #{stageTime},</if>
             <if test="shieldFlag != null">SHIELD_FLAG = #{shieldFlag},</if>
             <if test="forbidFlag != null">FORBID_FLAG = #{forbidFlag},</if>
+            <if test="channelization != null">CHANNELIZATION = #{channelization},</if>
             <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
             UPDATE_TIME = sysdate()
         </trim>
