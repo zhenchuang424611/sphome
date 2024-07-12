@@ -81,7 +81,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateUtcStageScheme" parameterType="UtcStageScheme">
         update utc_stage_scheme
         <trim prefix="SET" suffixOverrides=",">
-            <if test="stageId != null">STAGE_ID = #{stageId},</if>
             <if test="stageSn != null">STAGE_SN = #{stageSn},</if>
             <if test="stageTime != null">STAGE_TIME = #{stageTime},</if>
             <if test="shieldFlag != null">SHIELD_FLAG = #{shieldFlag},</if>
@@ -91,6 +90,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             UPDATE_TIME = sysdate()
         </trim>
         where STAGESCHEME_ID = #{stageSchemeId}
+        and STAGE_ID = #{stageId}
     </update>
 
     <delete id="deleteUtcStageSchemeByStageSchemeId" parameterType="Long">
