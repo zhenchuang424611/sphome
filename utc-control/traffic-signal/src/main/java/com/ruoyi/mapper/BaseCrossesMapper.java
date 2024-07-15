@@ -23,7 +23,7 @@ public interface BaseCrossesMapper
     /**
      * 根据区域id获取管辖的路口
      */
-    public List<BaseCrosses> selectBaseCrossesByRegionId(Long regionId);
+    public List<BaseCrosses> selectBaseCrossesByAreaId(Long areaId);
 
     /**
      * 根据路口名查询路口信息

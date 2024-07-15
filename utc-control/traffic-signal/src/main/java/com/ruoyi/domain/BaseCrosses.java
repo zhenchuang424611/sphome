@@ -27,12 +27,12 @@ public class BaseCrosses extends BaseEntity
     /** 区域ID码[6+3]+3 */
     @Excel(name = "区域ID码[6+3]+3")
     @ApiModelProperty(value="区域ID码[6+3]+3")
-    private String regionId;
+    private String areaId;
 
     /** 区域名 */
     @Excel(name = "区域名")
     @ApiModelProperty(value = "区域名")
-    private String regionName;
+    private String areaName;
 
     /** 信号机ID码 TCC12+5 */
     @Excel(name = "信号机ID码 TCC12+5")
@@ -91,22 +91,22 @@ public class BaseCrosses extends BaseEntity
         this.id = id;
     }
 
-    public void setRegionId(String regionId)
+    public void setAreaId(String areaId)
     {
-        this.regionId = regionId;
+        this.areaId = areaId;
     }
 
-    public String getRegionId()
+    public String getAreaId()
     {
-        return regionId;
+        return areaId;
     }
 
-    public String getRegionName() {
-        return regionName;
+    public String getAreaName() {
+        return areaName;
     }
 
-    public void setRegionName(String regionName) {
-        this.regionName = regionName;
+    public void setAreaName(String areaName) {
+        this.areaName = areaName;
     }
 
     public void setTsControlerId(String tsControlerId)
@@ -198,8 +198,8 @@ public class BaseCrosses extends BaseEntity
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
-            .append("regionId", getRegionId())
-            .append("regionName", getRegionName())
+            .append("areaId", getAreaId())
+            .append("areaName", getAreaName())
             .append("tsControlerId", getTsControlerId())
             .append("crossName", getCrossName())
             .append("FEATURE", getFeature())

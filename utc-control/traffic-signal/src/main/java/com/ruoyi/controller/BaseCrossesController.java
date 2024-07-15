@@ -58,6 +58,19 @@ public class BaseCrossesController extends BaseController
     }
 
     /**
+     * 按照表单格式获取路口信息
+     */
+    @ApiOperation(value="按照表单格式获取路口信息")
+    @PreAuthorize("@ss.hasPermi('system:crosses:list')")
+    @GetMapping("/listForm")
+    public TableDataInfo listForm(BaseCrosses baseCrosses){
+        startPage();
+        System.out.println(baseCrosses);
+        List<BaseCrosses> list = baseCrossesService.selectBaseCrossesList(baseCrosses);
+        return getDataTable(list);
+    }
+
+    /**
      * 导出路口信息列表
      */
     @PreAuthorize("@ss.hasPermi('system:crosses:export')")

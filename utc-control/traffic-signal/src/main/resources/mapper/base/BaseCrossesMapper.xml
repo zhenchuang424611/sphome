@@ -6,8 +6,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <resultMap type="com.ruoyi.domain.BaseCrosses" id="BaseCrossesResult">
         <result property="id"    column="ID"    />
-        <result property="regionId"    column="REGION_ID"    />
-        <result property="regionName"   column="AREA_NAME"    />
+        <result property="areaId"    column="AREA_ID"    />
+        <result property="areaName"   column="AREA_NAME"    />
         <result property="tsControlerId"    column="TS_CONTROLER_ID"    />
         <result property="crossName"    column="CROSS_NAME"    />
         <result property="feature"    column="FEATURE"    />
@@ -46,7 +46,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <sql id="selectBaseCrossesVo">
         select
-            bc.ID, bc.REGION_ID, bc.TS_CONTROLER_ID, bc.CROSS_NAME, bc.FEATURE, bc.IS_KEY, bc.LAT,
+            bc.ID, bc.AREA_ID, bc.TS_CONTROLER_ID, bc.CROSS_NAME, bc.FEATURE, bc.IS_KEY, bc.LAT,
             bc.LON, bc.CHANNELIZATION, bc.IMAGE, bc.VECTOGRAM , bc.CREATE_BY, bc.CREATE_TIME, bc.UPDATE_BY, bc.UPDATE_TIME,
             etc.ID as TS_ID, etc.EMS_ID, etc.TYPE_ID, etc.PROTOCOL_VERID, etc.SERIAL_NO,
             etc.EMS_STATUS, etc.CONSTRUCT_UNIT, etc.ENTER_BY, etc.ENTER_TEL, etc.SIGNAL_IP,
@@ -64,14 +64,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         left join
              ems_ts_controler_types etct on etc.TYPE_ID = etct.ID
         left join
-            sys_area sa on sa.area_id = bc.REGION_ID
+            sys_area sa on sa.area_id = bc.AREA_ID
     </sql>
 
     <select id="selectBaseCrossesList" parameterType="com.ruoyi.domain.BaseCrosses" resultMap="BaseCrossesResult">
         <include refid="selectBaseCrossesVo"/>
         <where>
-            <if test="regionId != null  and regionId != ''"> and REGION_ID = #{regionId}</if>
+            <if test="areaId != null  and areaId != ''"> and AREA_ID = #{areaId}</if>
             <if test="tsControlerId != null  and tsControlerId != ''"> and TS_CONTROLER_ID = #{tsControlerId}</if>
+            <if test="areaName != null and areaName != ''"> and sa.area_name = #{areaName}</if>
             <if test="crossName != null  and crossName != ''"> and CROSS_NAME like concat('%', #{crossName}, '%')</if>
             <if test="feature != null  and FEATURE != ''"> and FEATURE = #{feature}</if>
             <if test="isKey != null "> and IS_KEY = #{isKey}</if>
@@ -88,9 +89,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where bc.ID = #{id}
     </select>
 
-    <select id="selectBaseCrossesByRegionId" parameterType="Long" resultMap="BaseCrossesResult">
+    <select id="selectBaseCrossesByAreaId" parameterType="Long" resultMap="BaseCrossesResult">
         <include refid="selectBaseCrossesVo" />
-        where REGION_ID = #{regionId}
+        where AREA_ID = #{areaId}
     </select>
 
     <select id="selectBaseCrossesByCrossName" parameterType="String" resultMap="BaseCrossesResult">
@@ -102,7 +103,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         insert into base_crosses
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
-            <if test="regionId != null">REGION_ID,</if>
+            <if test="areaId != null">AREA_ID,</if>
             <if test="tsControlerId != null">TS_CONTROLER_ID,</if>
             <if test="crossName != null">CROSS_NAME,</if>
             <if test="feature != null">FEATURE,</if>
@@ -117,7 +118,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
-            <if test="regionId != null">#{regionId},</if>
+            <if test="areaId != null">#{areaId},</if>
             <if test="tsControlerId != null">#{tsControlerId},</if>
             <if test="crossName != null">#{crossName},</if>
             <if test="feature != null">#{feature},</if>
@@ -135,7 +136,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateBaseCrosses" parameterType="com.ruoyi.domain.BaseCrosses">
         update base_crosses bc
         <trim prefix="SET" suffixOverrides=",">
-            <if test="regionId != null">REGION_ID = #{regionId},</if>
+            <if test="areaId != null">AREA_ID = #{areaId},</if>
             <if test="tsControlerId != null">TS_CONTROLER_ID = #{tsControlerId},</if>
             <if test="crossName != null">CROSS_NAME = #{crossName},</if>
             <if test="feature != null">FEATURE = #{feature},</if>

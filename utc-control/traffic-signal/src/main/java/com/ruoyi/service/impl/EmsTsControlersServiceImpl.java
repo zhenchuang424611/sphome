@@ -1,6 +1,8 @@
 package com.ruoyi.service.impl;
 
 import java.util.List;
+
+import com.ruoyi.common.annotation.DataScope;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.system.mapper.SysAreaMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,6 +45,7 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
      * @return 信号机
      */
     @Override
+    @DataScope(areaAlias = "sa", userAlias = "sys_user")
     public List<EmsTsControlers> selectEmsTsControlersList(EmsTsControlers emsTsControlers)
     {
         String areaName = emsTsControlers.getAreaName();

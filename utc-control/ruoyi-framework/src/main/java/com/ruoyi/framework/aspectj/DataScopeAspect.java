@@ -111,10 +111,11 @@ public class DataScopeAspect
                 conditions.add(dataScope);
                 break;
             }
+            // 预留给用户的自定义的数据范围，或许可以用来做中队看到大队的数据
             else if (DATA_SCOPE_CUSTOM.equals(dataScope))
             {
                 sqlString.append(StringUtils.format(
-                        " OR {}.area_id IN ( SELECT dept_id FROM sys_role_dept WHERE role_id = {} ) ", deptAlias,
+                        " OR {}.area_id IN ( SELECT area_id FROM sys_role_area WHERE role_id = {} ) ", deptAlias,
                         role.getRoleId()));
             }
             else if (DATA_SCOPE_AREA.equals(dataScope))

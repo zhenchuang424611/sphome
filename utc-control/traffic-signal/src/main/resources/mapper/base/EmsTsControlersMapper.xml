@@ -60,7 +60,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             left join
                 base_crosses bc on bc.TS_CONTROLER_ID = etc.ID
             left join
-                sys_area sa on sa.area_id = bc.REGION_ID
+                sys_area sa on sa.area_id = bc.AREA_ID
     </sql>
 
     <select id="selectEmsTsControlersList" parameterType="EmsTsControlers" resultMap="EmsTsControlersResult">
@@ -87,6 +87,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                                                             or sa.ancestors like concat('%', #{areaId})
                 )</if>
             <if test="emsTsControlerTypesName != null and emsTsControlerTypesName != ''"> and etct.NAME = #{emsTsControlerTypesName}</if>
+             ${params.dataScope}
         </where>
     </select>
 
