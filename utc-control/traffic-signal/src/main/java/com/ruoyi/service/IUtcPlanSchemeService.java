@@ -57,7 +57,7 @@ public interface IUtcPlanSchemeService
      * @param planId 日计划id
      * @param schemeId 方案id
      */
-    public int deleteByPlanIdAndSchemeId(Long planId, Long schemeId);
+    public int deleteByPlanIdAndSchemeIdAndTime(Long planId, Long schemeId, String startTime);
 
     /**
      * 删除日计划与方案关系信息

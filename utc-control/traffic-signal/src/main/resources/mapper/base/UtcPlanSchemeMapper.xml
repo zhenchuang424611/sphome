@@ -88,5 +88,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         delete from utc_plan_scheme
             where PLAN_ID = #{planId}
             and SCHEME_ID = #{schemeId}
+            and START_TIME = #{startTime}
     </delete>
 </mapper>

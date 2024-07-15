@@ -110,7 +110,8 @@ public class UtcPlanSchemeController extends BaseController
     public AjaxResult deleteByPlanIdAndSchemeId(@RequestBody UtcPlanScheme utcPlanScheme){
         Long planId = utcPlanScheme.getPlanId();
         Long schemeId = utcPlanScheme.getSchemeId();
-        return toAjax(utcPlanSchemeService.deleteByPlanIdAndSchemeId(planId, schemeId));
+        String startTime = utcPlanScheme.getStartTime();
+        return toAjax(utcPlanSchemeService.deleteByPlanIdAndSchemeIdAndTime(planId, schemeId, startTime));
     }
 
     /**

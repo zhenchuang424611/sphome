@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.ruoyi.domain.UtcPlan;
+import org.apache.poi.ss.formula.functions.T;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.UtcPlanSchemeMapper;
@@ -91,10 +92,11 @@ public class UtcPlanSchemeServiceImpl implements IUtcPlanSchemeService
      * @param schemeId 方案id
      */
     @Override
-    public int deleteByPlanIdAndSchemeId(Long planId, Long schemeId){
-        Map<String, Long> params = new HashMap<>();
+    public int deleteByPlanIdAndSchemeIdAndTime(Long planId, Long schemeId, String startTime){
+        Map<String, Object> params = new HashMap<>();
         params.put("planId", planId);
         params.put("schemeId", schemeId);
+        params.put("startTime", startTime);
         return utcPlanSchemeMapper.deleteByPlanIdAndSchemeId(params);
     }
 

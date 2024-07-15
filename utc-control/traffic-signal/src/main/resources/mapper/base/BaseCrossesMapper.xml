@@ -88,6 +88,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectBaseCrossesFormList" parameterType="com.ruoyi.domain.BaseCrosses" resultMap="BaseCrossesResult">
         <include refid="selectBaseCrossesVo"/>
         <where>
+            <if test="id !=null and id != ''"> and bc.ID = #{id}</if>
             <if test="areaId != null  and areaId != ''"> and (
                         sa.AREA_ID = #{areaId}
                         or sa.ancestors like concat('%', #{areaId}, ',%')

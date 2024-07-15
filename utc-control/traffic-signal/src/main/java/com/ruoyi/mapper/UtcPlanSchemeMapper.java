@@ -59,7 +59,7 @@ public interface UtcPlanSchemeMapper
      * @param params
      * @return
      */
-    public int deleteByPlanIdAndSchemeId(@Param("params") Map<String, Long> params);
+    public int deleteByPlanIdAndSchemeId(@Param("params") Map<String, Object> params);
 
     /**
      * 批量删除日计划与方案关系
