@@ -70,7 +70,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectBaseCrossesList" parameterType="com.ruoyi.domain.BaseCrosses" resultMap="BaseCrossesResult">
         <include refid="selectBaseCrossesVo"/>
         <where>
-            <if test="areaId != null  and areaId != ''"> and AREA_ID = #{areaId}</if>
+            <if test="areaId != null  and areaId != ''"> and bc.AREA_ID = #{areaId}</if>
             <if test="tsControlerId != null  and tsControlerId != ''"> and TS_CONTROLER_ID = #{tsControlerId}</if>
             <if test="areaName != null and areaName != ''"> and sa.area_name = #{areaName}</if>
             <if test="crossName != null  and crossName != ''"> and CROSS_NAME like concat('%', #{crossName}, '%')</if>
@@ -81,6 +81,30 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="channelization != null and channelization != ''"> and CHANNELIZATION = #{channelization}</if>
             <if test="image != null  and image != ''"> and IMAGE = #{image}</if>
             <if test="vecToGram != null  and vecToGram != ''"> and VECTOGRAM = #{vecToGram}</if>
+             ${params.dataScope}
+        </where>
+    </select>
+
+    <select id="selectBaseCrossesFormList" parameterType="com.ruoyi.domain.BaseCrosses" resultMap="BaseCrossesResult">
+        <include refid="selectBaseCrossesVo"/>
+        <where>
+            <if test="areaId != null  and areaId != ''"> and (
+                        sa.AREA_ID = #{areaId}
+                        or sa.ancestors like concat('%', #{areaId}, ',%')
+                        or sa.ancestors like concat(#{areaId}, ',%')
+                        or sa.ancestors like concat('%', #{areaId})
+                        )</if>
+            <if test="tsControlerId != null  and tsControlerId != ''"> and TS_CONTROLER_ID = #{tsControlerId}</if>
+            <if test="areaName != null and areaName != ''"> and sa.area_name = #{areaName}</if>
+            <if test="crossName != null  and crossName != ''"> and CROSS_NAME like concat('%', #{crossName}, '%')</if>
+            <if test="feature != null  and FEATURE != ''"> and FEATURE = #{feature}</if>
+            <if test="isKey != null "> and IS_KEY = #{isKey}</if>
+            <if test="lat != null "> and LAT = #{lat}</if>
+            <if test="lon != null "> and LON = #{lon}</if>
+            <if test="channelization != null and channelization != ''"> and CHANNELIZATION = #{channelization}</if>
+            <if test="image != null  and image != ''"> and IMAGE = #{image}</if>
+            <if test="vecToGram != null  and vecToGram != ''"> and VECTOGRAM = #{vecToGram}</if>
+            ${params.dataScope}
         </where>
     </select>
 
@@ -91,7 +115,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectBaseCrossesByAreaId" parameterType="Long" resultMap="BaseCrossesResult">
         <include refid="selectBaseCrossesVo" />
-        where AREA_ID = #{areaId}
+        where bc.AREA_ID = #{areaId}
     </select>
 
     <select id="selectBaseCrossesByCrossName" parameterType="String" resultMap="BaseCrossesResult">

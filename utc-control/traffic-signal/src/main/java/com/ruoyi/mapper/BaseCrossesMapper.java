@@ -39,6 +39,11 @@ public interface BaseCrossesMapper
     public List<BaseCrosses> selectBaseCrossesList(BaseCrosses baseCrosses);
 
     /**
+     * 查询路口表单列表
+     */
+    public List<BaseCrosses> selectBaseCrossesFormList(BaseCrosses baseCrosses);
+
+    /**
      * 新增路口信息
      *
      * @param baseCrosses 路口信息

@@ -66,7 +66,7 @@ public class BaseCrossesController extends BaseController
     public TableDataInfo listForm(BaseCrosses baseCrosses){
         startPage();
         System.out.println(baseCrosses);
-        List<BaseCrosses> list = baseCrossesService.selectBaseCrossesList(baseCrosses);
+        List<BaseCrosses> list = baseCrossesService.selectBaseCrossesFormList(baseCrosses);
         return getDataTable(list);
     }
 

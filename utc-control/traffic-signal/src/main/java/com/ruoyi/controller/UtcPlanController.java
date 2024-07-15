@@ -116,6 +116,18 @@ public class UtcPlanController extends BaseController
     @ApiOperation(value="删除日计划")
     @PreAuthorize("@ss.hasPermi('system:plan:remove')")
     @Log(title = "日计划", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult removeById(@RequestBody UtcPlan utcPlan){
+        Long utcPlanId = utcPlan.getPlanId();
+        return toAjax(utcPlanService.deleteUtcPlanByPlanId(utcPlanId));
+    }
+
+    /**
+     * 删除日计划
+     */
+    @ApiOperation(value="删除日计划")
+    @PreAuthorize("@ss.hasPermi('system:plan:remove')")
+    @Log(title = "日计划", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{planIds}")
     public AjaxResult remove(@PathVariable Long[] planIds)
     {

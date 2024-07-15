@@ -10,6 +10,7 @@ import com.ruoyi.domain.BaseCrosses;
 import com.ruoyi.common.core.domain.TreeSelect;
 import com.ruoyi.mapper.BaseCrossesMapper;
 import com.ruoyi.service.IBaseCrossesService;
+import com.ruoyi.system.mapper.SysAreaMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +26,9 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
 {
     @Autowired
     private BaseCrossesMapper baseCrossesMapper;
+
+    @Autowired
+    private SysAreaMapper sysAreaMapper;
 
     /**
      * 查询路口信息
@@ -53,9 +57,25 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
      * @return 路口信息
      */
     @Override
+    @DataScope(areaAlias = "sa", userAlias = "sys_user")
     public List<BaseCrosses> selectBaseCrossesList(BaseCrosses baseCrosses)
     {
         return baseCrossesMapper.selectBaseCrossesList(baseCrosses);
+    }
+
+    /**
+     * 查询路口表单列表
+     */
+    @Override
+    @DataScope(areaAlias = "sa", userAlias = "sys_user")
+    public List<BaseCrosses> selectBaseCrossesFormList(BaseCrosses baseCrosses){
+        String areaName = baseCrosses.getAreaName();
+        if (areaName != null){
+            Long areaId = sysAreaMapper.selectAreaIdByAreaName(areaName);
+            baseCrosses.setAreaId(String.valueOf(areaId));
+            baseCrosses.setAreaName("");
+        }
+        return baseCrossesMapper.selectBaseCrossesFormList(baseCrosses);
     }
 
     /**

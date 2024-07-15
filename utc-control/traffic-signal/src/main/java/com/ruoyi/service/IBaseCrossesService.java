@@ -37,6 +37,11 @@ public interface IBaseCrossesService
     public List<BaseCrosses> selectBaseCrossesList(BaseCrosses baseCrosses);
 
     /**
+     * 查询路口表单列表
+     */
+    public List<BaseCrosses> selectBaseCrossesFormList(BaseCrosses baseCrosses);
+
+    /**
      * 查询路口-部门树结构信息
      *
      * @param baseCross 路口信息
