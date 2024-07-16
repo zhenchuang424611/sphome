@@ -38,11 +38,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectUtcPhaseVo">
-        select ID, CROSS_ID, PHASE_NO, PHASE_NAME, FEATURE,  PEDESTRIAN_CROSS,
-               PEDESTRIAN_CLEAR, MIN_GREEN, DELAY_GREEN, MAX_GREEN1, MAX_GREEN2, REGULAR_GREEN, FLASH_GREEN, ADDITIONAL, IS_FIXED, IS_TBD,
-               IS_ELASTIC, IS_PED, IS_BIKE, IS_VEHICLE, STAGE_FOLLOW, FOLLOW_VEHICLE, STAGE_SHOW, ROAD_PED, IS_ENABLED, CHANNELIZATION,
-               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
-        from utc_phase
+        select up.ID, up.CROSS_ID, up.PHASE_NO, up.PHASE_NAME, up.FEATURE,  up.PEDESTRIAN_CROSS,
+               up.PEDESTRIAN_CLEAR, up.MIN_GREEN, up.DELAY_GREEN, up.MAX_GREEN1, up.MAX_GREEN2, up.REGULAR_GREEN, up.FLASH_GREEN, up.ADDITIONAL, up.IS_FIXED, up.IS_TBD,
+               up.IS_ELASTIC, up.IS_PED, up.IS_BIKE, up.IS_VEHICLE, up.STAGE_FOLLOW, up.FOLLOW_VEHICLE, up.STAGE_SHOW, up.ROAD_PED, up.IS_ENABLED, up.CHANNELIZATION,
+               up.CREATE_BY, up.CREATE_TIME, up.UPDATE_BY, up.UPDATE_TIME
+        from utc_phase up
         left join base_crosses bc on bc.ID = CROSS_ID
         left join sys_area sa on bc.AREA_ID = sa.area_id
     </sql>
@@ -50,43 +50,43 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectUtcPhaseList" parameterType="UtcPhase" resultMap="UtcPhaseResult">
         <include refid="selectUtcPhaseVo"/>
         <where>
-            <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
-            <if test="phaseNo != null "> and PHASE_NO = #{phaseNo}</if>
-            <if test="phaseName != null  and phaseName != ''"> and PHASE_NAME like concat('%', #{phaseName}, '%')</if>
-            <if test="feature != null "> and FEATURE = #{feature}</if>
-            <if test="pedestrianCross != null "> and PEDESTRIAN_CROSS = #{pedestrianCross}</if>
-            <if test="pedestrianClear != null "> and PEDESTRIAN_CLEAR = #{pedestrianClear}</if>
-            <if test="minGreen != null "> and MIN_GREEN = #{minGreen}</if>
-            <if test="delayGreen != null "> and DELAY_GREEN = #{delayGreen}</if>
-            <if test="maxGreen1 != null "> and MAX_GREEN1 = #{maxGreen1}</if>
-            <if test="maxGreen2 != null "> and MAX_GREEN2 = #{maxGreen2}</if>
-            <if test="regularGreen != null "> and REGULAR_GREEN = #{regularGreen}</if>
-            <if test="flashGreen != null "> and FLASH_GREEN = #{flashGreen}</if>
-            <if test="additional != null "> and ADDITIONAL = #{additional}</if>
-            <if test="isFixed != null "> and IS_FIXED = #{isFixed}</if>
-            <if test="isTbd != null "> and IS_TBD = #{isTbd}</if>
-            <if test="isElastic != null "> and IS_ELASTIC = #{isElastic}</if>
-            <if test="isPed != null "> and IS_PED = #{isPed}</if>
-            <if test="isBike != null "> and IS_BIKE = #{isBike}</if>
-            <if test="isVehicle != null "> and IS_VEHICLE = #{isVehicle}</if>
-            <if test="stageFollow != null "> and STAGE_FOLLOW = #{stageFollow}</if>
-            <if test="followVehicle != null "> and FOLLOW_VEHICLE = #{followVehicle}</if>
-            <if test="stageShow != null "> and STAGE_SHOW = #{stageShow}</if>
-            <if test="roadPed != null "> and ROAD_PED = #{roadPed}</if>
-            <if test="isEnabled != null "> and IS_ENABLED = #{isEnabled}</if>
-            <if test="channelization != null "> and CHANNELIZATION = #{channelization}</if>
+            <if test="crossId != null  and crossId != ''"> and up.CROSS_ID = #{crossId}</if>
+            <if test="phaseNo != null "> and up.PHASE_NO = #{phaseNo}</if>
+            <if test="phaseName != null  and phaseName != ''"> and up.PHASE_NAME like concat('%', #{phaseName}, '%')</if>
+            <if test="feature != null "> and up.FEATURE = #{feature}</if>
+            <if test="pedestrianCross != null "> and up.PEDESTRIAN_CROSS = #{pedestrianCross}</if>
+            <if test="pedestrianClear != null "> and up.PEDESTRIAN_CLEAR = #{pedestrianClear}</if>
+            <if test="minGreen != null "> and up.MIN_GREEN = #{minGreen}</if>
+            <if test="delayGreen != null "> and up.DELAY_GREEN = #{delayGreen}</if>
+            <if test="maxGreen1 != null "> and up.MAX_GREEN1 = #{maxGreen1}</if>
+            <if test="maxGreen2 != null "> and up.MAX_GREEN2 = #{maxGreen2}</if>
+            <if test="regularGreen != null "> and up.REGULAR_GREEN = #{regularGreen}</if>
+            <if test="flashGreen != null "> and up.FLASH_GREEN = #{flashGreen}</if>
+            <if test="additional != null "> and up.ADDITIONAL = #{additional}</if>
+            <if test="isFixed != null "> and up.IS_FIXED = #{isFixed}</if>
+            <if test="isTbd != null "> and up.IS_TBD = #{isTbd}</if>
+            <if test="isElastic != null "> and up.IS_ELASTIC = #{isElastic}</if>
+            <if test="isPed != null "> and up.IS_PED = #{isPed}</if>
+            <if test="isBike != null "> and up.IS_BIKE = #{isBike}</if>
+            <if test="isVehicle != null "> and up.IS_VEHICLE = #{isVehicle}</if>
+            <if test="stageFollow != null "> and up.STAGE_FOLLOW = #{stageFollow}</if>
+            <if test="followVehicle != null "> and up.FOLLOW_VEHICLE = #{followVehicle}</if>
+            <if test="stageShow != null "> and up.STAGE_SHOW = #{stageShow}</if>
+            <if test="roadPed != null "> and up.ROAD_PED = #{roadPed}</if>
+            <if test="isEnabled != null "> and up.IS_ENABLED = #{isEnabled}</if>
+            <if test="channelization != null "> and up.CHANNELIZATION = #{channelization}</if>
             ${params.dataScope}
         </where>
     </select>
 
     <select id="selectUtcPhaseByCrossId" parameterType="String" resultMap="UtcPhaseResult">
         <include refid="selectUtcPhaseVo"/>
-            where CROSS_ID = #{crossId}
+            where up.CROSS_ID = #{crossId}
     </select>
 
     <select id="selectUtcPhaseByID" parameterType="Long" resultMap="UtcPhaseResult">
         <include refid="selectUtcPhaseVo"/>
-            where ID = #{id}
+            where up.ID = #{id}
     </select>
 
     <insert id="insertUtcPhase" parameterType="UtcPhase" useGeneratedKeys="true" keyProperty="id">
