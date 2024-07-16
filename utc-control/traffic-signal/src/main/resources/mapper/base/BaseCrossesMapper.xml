@@ -124,7 +124,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where CROSS_NAME = #{crossName}
     </select>
 
-    <insert id="insertBaseCrosses" parameterType="com.ruoyi.domain.BaseCrosses">
+    <insert id="insertBaseCrosses" parameterType="com.ruoyi.domain.BaseCrosses" useGeneratedKeys="true" keyProperty="id">
         insert into base_crosses
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>

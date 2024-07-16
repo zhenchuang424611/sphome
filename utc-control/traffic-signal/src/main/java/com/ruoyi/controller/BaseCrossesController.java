@@ -114,7 +114,8 @@ public class BaseCrossesController extends BaseController
     public AjaxResult add(@RequestBody BaseCrosses baseCrosses)
     {
         baseCrosses.setCreateBy(getUsername());
-        return toAjax(baseCrossesService.insertBaseCrosses(baseCrosses));
+        baseCrossesService.insertBaseCrosses(baseCrosses);
+        return toAjax(Math.toIntExact(baseCrosses.getId()));
     }
 
     /**

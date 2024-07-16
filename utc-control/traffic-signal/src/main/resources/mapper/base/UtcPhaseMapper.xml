@@ -43,6 +43,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                IS_ELASTIC, IS_PED, IS_BIKE, IS_VEHICLE, STAGE_FOLLOW, FOLLOW_VEHICLE, STAGE_SHOW, ROAD_PED, IS_ENABLED, CHANNELIZATION,
                CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
         from utc_phase
+        left join base_crosses bc on bc.ID = CROSS_ID
+        left join sys_area sa on bc.AREA_ID = sa.area_id
     </sql>
 
     <select id="selectUtcPhaseList" parameterType="UtcPhase" resultMap="UtcPhaseResult">
@@ -73,17 +75,18 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="roadPed != null "> and ROAD_PED = #{roadPed}</if>
             <if test="isEnabled != null "> and IS_ENABLED = #{isEnabled}</if>
             <if test="channelization != null "> and CHANNELIZATION = #{channelization}</if>
+            ${params.dataScope}
         </where>
     </select>
 
     <select id="selectUtcPhaseByCrossId" parameterType="String" resultMap="UtcPhaseResult">
-        select up.* from utc_phase up
-            where up.CROSS_ID = #{crossId}
+        <include refid="selectUtcPhaseVo"/>
+            where CROSS_ID = #{crossId}
     </select>
 
     <select id="selectUtcPhaseByID" parameterType="Long" resultMap="UtcPhaseResult">
         <include refid="selectUtcPhaseVo"/>
-        where ID = #{id}
+            where ID = #{id}
     </select>
 
     <insert id="insertUtcPhase" parameterType="UtcPhase" useGeneratedKeys="true" keyProperty="id">

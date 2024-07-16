@@ -1,6 +1,8 @@
 package com.ruoyi.service.impl;
 
 import java.util.List;
+
+import com.ruoyi.common.annotation.DataScope;
 import com.ruoyi.common.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -38,7 +40,8 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
      * @param crossId 路口id
      * @return 相应的数据
      */
-    @Override public List<UtcPhase> selectUtcPhaseByCrossId(String crossId){
+    @Override
+    public List<UtcPhase> selectUtcPhaseByCrossId(String crossId){
         return utcPhaseMapper.selectUtcPhaseByCrossId(crossId);
     }
 
@@ -49,6 +52,7 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
      * @return 相位
      */
     @Override
+    @DataScope(areaAlias = "sa")
     public List<UtcPhase> selectUtcPhaseList(UtcPhase utcPhase)
     {
         return utcPhaseMapper.selectUtcPhaseList(utcPhase);
