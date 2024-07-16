@@ -13,6 +13,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="redYellow"    column="RED_YELLOW"    />
         <result property="yellow"    column="YELLOW"    />
         <result property="allRed"    column="ALL_RED"    />
+        <result property="channelization" column="CHANNELIZATION"   />
         <result property="createBy"     column="CREATE_BY"    />
         <result property="createTime"   column="CREATE_TIME"  />
         <result property="updateBy"     column="UPDATE_BY"    />
@@ -21,7 +22,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <sql id="selectUtcStageVo">
         select ID, CROSS_ID, STAGE_NAM, FEATURE, GREEN, RED_YELLOW, YELLOW, ALL_RED,
-               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_stage
+               CHANNELIZATION, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_stage
     </sql>
 
     <select id="selectUtcStageList" parameterType="UtcStage" resultMap="UtcStageResult">
@@ -34,6 +35,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="redYellow != null "> and RED_YELLOW = #{redYellow}</if>
             <if test="yellow != null "> and YELLOW = #{yellow}</if>
             <if test="allRed != null "> and ALL_RED = #{allRed}</if>
+            <if test="channelization != null"> and CHANNELIZATION = #{channelization}</if>
         </where>
     </select>
 
@@ -58,6 +60,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="redYellow != null">RED_YELLOW,</if>
             <if test="yellow != null">YELLOW,</if>
             <if test="allRed != null">ALL_RED,</if>
+            <if test="channelization != null">CHANNELIZATION,</if>
             <if test="createBy != null and createBy != ''">CREATE_BY,</if>
             CREATE_TIME
          </trim>
@@ -70,6 +73,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="redYellow != null">#{redYellow},</if>
             <if test="yellow != null">#{yellow},</if>
             <if test="allRed != null">#{allRed},</if>
+            <if test="channelization != null">#{channelization},</if>
             <if test="createBy != null and createBy != ''">#{createBy},</if>
             sysdate()
          </trim>
@@ -85,6 +89,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="redYellow != null">RED_YELLOW = #{redYellow},</if>
             <if test="yellow != null">YELLOW = #{yellow},</if>
             <if test="allRed != null">ALL_RED = #{allRed},</if>
+            <if test="channelization != null">CHANNELIZATION = #{channelization},</if>
             <if test="updateBy != null and updateBy != ''">UPDATE_BY = #{updateBy},</if>
             UPDATE_TIME = sysdate()
         </trim>
