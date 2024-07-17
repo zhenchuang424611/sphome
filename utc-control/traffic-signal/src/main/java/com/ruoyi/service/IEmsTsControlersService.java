@@ -1,6 +1,8 @@
 package com.ruoyi.service;
 
 import java.util.List;
+
+import com.ruoyi.common.core.domain.TreeSelect;
 import com.ruoyi.domain.EmsTsControlers;
 
 /**
@@ -26,6 +28,11 @@ public interface IEmsTsControlersService
      * @return 信号机信息集合
      */
     public List<EmsTsControlers> selectEmsTsControlersList(EmsTsControlers emsTsControlers);
+
+    /**
+     * 构建部门-信号机信息
+     */
+    public List<TreeSelect> selectEmsTsControllerTreeList(EmsTsControlers emsTsControlers, List<TreeSelect> areasTree);
 
     /** 单独获取录入人和施工单位信息 */
     public List<EmsTsControlers> getEnterByAndConstructUnit(EmsTsControlers emsTsControlers);

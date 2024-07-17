@@ -3,9 +3,12 @@ package com.ruoyi.controller;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
+import com.ruoyi.common.core.domain.TreeSelect;
+import com.ruoyi.common.core.domain.entity.SysArea;
 import com.ruoyi.domain.EmsInfo;
 import com.ruoyi.domain.EmsTsControlerTypes;
 import com.ruoyi.service.IBaseCrossesService;
+import com.ruoyi.system.service.ISysAreaService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -44,6 +47,9 @@ public class EmsTsControlersController extends BaseController
     @Autowired
     private IBaseCrossesService baseCrossesService;
 
+    @Autowired
+    private ISysAreaService sysAreaService;
+
     /**
      * 查询信号机信息列表
      */
@@ -57,6 +63,17 @@ public class EmsTsControlersController extends BaseController
         Long deptId = getAreaId();
         List<EmsTsControlers> list = emsTsControlersService.selectEmsTsControlersList(emsTsControlers);
         return getDataTable(list);
+    }
+
+    /**
+     * 获取部门-信号机树信息
+     */
+    @ApiOperation(value="构建部门-信号机树结构")
+    @PreAuthorize("@ss.hasPermi('system:controlers:list')")
+    @GetMapping("/treeData")
+    public AjaxResult tsTree(EmsTsControlers emsTsControlers, SysArea sysArea) {
+        List<TreeSelect> areaTree = sysAreaService.selectAreaTreeList(sysArea);
+        return success(emsTsControlersService.selectEmsTsControllerTreeList(emsTsControlers, areaTree));
     }
 
     /**

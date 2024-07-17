@@ -165,6 +165,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
             baseCrossNode.setId(baseCross.getId());
             baseCrossNode.setLabel(baseCross.getCrossName());
             baseCrossNode.setType("cross");
+            baseCrossNode.setData("");
             baseCrossNode.setChildren(new ArrayList<>());
             node.getChildren().add(baseCrossNode);
         } else if (!node.getChildren().isEmpty()){

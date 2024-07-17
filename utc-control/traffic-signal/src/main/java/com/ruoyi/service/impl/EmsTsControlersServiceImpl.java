@@ -1,9 +1,16 @@
 package com.ruoyi.service.impl;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import com.ruoyi.common.annotation.DataScope;
+import com.ruoyi.common.core.domain.TreeSelect;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.domain.BaseCrosses;
+import com.ruoyi.mapper.BaseCrossesMapper;
 import com.ruoyi.system.mapper.SysAreaMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,6 +32,9 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
 
     @Autowired
     private SysAreaMapper sysAreaMapper;
+
+    @Autowired
+    private BaseCrossesMapper baseCrossesMapper;
 
     /**
      * 查询信号机
@@ -61,6 +71,30 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     @Override
     public List<EmsTsControlers> getEnterByAndConstructUnit(EmsTsControlers emsTsControlers){
         return emsTsControlersMapper.getEnterByAndConstructUnit(emsTsControlers);
+    }
+
+    /**
+     * 构建部门-信号机信息
+     */
+    @Override
+    @DataScope(areaAlias = "sa", userAlias = "sys_user")
+    public List<TreeSelect> selectEmsTsControllerTreeList(EmsTsControlers emsTsControlers, List<TreeSelect> areasTree){
+        // 获取信号机信息列表
+        List<EmsTsControlers> emsTsControlersList = emsTsControlersMapper.selectEmsTsControlersList(emsTsControlers);
+        // 获取路口信息列表，因为信号机与区域表是通过路口表连通的
+        List<BaseCrosses> baseCrossesList = baseCrossesMapper.selectBaseCrossesList(new BaseCrosses());
+        // 部门树结构数据转换为Map
+        Map<Long, TreeSelect> nodeMap = areasTree.stream().collect(Collectors.toMap(TreeSelect::getId, Function.identity()));
+
+        for (TreeSelect root : areasTree) {
+            for (BaseCrosses baseCrosses : baseCrossesList) {
+                if (baseCrosses.getTsControlerId() != null) {
+                    addEmsTsControllerToTree(baseCrosses, root, nodeMap);
+                }
+            }
+        }
+
+        return areasTree;
     }
 
     /**
@@ -111,4 +145,27 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     {
         return emsTsControlersMapper.deleteEmsTsControlersByID(ID);
     }
+
+    public static void addEmsTsControllerToTree(BaseCrosses baseCrosses, TreeSelect node, Map<Long, TreeSelect> nodeMap) {
+        if (baseCrosses.getAreaId() == null) {
+            return;
+        }
+        Long areaId = Long.parseLong(baseCrosses.getAreaId());
+        if (node.getId().equals(areaId)) {
+            // 创建TreeSelect对象
+            TreeSelect baseTsNode = new TreeSelect();
+            baseTsNode.setId(baseCrosses.getId());
+            baseTsNode.setLabel(baseCrosses.getCrossName());
+            baseTsNode.setType("signal");
+            baseTsNode.setData(baseCrosses.getEmsTsControlers().getSignalIp());
+            baseTsNode.setChildren(new ArrayList<>());
+            node.getChildren().add(baseTsNode);
+        } else if (!node.getChildren().isEmpty()) {
+            for (TreeSelect child : node.getChildren()) {
+                addEmsTsControllerToTree(baseCrosses, child, nodeMap);
+            }
+        }
+
+    }
+
 }

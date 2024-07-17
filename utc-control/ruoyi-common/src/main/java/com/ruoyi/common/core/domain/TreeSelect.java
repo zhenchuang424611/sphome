@@ -25,21 +25,24 @@ public class TreeSelect implements Serializable
     /** 节点类型 */
     private String type;
 
+    /** 数据 */
+    private String data;
+
     /** 子节点 */
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private List<TreeSelect> children;
-
-    public TreeSelect()
-    {
-
-    }
 
     public TreeSelect(SysArea dept)
     {
         this.id = dept.getAreaId();
         this.label = dept.getAreaName();
         this.type = "area";
+        this.data = "";
         this.children = dept.getChildren().stream().map(TreeSelect::new).collect(Collectors.toList());
+    }
+
+    public TreeSelect() {
+
     }
 
     public TreeSelect(SysMenu menu)
@@ -47,6 +50,7 @@ public class TreeSelect implements Serializable
         this.id = menu.getMenuId();
         this.label = menu.getMenuName();
         this.type = "menu";
+        this.data = "";
         this.children = menu.getChildren().stream().map(TreeSelect::new).collect(Collectors.toList());
     }
 
@@ -76,6 +80,14 @@ public class TreeSelect implements Serializable
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    public String getData() {
+        return data;
+    }
+
+    public void setData(String data) {
+        this.data = data;
     }
 
     public List<TreeSelect> getChildren()
