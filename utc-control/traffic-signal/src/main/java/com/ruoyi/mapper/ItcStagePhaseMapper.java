@@ -21,7 +21,7 @@ public interface ItcStagePhaseMapper
      * @param stageId 阶段相位主键
      * @return 阶段相位
      */
-    public ItcStagePhase selectItcStagePhaseByStageId(Long stageId);
+    public List<ItcStagePhase> selectItcStagePhaseByStageId(Long stageId);
 
     /**
      * 查询阶段相位列表
@@ -30,6 +30,11 @@ public interface ItcStagePhaseMapper
      * @return 阶段相位集合
      */
     public List<ItcStagePhase> selectItcStagePhaseList(ItcStagePhase itcStagePhase);
+
+    /**
+     * 根据phaseId查数据
+     */
+    public List<ItcStagePhase> selectItcStagePhaseListByPhaseId(Long phaseId);
 
     /**
      * 查询相位是否存在于阶段

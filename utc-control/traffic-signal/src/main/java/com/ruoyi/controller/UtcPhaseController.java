@@ -97,6 +97,10 @@ public class UtcPhaseController extends BaseController
     @Log(title = "相位参数", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody UtcPhase utcPhase) {
+        Long phaseId = utcPhase.getId();
+        if (itcStagePhaseService.checkGreenConflict(phaseId)) {
+            return warn("当前相位分配到的阶段存在绿冲突，不允许修改!");
+        }
         utcPhase.setUpdateBy(getUsername());
         return toAjax(utcPhaseService.updateUtcPhase(utcPhase));
     }

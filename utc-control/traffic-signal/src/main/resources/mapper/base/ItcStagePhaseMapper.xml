@@ -38,6 +38,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         order by isp.STAGE_ID
     </select>
 
+    <select id="selectItcStagePhaseListByPhaseId" parameterType="Long" resultMap="ItcStagePhaseResult">
+        <include refid="selectItcStagePhaseVo" />
+        where PHASE_ID = #{phaseId}
+    </select>
+
     <select id="selectItcStagePhaseByStageId" parameterType="Long" resultMap="ItcStagePhaseResult">
         <include refid="selectItcStagePhaseVo"/>
         where STAGE_ID = #{stageId}

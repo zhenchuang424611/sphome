@@ -17,7 +17,7 @@ public interface IItcStagePhaseService
      * @param stageId 阶段相位主键
      * @return 阶段相位
      */
-    public ItcStagePhase selectItcStagePhaseByStageId(Long stageId);
+    public List<ItcStagePhase> selectItcStagePhaseByStageId(Long stageId);
 
     /**
      * 查询阶段相位列表
@@ -39,6 +39,11 @@ public interface IItcStagePhaseService
      * 查询相位是否存在于阶段
      */
     public boolean checkStageExistPhase(Long phaseId);
+
+    /**
+     * 检测绿冲突
+     */
+    public boolean checkGreenConflict(Long phaseId);
 
     /**
      * 新增阶段相位
