@@ -2,6 +2,8 @@ package com.ruoyi.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import com.ruoyi.service.IUtcPlanSchemeService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -29,6 +31,9 @@ public class UtcSchemeController extends BaseController
 {
     @Autowired
     private IUtcSchemeService utcSchemeService;
+
+    @Autowired
+    private IUtcPlanSchemeService utcPlanSchemeService;
 
     /**
      * 查询配时方案列表
@@ -113,6 +118,9 @@ public class UtcSchemeController extends BaseController
     @DeleteMapping
     public AjaxResult deleteById(@RequestBody UtcScheme utcScheme){
         Long id = utcScheme.getId();
+        if (utcPlanSchemeService.checkPlanExistScheme(id)) {
+            return warn("方案已被分配至日计划中，不允许删除");
+        }
         return toAjax(utcSchemeService.deleteUtcSchemeByID(id));
     }
 

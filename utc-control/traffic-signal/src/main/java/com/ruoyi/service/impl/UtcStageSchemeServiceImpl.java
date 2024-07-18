@@ -78,6 +78,15 @@ public class UtcStageSchemeServiceImpl implements IUtcStageSchemeService
     }
 
     /**
+     * 检测阶段是否包含于方案
+     */
+    @Override
+    public boolean checkSchemeExistStage(Long stageId){
+        int result = utcStageSchemeMapper.checkSchemeExistStage(stageId);
+        return result > 0;
+    }
+
+    /**
      * 新增阶段方案配时
      *
      * @param utcStageScheme 阶段方案配时

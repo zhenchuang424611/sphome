@@ -52,6 +52,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </foreach>
     </select>
 
+    <select id="checkSchemeExistStage" resultType="Integer">
+        select count(1) from utc_stage_scheme
+        where STAGE_ID = #{stageId}
+    </select>
+
     <insert id="insertUtcStageScheme" parameterType="UtcStageScheme">
         insert into utc_stage_scheme
         <trim prefix="(" suffix=")" suffixOverrides=",">

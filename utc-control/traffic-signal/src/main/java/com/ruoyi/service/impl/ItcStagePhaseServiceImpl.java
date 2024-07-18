@@ -58,6 +58,15 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
     }
 
     /**
+     * 查询相位是否存在于阶段
+     */
+    @Override
+    public boolean checkStageExistPhase(Long phaseId) {
+        int result = itcStagePhaseMapper.checkStageExistPhase(phaseId);
+        return result > 0;
+    }
+
+    /**
      * 新增阶段相位
      *
      * @param itcStagePhase 阶段相位

@@ -34,6 +34,11 @@ public interface IUtcSchedulPlanService
     public List<UtcSchedulPlan> selectByCrossId(String crossId);
 
     /**
+     * 检测日计划是否存在于调度表中
+     */
+    public boolean checkScheduleExistPlan(Long planId);
+
+    /**
      * 新增调度计划
      *
      * @param utcSchedulPlan 调度计划

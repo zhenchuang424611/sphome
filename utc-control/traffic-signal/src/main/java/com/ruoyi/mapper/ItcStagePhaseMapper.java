@@ -32,6 +32,11 @@ public interface ItcStagePhaseMapper
     public List<ItcStagePhase> selectItcStagePhaseList(ItcStagePhase itcStagePhase);
 
     /**
+     * 查询相位是否存在于阶段
+     */
+    public int checkStageExistPhase(Long phaseId);
+
+    /**
      * 新增阶段相位
      *
      * @param itcStagePhase 阶段相位

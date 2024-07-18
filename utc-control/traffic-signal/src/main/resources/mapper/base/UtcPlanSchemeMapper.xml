@@ -37,6 +37,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where CROSS_ID = #{crossId}
     </select>
 
+    <select id="checkPlanExistScheme" resultType="Integer">
+        select count(1) from utc_plan_scheme
+        where SCHEME_ID = #{schemeId}
+    </select>
+
     <insert id="insertUtcPlanScheme" parameterType="UtcPlanScheme">
         insert into utc_plan_scheme
         <trim prefix="(" suffix=")" suffixOverrides=",">

@@ -36,6 +36,11 @@ public interface IItcStagePhaseService
     public List<ItcStagePhase> selectItcStagePhaseListByCrossId(String crossId);
 
     /**
+     * 查询相位是否存在于阶段
+     */
+    public boolean checkStageExistPhase(Long phaseId);
+
+    /**
      * 新增阶段相位
      *
      * @param itcStagePhase 阶段相位

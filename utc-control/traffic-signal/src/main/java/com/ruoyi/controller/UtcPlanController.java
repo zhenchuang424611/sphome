@@ -2,6 +2,8 @@ package com.ruoyi.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import com.ruoyi.service.IUtcSchedulPlanService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,6 +38,9 @@ public class UtcPlanController extends BaseController
 {
     @Autowired
     private IUtcPlanService utcPlanService;
+
+    @Autowired
+    private IUtcSchedulPlanService utcSchedulPlanService;
 
     /**
      * 查询日计划列表
@@ -119,6 +124,9 @@ public class UtcPlanController extends BaseController
     @DeleteMapping
     public AjaxResult removeById(@RequestBody UtcPlan utcPlan){
         Long utcPlanId = utcPlan.getPlanId();
+        if (utcSchedulPlanService.checkScheduleExistPlan(utcPlanId)) {
+            return warn("日计划已被分配到调度表中，不允许删除");
+        }
         return toAjax(utcPlanService.deleteUtcPlanByPlanId(utcPlanId));
     }
 

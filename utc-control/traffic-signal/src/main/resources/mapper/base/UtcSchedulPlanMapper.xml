@@ -47,6 +47,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where CROSS_ID = #{crossId}
     </select>
 
+    <select id="checkScheduleExistPlan" resultType="Integer">
+        select count(1) from utc_schedul_plan
+        where PLAN_ID = #{planId}
+    </select>
+
     <insert id="insertUtcSchedulPlan" parameterType="UtcSchedulPlan" useGeneratedKeys="true" keyProperty="id">
         insert into utc_schedul_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">

@@ -42,6 +42,11 @@ public interface UtcStageSchemeMapper
     public List<UtcStageScheme> selectUtcStageSchemesByStageSchemeIds(Long[] stageSchemeIds);
 
     /**
+     * 检测阶段是否包含于方案
+     */
+    public int checkSchemeExistStage(Long stageId);
+
+    /**
      * 新增阶段方案配时
      *
      * @param utcStageScheme 阶段方案配时

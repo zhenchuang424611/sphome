@@ -40,6 +40,11 @@ public interface IUtcStageSchemeService
     public List<UtcStageScheme> selectUtcStageSchemesByCrossId(Long crossId);
 
     /**
+     * 检测阶段是否包含于方案
+     */
+    public boolean checkSchemeExistStage(Long stageId);
+
+    /**
      * 新增阶段方案配时
      *
      * @param utcStageScheme 阶段方案配时

@@ -53,6 +53,15 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     }
 
     /**
+     * 检测日计划是否存在于调度表中
+     */
+    @Override
+    public boolean checkScheduleExistPlan(Long planId) {
+        int result = utcSchedulPlanMapper.checkScheduleExistPlan(planId);
+        return result > 0;
+    }
+
+    /**
      * 新增调度计划
      *
      * @param utcSchedulPlan 调度计划

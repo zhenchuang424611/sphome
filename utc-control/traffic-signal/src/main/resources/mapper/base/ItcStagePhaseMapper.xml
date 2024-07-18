@@ -43,6 +43,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where STAGE_ID = #{stageId}
     </select>
 
+    <select id="checkStageExistPhase" resultType="Integer">
+        select count(1) from itc_stage_phase
+        where PHASE_ID = #{phaseId}
+    </select>
+
     <insert id="insertItcStagePhase" parameterType="ItcStagePhase">
         insert into itc_stage_phase
         <trim prefix="(" suffix=")" suffixOverrides=",">

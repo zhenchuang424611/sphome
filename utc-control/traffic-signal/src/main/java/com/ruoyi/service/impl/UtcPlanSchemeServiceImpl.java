@@ -48,6 +48,14 @@ public class UtcPlanSchemeServiceImpl implements IUtcPlanSchemeService
         return utcPlanSchemeMapper.selectUtcPlanSchemeList(utcPlanScheme);
     }
 
+    /**
+     * 检测方案是否存在于日计划中
+     */
+    @Override
+    public boolean checkPlanExistScheme(Long schemeId){
+        int result = utcPlanSchemeMapper.checkPlanExistScheme(schemeId);
+        return  result > 0;
+    }
 
     /**
      * 新增日计划与方案关系

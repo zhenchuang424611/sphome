@@ -2,6 +2,8 @@ package com.ruoyi.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import com.ruoyi.service.IItcStagePhaseService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,6 +38,9 @@ public class UtcPhaseController extends BaseController
 {
     @Autowired
     private IUtcPhaseService utcPhaseService;
+
+    @Autowired
+    private IItcStagePhaseService itcStagePhaseService;
 
     /**
      * 查询相位参数列表
@@ -104,6 +109,10 @@ public class UtcPhaseController extends BaseController
     @Log(title = "根据指定相位id删除相位", businessType = BusinessType.DELETE)
     @DeleteMapping
     public AjaxResult removeById(@RequestBody UtcPhase utcPhase){
+        Long phaseId = utcPhase.getId();
+        if (itcStagePhaseService.checkStageExistPhase(phaseId)) {
+            return warn("相位已被分配到阶段，不允许删除");
+        }
         return toAjax(utcPhaseService.deleteUtcPhaseByID(utcPhase.getId()));
     }
 
