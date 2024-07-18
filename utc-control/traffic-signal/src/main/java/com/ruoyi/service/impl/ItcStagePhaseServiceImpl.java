@@ -3,6 +3,7 @@ package com.ruoyi.service.impl;
 import java.util.*;
 
 import com.ruoyi.domain.GreenConflictMatrix;
+import com.ruoyi.domain.UtcPhase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.ItcStagePhaseMapper;
@@ -107,7 +108,7 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
      * 检测绿冲突
      */
     @Override
-    public boolean checkGreenConflict(Long phaseId) {
+    public boolean checkGreenConflict(Long phaseId, UtcPhase utcPhase) {
         // 传入phaseId，查itc_stage_phase表，找到相应的stageId
         // 根据找到的stageId，再找其他所有的phaseId，再获得其channelization
         // 将相位的channelization按位与得到一个最终向量，再使用这个最终
@@ -116,7 +117,7 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
         // 查询phaseId对应的所有数据
         List<ItcStagePhase> listByPhaseId = itcStagePhaseMapper.selectItcStagePhaseListByPhaseId(phaseId);
         if (listByPhaseId == null) {
-            return true;
+            return false;
         }
         List<Long> stageIdList = new ArrayList<>();
         // 找到包含所选相位的所有阶段号
@@ -126,7 +127,7 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
 
         for (Long stageId : stageIdList) {
             // 根据阶段所包含的相位，获取按位与得到的相位向量
-            Integer[] channelizationVector = getChannelizationByStageId(stageId);
+            Integer[] channelizationVector = getChannelizationByStageId(stageId, utcPhase);
             // 对最终的相位向量判断绿冲突
             if (checkGreenConflict(channelizationVector)) {
                 return true;
@@ -199,14 +200,18 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
         return itcStagePhaseMapper.deleteItcStagePhaseByStageIdAndPhaseId(params);
     }
 
-    private Integer[] getChannelizationByStageId(Long stageId) {
+    private Integer[] getChannelizationByStageId(Long stageId, UtcPhase utcPhase) {
         Integer[] resultVector = new Integer[12];
+        Long phaseId = utcPhase.getId();
         List<ItcStagePhase> listByStageId = itcStagePhaseMapper.selectItcStagePhaseByStageId(stageId);
         List<Integer[]> channelizationList = new ArrayList<>();
         // 将所有的向量转换为Integer[]向量后，保存起来
         for (ItcStagePhase stagePhase : listByStageId) {
-            channelizationList.add(stringToDigitVector(stagePhase.getChannelization()));
+            if (stagePhase.getPhaseId() != phaseId) {
+                channelizationList.add(stringToDigitVector(stagePhase.getChannelization()));
+            }
         }
+        channelizationList.add(stringToDigitVector(utcPhase.getChannelization()));
         resultVector = reduceByBitwiseAnd(channelizationList);
 
         return resultVector;

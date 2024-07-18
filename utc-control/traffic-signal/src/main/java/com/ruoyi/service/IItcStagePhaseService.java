@@ -2,6 +2,7 @@ package com.ruoyi.service;
 
 import java.util.List;
 import com.ruoyi.domain.ItcStagePhase;
+import com.ruoyi.domain.UtcPhase;
 
 /**
  * 阶段相位Service接口
@@ -43,7 +44,7 @@ public interface IItcStagePhaseService
     /**
      * 检测绿冲突
      */
-    public boolean checkGreenConflict(Long phaseId);
+    public boolean checkGreenConflict(Long phaseId, UtcPhase utcPhase);
 
     /**
      * 新增阶段相位

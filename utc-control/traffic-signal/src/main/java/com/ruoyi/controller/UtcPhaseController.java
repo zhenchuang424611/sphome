@@ -98,7 +98,7 @@ public class UtcPhaseController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody UtcPhase utcPhase) {
         Long phaseId = utcPhase.getId();
-        if (itcStagePhaseService.checkGreenConflict(phaseId)) {
+        if (itcStagePhaseService.checkGreenConflict(phaseId, utcPhase)) {
             return warn("当前相位分配到的阶段存在绿冲突，不允许修改!");
         }
         utcPhase.setUpdateBy(getUsername());
