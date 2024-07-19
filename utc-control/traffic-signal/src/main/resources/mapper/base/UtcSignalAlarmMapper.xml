@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.UtcSignalAlarmMapper">
+
+    <resultMap type="UtcSignalAlarm" id="UtcSignalAlarmResult">
+        <result property="id"    column="ID"    />
+        <result property="controllerId"    column="controller_id"    />
+        <result property="controllerCode"    column="controller_code"    />
+        <result property="controllerIp"    column="controller_ip"    />
+        <result property="signalAlarm"    column="SIGNAL_ALARM"    />
+        <result property="reportTime"    column="REPORT_TIME"    />
+        <result property="alarmReason"    column="ALARM_REASON"    />
+        <result property="dealResult"    column="DEAL_RESULT"    />
+        <result property="dealMan"    column="DEAL_MAN"    />
+        <result property="handleTime"    column="HANDLE_TIME"    />
+        <result property="alarmFrom"    column="ALARM_FROM"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+        <result property="createBy"    column="CREATE_BY"    />
+        <result property="createTime"    column="CREATE_TIME"    />
+        <result property="updateBy"    column="UPDATE_BY"    />
+    </resultMap>
+
+    <sql id="selectUtcSignalAlarmVo">
+        select ID, controller_id, controller_code, controller_ip, SIGNAL_ALARM, REPORT_TIME, ALARM_REASON, DEAL_RESULT, DEAL_MAN, HANDLE_TIME, ALARM_FROM,
+               UPDATE_TIME, CREATE_BY, CREATE_TIME, UPDATE_BY from utc_signal_alarm
+    </sql>
+
+    <select id="selectUtcSignalAlarmList" parameterType="UtcSignalAlarm" resultMap="UtcSignalAlarmResult">
+        <include refid="selectUtcSignalAlarmVo"/>
+        <where>
+            <if test="controllerId != null "> and controller_id = #{controllerId}</if>
+            <if test="controllerCode != null "> and controller_code = #{controllerCode}</if>
+            <if test="controllerIp != null  and controllerIp != ''"> and controller_ip = #{controllerIp}</if>
+            <if test="signalAlarm != null  and signalAlarm != ''"> and SIGNAL_ALARM = #{signalAlarm}</if>
+            <if test="reportTime != null "> and REPORT_TIME = #{reportTime}</if>
+            <if test="alarmReason != null  and alarmReason != ''"> and ALARM_REASON = #{alarmReason}</if>
+            <if test="dealResult != null  and dealResult != ''"> and DEAL_RESULT = #{dealResult}</if>
+            <if test="dealMan != null  and dealMan != ''"> and DEAL_MAN = #{dealMan}</if>
+            <if test="handleTime != null "> and HANDLE_TIME = #{handleTime}</if>
+            <if test="alarmFrom != null "> and ALARM_FROM = #{alarmFrom}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createBy != null  and createBy != ''"> and CREATE_BY = #{createBy}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="updateBy != null  and updateBy != ''"> and UPDATE_BY = #{updateBy}</if>
+        </where>
+    </select>
+
+    <select id="selectUtcSignalAlarmById" parameterType="Long" resultMap="UtcSignalAlarmResult">
+        <include refid="selectUtcSignalAlarmVo"/>
+        where ID = #{id}
+    </select>
+
+    <insert id="insertUtcSignalAlarm" parameterType="UtcSignalAlarm" useGeneratedKeys="true" keyProperty="id">
+        insert into utc_signal_alarm
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="controllerId != null">controller_id,</if>
+            <if test="controllerCode != null">controller_code,</if>
+            <if test="controllerIp != null and controllerIp != ''">controller_ip,</if>
+            <if test="signalAlarm != null">SIGNAL_ALARM,</if>
+            <if test="reportTime != null">REPORT_TIME,</if>
+            <if test="alarmReason != null">ALARM_REASON,</if>
+            <if test="dealResult != null">DEAL_RESULT,</if>
+            <if test="dealMan != null and dealMan != ''">DEAL_MAN,</if>
+            <if test="handleTime != null">HANDLE_TIME,</if>
+            <if test="alarmFrom != null">ALARM_FROM,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="updateBy != null">UPDATE_BY,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="controllerId != null">#{controllerId},</if>
+            <if test="controllerCode != null">#{controllerCode},</if>
+            <if test="controllerIp != null and controllerIp != ''">#{controllerIp},</if>
+            <if test="signalAlarm != null">#{signalAlarm},</if>
+            <if test="reportTime != null">#{reportTime},</if>
+            <if test="alarmReason != null">#{alarmReason},</if>
+            <if test="dealResult != null">#{dealResult},</if>
+            <if test="dealMan != null and dealMan != ''">#{dealMan},</if>
+            <if test="handleTime != null">#{handleTime},</if>
+            <if test="alarmFrom != null">#{alarmFrom},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUtcSignalAlarm" parameterType="UtcSignalAlarm">
+        update utc_signal_alarm
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="controllerId != null">controller_id = #{controllerId},</if>
+            <if test="controllerCode != null">controller_code = #{controllerCode},</if>
+            <if test="controllerIp != null and controllerIp != ''">controller_ip = #{controllerIp},</if>
+            <if test="signalAlarm != null">SIGNAL_ALARM = #{signalAlarm},</if>
+            <if test="reportTime != null">REPORT_TIME = #{reportTime},</if>
+            <if test="alarmReason != null">ALARM_REASON = #{alarmReason},</if>
+            <if test="dealResult != null">DEAL_RESULT = #{dealResult},</if>
+            <if test="dealMan != null and dealMan != ''">DEAL_MAN = #{dealMan},</if>
+            <if test="handleTime != null">HANDLE_TIME = #{handleTime},</if>
+            <if test="alarmFrom != null">ALARM_FROM = #{alarmFrom},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="updateBy != null">UPDATE_BY = #{updateBy},</if>
+        </trim>
+        where ID = #{id}
+    </update>
+
+    <delete id="deleteUtcSignalAlarmById" parameterType="Long">
+        delete from utc_signal_alarm where ID = #{id}
+    </delete>
+
+    <delete id="deleteUtcSignalAlarmByIDs" parameterType="String">
+        delete from utc_signal_alarm where ID in
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>
