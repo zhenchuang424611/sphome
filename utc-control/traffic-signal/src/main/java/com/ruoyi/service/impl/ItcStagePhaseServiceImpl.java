@@ -264,9 +264,9 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
 
     private boolean checkGreenConflict(Integer[] channelizationVector) {
         for (int i = 0; i < 32 ; i++) {
-            if (channelizationVector[i] != 0) {
+            if (channelizationVector[i] == 2) {
                 for (int j = 0; j< 32; j++) {
-                    if (channelizationVector[j] != 0 && greenConflictMatrix[i][j] != 0) {
+                    if (channelizationVector[j] == 2 && greenConflictMatrix[i][j] != 0) {
                         return true;
                     }
                 }
