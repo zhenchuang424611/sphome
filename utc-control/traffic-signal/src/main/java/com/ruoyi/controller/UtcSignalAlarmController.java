@@ -42,13 +42,25 @@ public class UtcSignalAlarmController extends BaseController
      */
     @ApiOperation(value="查询信号机报警记录列表")
     @PreAuthorize("@ss.hasPermi('system:alarm:list')")
-    @GetMapping("/list")
+    @GetMapping("/listForm")
     public TableDataInfo list(UtcSignalAlarm utcSignalAlarm)
     {
         startPage();
         List<UtcSignalAlarm> list = utcSignalAlarmService.selectUtcSignalAlarmList(utcSignalAlarm);
         return getDataTable(list);
     }
+
+    /**
+     * 查询信号机报警记录
+     */
+    @ApiOperation(value="查询信号机报警记录列表")
+    @PreAuthorize("@ss.hasPermi('system:alarm:list')")
+    @GetMapping("/list")
+    public AjaxResult getList(UtcSignalAlarm utcSignalAlarm) {
+        List<UtcSignalAlarm> list = utcSignalAlarmService.selectUtcSignalAlarmList(utcSignalAlarm);
+        return success(list);
+    }
+
 
     /**
      * 导出信号机报警记录列表
