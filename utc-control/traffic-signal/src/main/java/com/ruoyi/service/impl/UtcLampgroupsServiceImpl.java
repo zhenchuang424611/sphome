@@ -45,6 +45,14 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     }
 
     /**
+     * 根据分支id查询灯组列表
+     */
+    @Override
+    public List<UtcLampgroups> selectUtcLampgroupsListByBranchId(Long branchId) {
+        return utcLampgroupsMapper.selectUtcLampgroupsListByBranchId(branchId);
+    }
+
+    /**
      * 新增信号灯组
      *
      * @param utcLampgroups 信号灯组

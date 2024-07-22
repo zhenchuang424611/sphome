@@ -28,6 +28,11 @@ public interface IUtcLampgroupsService
     public List<UtcLampgroups> selectUtcLampgroupsList(UtcLampgroups utcLampgroups);
 
     /**
+     * 根据分支id查询灯组列表
+     */
+    public List<UtcLampgroups> selectUtcLampgroupsListByBranchId(Long branchId);
+
+    /**
      * 新增相位灯组
      *
      * @param utcLampgroups 相位灯组

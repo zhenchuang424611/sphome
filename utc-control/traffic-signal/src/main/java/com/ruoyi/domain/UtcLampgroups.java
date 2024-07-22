@@ -28,6 +28,10 @@ public class UtcLampgroups extends BaseEntity
     @ApiModelProperty(value="信号机id 12+5_sn")
     private String signalId;
 
+    /** 分支id */
+    @ApiModelProperty(value="分支id")
+    private Long branchId;
+
     /** 信号机路口名称+序号 */
     @Excel(name = "信号机路口名称+序号")
     @ApiModelProperty(value="信号机路口名称+序号")
@@ -52,6 +56,10 @@ public class UtcLampgroups extends BaseEntity
         this.id = id;
     }
 
+    public Long getId() {
+        return id;
+    }
+
     public void setSignalId(String signalId)
     {
         this.signalId = signalId;
@@ -61,6 +69,15 @@ public class UtcLampgroups extends BaseEntity
     {
         return signalId;
     }
+
+    public Long getBranchId() {
+        return branchId;
+    }
+
+    public void setBranchId(Long branchId) {
+        this.branchId = branchId;
+    }
+
     public void setLampgroupName(String lampgroupName)
     {
         this.lampgroupName = lampgroupName;
@@ -103,6 +120,7 @@ public class UtcLampgroups extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
             .append("signalId", getSignalId())
+            .append("branchId", getBranchId())
             .append("lampgroupName", getLampgroupName())
             .append("lampgroupNo", getLampgroupNo())
             .append("DIRECTION", getDirection())

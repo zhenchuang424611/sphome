@@ -1,6 +1,10 @@
 package com.ruoyi.controller;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -75,6 +79,16 @@ public class UtcLampgroupsController extends BaseController
     }
 
     /**
+     * 根据分支id获取信号灯组
+     */
+    @ApiOperation(value="根据分支id获取信号灯组")
+    @PreAuthorize("@ss.hasPermi('system:lampgroups:query')")
+    @GetMapping(value="/branch/{branchId}")
+    public AjaxResult getListByBranchId(@PathVariable("branchId") Long branchId) {
+        return success(utcLampgroupsService.selectUtcLampgroupsListByBranchId(branchId));
+    }
+
+    /**
      * 新增信号灯组
      */
     @ApiOperation(value="新增信号灯组参数")
@@ -98,6 +112,66 @@ public class UtcLampgroupsController extends BaseController
     {
         utcLampgroups.setUpdateBy(getUsername());
         return toAjax(utcLampgroupsService.updateUtcLampgroups(utcLampgroups));
+    }
+
+    /**
+     * 批量修改信号灯组
+     * 传入一组相同branchId的灯组信息
+     * 添加数据库无对应的，编辑存在对应的，删除未提及的
+     */
+    @ApiOperation(value="批量修改信号灯组参数")
+    @PreAuthorize("@ss.hasPermi('system:lampgroups:edit')")
+    @Log(title = "信号灯组参数", businessType = BusinessType.UPDATE)
+    @PutMapping("/batch")
+    public AjaxResult editBatch(@RequestBody List<UtcLampgroups> utcLampgroupsList){
+        if (utcLampgroupsList.isEmpty()){
+            return AjaxResult.error("灯组列表不能为空");
+        }
+        UtcLampgroups firstLampGroup = utcLampgroupsList.get(0);
+        Long branchId = firstLampGroup.getBranchId();
+        // 获取数据库中对应branchId包含的灯组数据
+        List<UtcLampgroups> originLampGroupsList = utcLampgroupsService.selectUtcLampgroupsListByBranchId(branchId);
+
+        List<UtcLampgroups> lampgroupsToAdd = new ArrayList<>();
+        List<UtcLampgroups> lampgroupsToUpdate = new ArrayList<>();
+        Set<Long> lampgroupsToDelete = new HashSet<>();
+
+        Set<Long> existingLampgroupIds = originLampGroupsList.stream().map(UtcLampgroups::getId).collect(Collectors.toSet());
+
+        // 遍历回传的灯组列表
+        for (UtcLampgroups lampgroups : utcLampgroupsList) {
+            Long lampgroupId = lampgroups.getId();
+            if (lampgroupId == null) {
+                lampgroupsToAdd.add(lampgroups);
+            } else {
+                // 如果灯组id在现有灯组id集合中，则从集合中移除这个id
+                existingLampgroupIds.remove(lampgroupId);
+                // 并添加到更新集合中
+                lampgroupsToUpdate.add(lampgroups);
+            }
+        }
+
+        // 剩余的id集合为需要删除的
+        lampgroupsToDelete.addAll(existingLampgroupIds);
+
+        // 添加灯组
+        for (UtcLampgroups lampgroups : lampgroupsToAdd) {
+            lampgroups.setCreateBy(getUsername());
+            utcLampgroupsService.insertUtcLampgroups(lampgroups);
+        }
+
+        // 修改灯组
+        for (UtcLampgroups lampgroups : lampgroupsToUpdate) {
+            lampgroups.setUpdateBy(getUsername());
+            utcLampgroupsService.updateUtcLampgroups(lampgroups);
+        }
+
+        // 删除车道
+        for (Long id : lampgroupsToDelete) {
+            utcLampgroupsService.deleteUtcLampgroupsByID(id);
+        }
+
+        return toAjax(1);
     }
 
     /**
