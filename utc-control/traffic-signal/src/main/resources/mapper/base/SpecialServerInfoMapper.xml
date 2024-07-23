@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.SpecialServerInfoMapper">
+
+    <resultMap type="SpecialServerInfo" id="SpecialServerInfoResult">
+        <result property="serverId"    column="SERVER_ID"    />
+        <result property="crossId"    column="CROSS_ID"    />
+        <result property="severSn"    column="SEVER_SN"    />
+        <result property="specialChannelization"    column="SPECIAL_CHANNELIZATION"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+        <result property="createBy"    column="CREATE_BY"    />
+        <result property="createTime"    column="CREATE_TIME"    />
+        <result property="updateBy"    column="UPDATE_BY"    />
+    </resultMap>
+
+    <sql id="selectSpecialServerInfoVo">
+        select SERVER_ID, CROSS_ID, SEVER_SN, SPECIAL_CHANNELIZATION, UPDATE_TIME, CREATE_BY, CREATE_TIME, UPDATE_BY from special_server_info
+    </sql>
+
+    <select id="selectSpecialServerInfoList" parameterType="SpecialServerInfo" resultMap="SpecialServerInfoResult">
+        <include refid="selectSpecialServerInfoVo"/>
+        <where>
+            <if test="serverId != null "> and SERVER_ID = #{serverId}</if>
+            <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
+            <if test="severSn != null "> and SEVER_SN = #{severSn}</if>
+            <if test="specialChannelization != null "> and SPECIAL_CHANNELIZATION = #{specialChannelization}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createBy != null  and createBy != ''"> and CREATE_BY = #{createBy}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="updateBy != null  and updateBy != ''"> and UPDATE_BY = #{updateBy}</if>
+        </where>
+    </select>
+
+    <select id="selectSpecialServerInfoByServerId" parameterType="Long" resultMap="SpecialServerInfoResult">
+        <include refid="selectSpecialServerInfoVo"/>
+        where SERVER_ID = #{serverId}
+        order by SEVER_SN
+    </select>
+
+    <insert id="insertSpecialServerInfo" parameterType="SpecialServerInfo">
+        insert into special_server_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="serverId != null">SERVER_ID,</if>
+            <if test="crossId != null">CROSS_ID,</if>
+            <if test="severSn != null">SEVER_SN,</if>
+            <if test="specialChannelization != null">SPECIAL_CHANNELIZATION,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="updateBy != null">UPDATE_BY,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="serverId != null">#{serverId},</if>
+            <if test="crossId != null">#{crossId},</if>
+            <if test="severSn != null">#{severSn},</if>
+            <if test="specialChannelization != null">#{specialChannelization},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSpecialServerInfo" parameterType="SpecialServerInfo">
+        update special_server_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="crossId != null">CROSS_ID = #{crossId},</if>
+            <if test="severSn != null">SEVER_SN = #{severSn},</if>
+            <if test="specialChannelization != null">SPECIAL_CHANNELIZATION = #{specialChannelization},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="updateBy != null">UPDATE_BY = #{updateBy},</if>
+        </trim>
+        where SERVER_ID = #{serverId}
+    </update>
+
+    <delete id="deleteSpecialServerInfoByServerId" parameterType="Long">
+        delete from special_server_info where SERVER_ID = #{serverId}
+    </delete>
+
+    <delete id="deleteSpecialServerInfoByServerIds" parameterType="String">
+        delete from special_server_info where SERVER_ID in
+        <foreach item="serverId" collection="array" open="(" separator="," close=")">
+            #{serverId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteSpecialServerInfoByServerIdAndCrossId">
+        delete from special_server_info
+        where SERVER_ID = #{serverId}
+        and CROSS_ID = #{crossId}
+    </delete>
+</mapper>

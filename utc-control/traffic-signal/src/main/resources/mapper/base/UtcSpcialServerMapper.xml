@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.UtcSpcialServerMapper">
+
+    <resultMap type="UtcSpcialServer" id="UtcSpcialServerResult">
+        <result property="serverName"    column="SERVER_NAME"    />
+        <result property="serverId"    column="SERVER_ID"    />
+        <result property="createBy"    column="CREATE_BY"    />
+        <result property="createTime"    column="CREATE_TIME"    />
+        <result property="updateBy"    column="UPDATE_BY"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+    </resultMap>
+
+    <sql id="selectUtcSpcialServerVo">
+        select SERVER_NAME, SERVER_ID, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_spcial_server
+    </sql>
+
+    <select id="selectUtcSpcialServerList" parameterType="UtcSpcialServer" resultMap="UtcSpcialServerResult">
+        <include refid="selectUtcSpcialServerVo"/>
+        <where>
+            <if test="serverName != null  and serverName != ''"> and SERVER_NAME like concat('%', #{serverName}, '%')</if>
+            <if test="createBy != null  and createBy != ''"> and CREATE_BY = #{createBy}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="updateBy != null  and updateBy != ''"> and UPDATE_BY = #{updateBy}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+        </where>
+    </select>
+
+    <select id="selectUtcSpcialServerByServerId" parameterType="Long" resultMap="UtcSpcialServerResult">
+        <include refid="selectUtcSpcialServerVo"/>
+        where SERVER_ID = #{serverId}
+    </select>
+
+    <insert id="insertUtcSpcialServer" parameterType="UtcSpcialServer" useGeneratedKeys="true" keyProperty="serverId">
+        insert into utc_spcial_server
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="serverName != null">SERVER_NAME,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="updateBy != null">UPDATE_BY,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="serverName != null">#{serverName},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUtcSpcialServer" parameterType="UtcSpcialServer">
+        update utc_spcial_server
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="serverName != null">SERVER_NAME = #{serverName},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="updateBy != null">UPDATE_BY = #{updateBy},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+        </trim>
+        where SERVER_ID = #{serverId}
+    </update>
+
+    <delete id="deleteUtcSpcialServerByServerId" parameterType="Long">
+        delete from utc_spcial_server where SERVER_ID = #{serverId}
+    </delete>
+
+    <delete id="deleteUtcSpcialServerByServerIds" parameterType="String">
+        delete from utc_spcial_server where SERVER_ID in
+        <foreach item="serverId" collection="array" open="(" separator="," close=")">
+            #{serverId}
+        </foreach>
+    </delete>
+</mapper>
