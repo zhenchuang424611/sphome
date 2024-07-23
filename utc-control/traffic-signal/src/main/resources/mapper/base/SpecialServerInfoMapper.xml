@@ -66,7 +66,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateSpecialServerInfo" parameterType="SpecialServerInfo">
         update special_server_info
         <trim prefix="SET" suffixOverrides=",">
-            <if test="crossId != null">CROSS_ID = #{crossId},</if>
             <if test="severSn != null">SEVER_SN = #{severSn},</if>
             <if test="specialChannelization != null">SPECIAL_CHANNELIZATION = #{specialChannelization},</if>
             <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
@@ -75,6 +74,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null">UPDATE_BY = #{updateBy},</if>
         </trim>
         where SERVER_ID = #{serverId}
+        and   CROSS_ID = #{crossId}
     </update>
 
     <delete id="deleteSpecialServerInfoByServerId" parameterType="Long">
