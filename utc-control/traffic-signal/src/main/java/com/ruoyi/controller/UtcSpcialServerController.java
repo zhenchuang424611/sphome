@@ -90,7 +90,7 @@ public class UtcSpcialServerController extends BaseController
     @ApiOperation(value="获取所有特勤管理数据")
     @PreAuthorize("@ss.hasPermi('system:server:list')")
     @GetMapping
-    public AjaxResult getAll(@RequestBody UtcSpcialServer utcSpcialServer){
+    public AjaxResult getAll(UtcSpcialServer utcSpcialServer){
         List<UtcSpcialServer> specialServerList = utcSpcialServerService.selectUtcSpcialServerList(utcSpcialServer);
         List<SpecialServerInfoDto> result = new ArrayList<>();
 
