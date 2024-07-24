@@ -2,7 +2,6 @@ package com.ruoyi.service.impl;
 
 import java.util.*;
 
-import com.ruoyi.domain.GreenConflictMatrix;
 import com.ruoyi.domain.UtcPhase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -266,7 +265,7 @@ public class ItcStagePhaseServiceImpl implements IItcStagePhaseService
         for (int i = 0; i < 32 ; i++) {
             if (channelizationVector[i] == 2) {
                 for (int j = 0; j< 32; j++) {
-                    if (channelizationVector[j] == 2 && greenConflictMatrix[i][j] != 0) {
+                    if (channelizationVector[j] == 2 && greenConflictMatrix[i][j] == 2) {
                         return true;
                     }
                 }

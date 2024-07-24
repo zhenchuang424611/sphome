@@ -31,12 +31,12 @@ public class SpecialServerInfo extends BaseEntity
     /** $column.columnComment */
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
     @ApiModelProperty(value="${comment}")
-    private Long severSn;
+    private Long serverSn;
 
     /** $column.columnComment */
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
     @ApiModelProperty(value="${comment}")
-    private Long specialChannelization;
+    private String specialChannelization;
 
     public void setServerId(Long serverId)
     {
@@ -56,21 +56,21 @@ public class SpecialServerInfo extends BaseEntity
     {
         return crossId;
     }
-    public void setSeverSn(Long severSn)
+    public void setServerSn(Long serverSn)
     {
-        this.severSn = severSn;
+        this.serverSn = serverSn;
     }
 
-    public Long getSeverSn()
+    public Long getServerSn()
     {
-        return severSn;
+        return serverSn;
     }
-    public void setSpecialChannelization(Long specialChannelization)
+    public void setSpecialChannelization(String specialChannelization)
     {
         this.specialChannelization = specialChannelization;
     }
 
-    public Long getSpecialChannelization()
+    public String getSpecialChannelization()
     {
         return specialChannelization;
     }
@@ -80,7 +80,7 @@ public class SpecialServerInfo extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("serverId", getServerId())
             .append("crossId", getCrossId())
-            .append("severSn", getSeverSn())
+            .append("severSn", getServerSn())
             .append("specialChannelization", getSpecialChannelization())
             .append("updateTime", getUpdateTime())
             .append("createBy", getCreateBy())
