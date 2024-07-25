@@ -141,7 +141,9 @@ public class UtcSpcialServerController extends BaseController
     @DeleteMapping()
     public AjaxResult deleteByServerId(@RequestBody UtcSpcialServer utcSpcialServer){
         Long serverId = utcSpcialServer.getServerId();
-        return toAjax(utcSpcialServerService.deleteUtcSpcialServerByServerId(serverId));
+        utcSpcialServerService.deleteUtcSpcialServerByServerId(serverId);
+        specialServerInfoService.deleteSpecialServerInfoByServerId(serverId);
+        return toAjax(1);
     }
 
     /**
