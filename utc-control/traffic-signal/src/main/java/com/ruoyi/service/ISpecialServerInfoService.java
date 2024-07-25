@@ -28,6 +28,11 @@ public interface ISpecialServerInfoService
     public List<SpecialServerInfo> selectSpecialServerInfoList(SpecialServerInfo specialServerInfo);
 
     /**
+     * 查找
+     */
+    public boolean checkSpecialServerInfoExist(SpecialServerInfo specialServerInfo);
+
+    /**
      * 新增特勤管理详细信息
      *
      * @param specialServerInfo 特勤管理详细信息

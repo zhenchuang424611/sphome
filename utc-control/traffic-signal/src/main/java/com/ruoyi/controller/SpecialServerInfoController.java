@@ -83,6 +83,9 @@ public class SpecialServerInfoController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody SpecialServerInfo specialServerInfo)
     {
+        if (specialServerInfoService.checkSpecialServerInfoExist(specialServerInfo)){
+            return warn("添加的特勤管理已经存在，不允许重复添加");
+        }
         specialServerInfo.setCreateBy(getUsername());
         return toAjax(Math.toIntExact(specialServerInfoService.insertSpecialServerInfo(specialServerInfo)));
     }

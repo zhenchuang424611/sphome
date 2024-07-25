@@ -45,6 +45,15 @@ public class SpecialServerInfoServiceImpl implements ISpecialServerInfoService
     }
 
     /**
+     * 查找
+     */
+    @Override
+    public boolean checkSpecialServerInfoExist(SpecialServerInfo specialServerInfo){
+        int result = specialServerInfoMapper.checkSpecialServerInfoExist(specialServerInfo);
+        return result > 0;
+    }
+
+    /**
      * 新增特勤管理详细信息
      *
      * @param specialServerInfo 特勤管理详细信息

@@ -39,6 +39,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         order by SERVER_SN
     </select>
 
+    <select id="checkSpecialServerInfoExist" resultType="int">
+        select count(1) from special_server_info
+        where SERVER_ID = #{serverId}
+        and CROSS_ID = #{crossId}
+    </select>
+
     <insert id="insertSpecialServerInfo" parameterType="SpecialServerInfo">
         insert into special_server_info
         <trim prefix="(" suffix=")" suffixOverrides=",">

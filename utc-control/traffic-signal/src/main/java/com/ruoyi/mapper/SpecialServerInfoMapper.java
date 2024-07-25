@@ -2,6 +2,7 @@ package com.ruoyi.mapper;
 
 import java.util.List;
 import com.ruoyi.domain.SpecialServerInfo;
+import com.ruoyi.domain.SpecialServerInfoDto;
 
 /**
  * 特勤管理详细信息Mapper接口
@@ -18,6 +19,11 @@ public interface SpecialServerInfoMapper
      * @return 特勤管理详细信息
      */
     public List<SpecialServerInfo> selectSpecialServerInfoByServerId(Long serverId);
+
+    /**
+     * 查找
+     */
+    public int checkSpecialServerInfoExist(SpecialServerInfo specialServerInfo);
 
     /**
      * 查询特勤管理详细信息列表
