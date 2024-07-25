@@ -139,7 +139,7 @@ public class UtcSpcialServerController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:server:remove')")
     @Log(title = "特勤管理", businessType = BusinessType.DELETE)
     @DeleteMapping()
-    public AjaxResult deleteByServerId(UtcSpcialServer utcSpcialServer){
+    public AjaxResult deleteByServerId(@RequestBody UtcSpcialServer utcSpcialServer){
         Long serverId = utcSpcialServer.getServerId();
         utcSpcialServerService.deleteUtcSpcialServerByServerId(serverId);
         specialServerInfoService.deleteSpecialServerInfoByServerId(serverId);
