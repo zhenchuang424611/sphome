@@ -7,6 +7,7 @@ import javax.servlet.http.HttpServletResponse;
 import com.ruoyi.common.core.domain.TreeSelect;
 import com.ruoyi.common.core.domain.entity.SysArea;
 import com.ruoyi.domain.BaseCrosses;
+import com.ruoyi.domain.BaseCrossesDto;
 import com.ruoyi.service.IBaseCrossesService;
 import com.ruoyi.system.service.ISysAreaService;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -102,6 +103,20 @@ public class BaseCrossesController extends BaseController
             return success(baseCrossesService.selectBaseCrossesByCrossName(crossName));
         }
         return error("illegal crossName");
+    }
+
+    /**
+     * 根据路口id获取所有关联的详细信息：路口、分支、车道、灯组
+     */
+    @ApiOperation(value = "根据路口id获取所有关联的详细信息：路口、分支、车道、灯组")
+    @PreAuthorize("@ss.hasPermi('system:crosses:query')")
+    @GetMapping("/crossDetail/{crossId}")
+    public AjaxResult getCrossDetailByCrossId(@PathVariable("crossId") Long crossId){
+        BaseCrossesDto crossDto = baseCrossesService.selectBaseCrossDtoById(crossId);
+        if (crossDto == null) {
+            return error("请求失败");
+        }
+        return success(crossDto);
     }
 
     /**

@@ -27,6 +27,10 @@ public interface BaseLanesMapper
      */
     public List<BaseLanes> selectBaseLanesList(BaseLanes baseLanes);
 
+    /**
+     * 根据分支id获取车道信息
+     */
+    public List<BaseLanes> getLanesByBranchId(Long branchId);
 
     /**
      * 新增车道
@@ -60,8 +64,4 @@ public interface BaseLanesMapper
      */
     public int deleteBaseLanesByIDs(Long[] IDs);
 
-    /**
-     * 根据分支id获取车道信息
-     */
-    public List<BaseLanes> getLanesByBranchId(Long branchId);
 }

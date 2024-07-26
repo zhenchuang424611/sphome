@@ -2,6 +2,7 @@ package com.ruoyi.service;
 
 import com.ruoyi.common.core.domain.TreeSelect;
 import com.ruoyi.domain.BaseCrosses;
+import com.ruoyi.domain.BaseCrossesDto;
 import sun.reflect.generics.tree.Tree;
 
 import java.util.List;
@@ -49,6 +50,11 @@ public interface IBaseCrossesService
      * @return 路口-部门树结构信息
      */
     public List<TreeSelect> selectBaseCrossTreeList(BaseCrosses baseCross, List<TreeSelect> deptsTree);
+
+    /**
+     * 根据路口id获取所有关联的详细信息：路口、分支、车道、灯组
+     */
+    public BaseCrossesDto selectBaseCrossDtoById(Long crossId);
 
     /**
      * 新增路口信息

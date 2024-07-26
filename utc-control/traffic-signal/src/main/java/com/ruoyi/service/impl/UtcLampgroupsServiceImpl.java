@@ -2,6 +2,8 @@ package com.ruoyi.service.impl;
 
 import java.util.List;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.domain.BaseBranches;
+import com.ruoyi.mapper.BaseBranchesMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.UtcLampgroupsMapper;
@@ -19,6 +21,9 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
 {
     @Autowired
     private UtcLampgroupsMapper utcLampgroupsMapper;
+
+    @Autowired
+    private BaseBranchesMapper baseBranchesMapper;
 
     /**
      * 查询信号灯组
@@ -61,6 +66,8 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     @Override
     public int insertUtcLampgroups(UtcLampgroups utcLampgroups)
     {
+        Long lightId = calculateLightId(utcLampgroups);
+        utcLampgroups.setLightId(lightId);
         return utcLampgroupsMapper.insertUtcLampgroups(utcLampgroups);
     }
 
@@ -73,6 +80,8 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     @Override
     public int updateUtcLampgroups(UtcLampgroups utcLampgroups)
     {
+        Long lightId = calculateLightId(utcLampgroups);
+        utcLampgroups.setLightId(lightId);
         utcLampgroups.setUpdateTime(DateUtils.getNowDate());
         return utcLampgroupsMapper.updateUtcLampgroups(utcLampgroups);
     }
@@ -99,5 +108,44 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
     public int deleteUtcLampgroupsByID(Long ID)
     {
         return utcLampgroupsMapper.deleteUtcLampgroupsByID(ID);
+    }
+
+    /** 根据灯组所处的分支的方向，以及灯组的direction，计算得到灯组对应的lightId */
+    public Long calculateLightId(UtcLampgroups utcLampgroups) {
+        // 获取灯组对应的分支
+        BaseBranches baseBranches = baseBranchesMapper.selectBaseBranchesByID(utcLampgroups.getBranchId());
+        if (baseBranches == null) {
+            return 0L;
+        }
+        String direction = utcLampgroups.getDirection();
+        // 获取分支所处方位
+        Long location = baseBranches.getLocation();
+        Long deflectionAngle = baseBranches.getDeflectionAngle();
+        // 1-北，2-东北，3-东，4-东南，5-南，6-西南，7-西，8-西北
+        // 但是这里的location与分支流向不同，例如1-北，北方向，指分支位于北方向，
+        // 实际流向南方向
+        // 由于灯组实际划分为四组，对应四个方向，这里统一将（北，东北）、（东，东南）、
+        // （南，西南）、（西，西北）划分为四个组
+        // 或者按照与北方向夹角顺时针排序
+        switch (direction) {
+            case "circle":
+                return ((location + 1) / 2);
+            case "leftArrow":
+                return ((location + 1) / 2) + 4;
+            case "rightArrow":
+                return ((location + 1) / 2) + 8;
+            case "pedestrian":
+                return ((location + 1) / 2) + 12;
+            case "twiceCrossing":
+                return ((location + 1) / 2) + 16;
+            case "brt":
+                return ((location + 1) / 2) + 20;
+            case "bike":
+                return ((location + 1) / 2) + 24;
+            case "turnAround":
+                return ((location + 1) / 2) + 28;
+            default:
+                return 0L;
+        }
     }
 }

@@ -54,7 +54,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             etc.UPDATE_BY as TS_UPDATE_BY, etc.UPDATE_TIME as TS_UPDATE_TIME,
             ei.NAME as EI_NAME,
             etct.NAME as ETCT_NAME,
-            sa.area_name as AREA_NAME
+            sys_area.area_name as AREA_NAME
         from
             base_crosses bc
         left join
@@ -64,7 +64,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         left join
              ems_ts_controler_types etct on etc.TYPE_ID = etct.ID
         left join
-            sys_area sa on sa.area_id = bc.AREA_ID
+            sys_area on sys_area.area_id = bc.AREA_ID
     </sql>
 
     <select id="selectBaseCrossesList" parameterType="com.ruoyi.domain.BaseCrosses" resultMap="BaseCrossesResult">
@@ -72,7 +72,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <where>
             <if test="areaId != null  and areaId != ''"> and bc.AREA_ID = #{areaId}</if>
             <if test="tsControlerId != null  and tsControlerId != ''"> and TS_CONTROLER_ID = #{tsControlerId}</if>
-            <if test="areaName != null and areaName != ''"> and sa.area_name = #{areaName}</if>
+            <if test="areaName != null and areaName != ''"> and sys_area.area_name = #{areaName}</if>
             <if test="crossName != null  and crossName != ''"> and CROSS_NAME like concat('%', #{crossName}, '%')</if>
             <if test="feature != null  and FEATURE != ''"> and FEATURE = #{feature}</if>
             <if test="isKey != null "> and IS_KEY = #{isKey}</if>
@@ -90,13 +90,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <where>
             <if test="id !=null and id != ''"> and bc.ID = #{id}</if>
             <if test="areaId != null  and areaId != ''"> and (
-                        sa.AREA_ID = #{areaId}
-                        or sa.ancestors like concat('%', #{areaId}, ',%')
-                        or sa.ancestors like concat(#{areaId}, ',%')
-                        or sa.ancestors like concat('%', #{areaId})
+                sys_area.AREA_ID = #{areaId}
+                        or sys_area.ancestors like concat('%', #{areaId}, ',%')
+                        or sys_area.ancestors like concat(#{areaId}, ',%')
+                        or sys_area.ancestors like concat('%', #{areaId})
                         )</if>
             <if test="tsControlerId != null  and tsControlerId != ''"> and TS_CONTROLER_ID = #{tsControlerId}</if>
-            <if test="areaName != null and areaName != ''"> and sa.area_name = #{areaName}</if>
+            <if test="areaName != null and areaName != ''"> and sys_area.area_name = #{areaName}</if>
             <if test="crossName != null  and crossName != ''"> and CROSS_NAME like concat('%', #{crossName}, '%')</if>
             <if test="feature != null  and FEATURE != ''"> and FEATURE = #{feature}</if>
             <if test="isKey != null "> and IS_KEY = #{isKey}</if>

@@ -52,6 +52,11 @@ public class UtcLampgroups extends BaseEntity
     @ApiModelProperty(value="信号灯组类型ID")
     private Long lampgroupTypeid;
 
+    /** 实际路口信号灯编号 */
+    @Excel(name = "实际路口信号灯编号")
+    @ApiModelProperty(value="实际路口信号灯编号")
+    private Long lightId;
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -115,6 +120,14 @@ public class UtcLampgroups extends BaseEntity
         return lampgroupTypeid;
     }
 
+    public Long getLightId() {
+        return lightId;
+    }
+
+    public void setLightId(Long lightId) {
+        this.lightId = lightId;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -125,6 +138,7 @@ public class UtcLampgroups extends BaseEntity
             .append("lampgroupNo", getLampgroupNo())
             .append("DIRECTION", getDirection())
             .append("lampgroupTypeid", getLampgroupTypeid())
+            .append("lightId", getLightId())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())
             .append("updateBy", getUpdateBy())

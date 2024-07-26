@@ -6,9 +6,15 @@ import java.util.stream.Collectors;
 
 import com.ruoyi.common.annotation.DataScope;
 import com.ruoyi.common.core.domain.TreeSelect;
+import com.ruoyi.domain.BaseBranches;
+import com.ruoyi.domain.BaseBranchesDto;
 import com.ruoyi.domain.BaseCrosses;
 import com.ruoyi.common.core.domain.TreeSelect;
+import com.ruoyi.domain.BaseCrossesDto;
+import com.ruoyi.mapper.BaseBranchesMapper;
 import com.ruoyi.mapper.BaseCrossesMapper;
+import com.ruoyi.mapper.BaseLanesMapper;
+import com.ruoyi.mapper.UtcLampgroupsMapper;
 import com.ruoyi.service.IBaseCrossesService;
 import com.ruoyi.system.mapper.SysAreaMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +35,15 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
 
     @Autowired
     private SysAreaMapper sysAreaMapper;
+
+    @Autowired
+    private BaseLanesMapper baseLanesMapper;
+
+    @Autowired
+    private BaseBranchesMapper baseBranchesMapper;
+
+    @Autowired
+    private UtcLampgroupsMapper utcLampgroupsMapper;
 
     /**
      * 查询路口信息
@@ -57,7 +72,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
      * @return 路口信息
      */
     @Override
-    @DataScope(areaAlias = "sa", userAlias = "sys_user")
+    @DataScope(areaAlias = "sys_area", userAlias = "sys_user")
     public List<BaseCrosses> selectBaseCrossesList(BaseCrosses baseCrosses)
     {
         return baseCrossesMapper.selectBaseCrossesList(baseCrosses);
@@ -67,7 +82,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
      * 查询路口表单列表
      */
     @Override
-    @DataScope(areaAlias = "sa", userAlias = "sys_user")
+    @DataScope(areaAlias = "sys_area", userAlias = "sys_user")
     public List<BaseCrosses> selectBaseCrossesFormList(BaseCrosses baseCrosses){
         String areaName = baseCrosses.getAreaName();
         if (areaName != null){
@@ -86,7 +101,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
      * @return 路口-部门树结构信息
      */
     @Override
-    @DataScope(areaAlias = "sa", userAlias = "sys_user")
+    @DataScope(areaAlias = "sys_area", userAlias = "sys_user")
     public List<TreeSelect> selectBaseCrossTreeList(BaseCrosses baseCross, List<TreeSelect> deptsTree)
     {
         // 获取路口信息列表
@@ -102,6 +117,41 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
         }
 
         return deptsTree;
+    }
+
+    /**
+     * 根据路口id获取所有关联的详细信息：路口、分支、车道、灯组
+     */
+    @Override
+    @DataScope(areaAlias = "sys_area", userAlias = "sys_user")
+    public BaseCrossesDto selectBaseCrossDtoById(Long crossId) {
+        BaseCrosses crossInfo = baseCrossesMapper.selectBaseCrossesByID(crossId);
+        if (crossInfo == null) {
+            return null;
+        }
+        BaseCrossesDto crossDto = new BaseCrossesDto();
+        crossDto.setCrossName(crossInfo.getCrossName());
+        crossDto.setId(crossInfo.getId());
+        crossDto.setListBaseBranchDto(new ArrayList<>());
+        List<BaseBranches> listBranch = baseBranchesMapper.selectBaseBranchesByCrossId(String.valueOf(crossId));
+        Map<Long, BaseBranches> branchMap = new TreeMap<>();
+        for (BaseBranches branch : listBranch) {
+            Long branchAngle = (8 - branch.getLocation()) * 45 + branch.getDeflectionAngle() - 360;
+            branchMap.put(branchAngle, branch);
+        }
+        for (Map.Entry<Long, BaseBranches> entry : branchMap.entrySet()) {
+            Long branchAngle = entry.getKey();
+            BaseBranches branch = entry.getValue();
+            BaseBranchesDto branchDto = new BaseBranchesDto();
+            branchDto.setId(branch.getID());
+            branchDto.setBranchName(branch.getBranchName());
+            branchDto.setDeflectionAngle(branchAngle);
+            branchDto.setListUtcLampgroups(utcLampgroupsMapper.selectUtcLampgroupsListByBranchId(branch.getID()));
+            branchDto.setListBaseLanes(baseLanesMapper.getLanesByBranchId(branch.getID()));
+            crossDto.getListBaseBranchDto().add(branchDto);
+        }
+
+        return crossDto;
     }
 
     /**
