@@ -6,11 +6,8 @@ import java.util.stream.Collectors;
 
 import com.ruoyi.common.annotation.DataScope;
 import com.ruoyi.common.core.domain.TreeSelect;
-import com.ruoyi.domain.BaseBranches;
-import com.ruoyi.domain.BaseBranchesDto;
-import com.ruoyi.domain.BaseCrosses;
+import com.ruoyi.domain.*;
 import com.ruoyi.common.core.domain.TreeSelect;
-import com.ruoyi.domain.BaseCrossesDto;
 import com.ruoyi.mapper.BaseBranchesMapper;
 import com.ruoyi.mapper.BaseCrossesMapper;
 import com.ruoyi.mapper.BaseLanesMapper;
@@ -151,7 +148,17 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
             branchDto.setIsPedestrian(branch.getIsPedestrian());
             branchDto.setMedianStrip(branch.getMedianStrip());
             branchDto.setTwiceCrossing(branch.getTwiceCrossing());
-            branchDto.setListUtcLampgroups(utcLampgroupsMapper.selectUtcLampgroupsListByBranchId(branch.getID()));
+            branchDto.setListPedestrian(new ArrayList<>());
+            branchDto.setListUtcLampgroups(new ArrayList<>());
+            List<UtcLampgroups> listUtcLampGroups = utcLampgroupsMapper.selectUtcLampgroupsListByBranchId(branch.getID());
+            for (UtcLampgroups utcLampGroup : listUtcLampGroups) {
+                if (utcLampGroup.getDirection().equals("pedestrian")
+                || utcLampGroup.getDirection().equals("twiceCrossing")) {
+                    branchDto.getListPedestrian().add(utcLampGroup);
+                } else {
+                    branchDto.getListUtcLampgroups().add(utcLampGroup);
+                }
+            }
             branchDto.setListBaseLanes(baseLanesMapper.getLanesByBranchId(branch.getID()));
             crossDto.getListBaseBranchDto().add(branchDto);
         }

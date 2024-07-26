@@ -52,6 +52,9 @@ public class BaseBranchesDto {
     /** 灯组信息 */
     private List<UtcLampgroups> listUtcLampgroups;
 
+    /** 人行灯组和二次过街 */
+    private List<UtcLampgroups> listPedestrian;
+
     /** 车道信息 */
     private List<BaseLanes> listBaseLanes;
 
@@ -127,6 +130,14 @@ public class BaseBranchesDto {
         this.listUtcLampgroups = listUtcLampgroups;
     }
 
+    public List<UtcLampgroups> getListPedestrian() {
+        return listPedestrian;
+    }
+
+    public void setListPedestrian(List<UtcLampgroups> listPedestrian) {
+        this.listPedestrian = listPedestrian;
+    }
+
     public List<BaseLanes> getListBaseLanes() {
         return listBaseLanes;
     }
@@ -147,6 +158,7 @@ public class BaseBranchesDto {
             .append("medianStrip", getMedianStrip())
             .append("twiceCrossing", getTwiceCrossing())
             .append("listUtcLampgroups", getListUtcLampgroups())
+            .append("listPedestrian", getListPedestrian())
             .append("listBaseLanes", getListBaseLanes())
             .toString();
     }
