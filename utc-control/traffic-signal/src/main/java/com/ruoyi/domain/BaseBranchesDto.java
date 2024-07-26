@@ -1,5 +1,6 @@
 package com.ruoyi.domain;
 
+import com.ruoyi.common.annotation.Excel;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -22,6 +23,31 @@ public class BaseBranchesDto {
     /** 分支偏转角 */
     @ApiModelProperty(value="分支偏转角")
     private Long deflectionAngle;
+
+    /** 进口车道数 */
+    @Excel(name = "进口车道数")
+    @ApiModelProperty(value="进口车道数")
+    private Long entranceNum;
+
+    /** 出口车道数 */
+    @Excel(name = "出口车道数")
+    @ApiModelProperty(value="出口车道数")
+    private Long exitNum;
+
+    /** 是否有人行横道 */
+    @Excel(name = "是否有人行横道")
+    @ApiModelProperty(value="是否有人行横道")
+    private Long isPedestrian = Long.valueOf(0);
+
+    /** 是否有中央隔离带 */
+    @Excel(name = "是否有中央隔离带")
+    @ApiModelProperty(value="是否有中央隔离带")
+    private Long medianStrip = Long.valueOf(0);
+
+    /** 是否有二次过街 */
+    @Excel(name = "是否有二次过街")
+    @ApiModelProperty(value="是否有二次过街")
+    private Long twiceCrossing = Long.valueOf(0);
 
     /** 灯组信息 */
     private List<UtcLampgroups> listUtcLampgroups;
@@ -53,6 +79,46 @@ public class BaseBranchesDto {
         this.deflectionAngle = deflectionAngle;
     }
 
+    public Long getEntranceNum() {
+        return entranceNum;
+    }
+
+    public void setEntranceNum(Long entranceNum) {
+        this.entranceNum = entranceNum;
+    }
+
+    public Long getExitNum() {
+        return exitNum;
+    }
+
+    public void setExitNum(Long exitNum) {
+        this.exitNum = exitNum;
+    }
+
+    public Long getIsPedestrian() {
+        return isPedestrian;
+    }
+
+    public void setIsPedestrian(Long isPedestrian) {
+        this.isPedestrian = isPedestrian;
+    }
+
+    public Long getMedianStrip() {
+        return medianStrip;
+    }
+
+    public void setMedianStrip(Long medianStrip) {
+        this.medianStrip = medianStrip;
+    }
+
+    public Long getTwiceCrossing() {
+        return twiceCrossing;
+    }
+
+    public void setTwiceCrossing(Long twiceCrossing) {
+        this.twiceCrossing = twiceCrossing;
+    }
+
     public List<UtcLampgroups> getListUtcLampgroups() {
         return listUtcLampgroups;
     }
@@ -75,6 +141,11 @@ public class BaseBranchesDto {
             .append("id", getId())
             .append("branchName", getBranchName())
             .append("deflectionAngle", getDeflectionAngle())
+            .append("entranceNum", getEntranceNum())
+            .append("exitNum", getExitNum())
+            .append("isPedestrian", getIsPedestrian())
+            .append("medianStrip", getMedianStrip())
+            .append("twiceCrossing", getTwiceCrossing())
             .append("listUtcLampgroups", getListUtcLampgroups())
             .append("listBaseLanes", getListBaseLanes())
             .toString();

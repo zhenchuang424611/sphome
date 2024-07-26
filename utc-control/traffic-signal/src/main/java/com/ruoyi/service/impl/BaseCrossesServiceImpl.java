@@ -146,6 +146,11 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
             branchDto.setId(branch.getID());
             branchDto.setBranchName(branch.getBranchName());
             branchDto.setDeflectionAngle(branchAngle);
+            branchDto.setEntranceNum(branch.getEntranceNum());
+            branchDto.setExitNum(branch.getExitNum());
+            branchDto.setIsPedestrian(branch.getIsPedestrian());
+            branchDto.setMedianStrip(branch.getMedianStrip());
+            branchDto.setTwiceCrossing(branch.getTwiceCrossing());
             branchDto.setListUtcLampgroups(utcLampgroupsMapper.selectUtcLampgroupsListByBranchId(branch.getID()));
             branchDto.setListBaseLanes(baseLanesMapper.getLanesByBranchId(branch.getID()));
             crossDto.getListBaseBranchDto().add(branchDto);
