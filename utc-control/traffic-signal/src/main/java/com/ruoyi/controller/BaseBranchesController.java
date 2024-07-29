@@ -1,5 +1,6 @@
 package com.ruoyi.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
@@ -111,17 +112,50 @@ public class BaseBranchesController extends BaseController
 
     /**
      * 批量修改分支信息
+     * 有则修改，无则增加，目前不考虑删除问题
      */
     @ApiOperation(value = "批量修改分支信息")
     @PreAuthorize("@ss.hasPermi('system:branches:edit')")
     @Log(title = "分支信息", businessType = BusinessType.UPDATE)
     @PutMapping("/batch")
     public AjaxResult batchEdit(@RequestBody List<BaseBranches> baseBranchesList){
-        String username = getUsername();
-        for(BaseBranches baseBranches : baseBranchesList){
-            baseBranches.setUpdateBy(username);
-            int rowsAffected = baseBranchesService.updateBaseBranches(baseBranches);
+        if (baseBranchesList.isEmpty()) {
+            return error("分支列表不能为空");
         }
+        BaseBranches firstBranch = baseBranchesList.get(0);
+        String crossId = firstBranch.getCrossId();
+        List<BaseBranches> originBranchList = baseBranchesService.selectBaseBranchesByCrossId(crossId);
+
+        List<BaseBranches> branchesToAdd = new ArrayList<>();
+        List<BaseBranches> branchesToUpdate = new ArrayList<>();
+
+        for (BaseBranches branch : baseBranchesList) {
+            Long branchId = branch.getID();
+            if (branchId == null) {
+                branchesToAdd.add(branch);
+            } else {
+                // 其他的则更新
+                branchesToUpdate.add(branch);
+            }
+        }
+
+        // 添加分支
+        for (BaseBranches branch : branchesToAdd) {
+            branch.setCreateBy(getUsername());
+            baseBranchesService.insertBaseBranches(branch);
+        }
+
+        // 修改车道
+        for (BaseBranches branch : branchesToUpdate) {
+            branch.setUpdateBy(getUsername());
+            baseBranchesService.updateBaseBranches(branch);
+        }
+
+//        String username = getUsername();
+//        for(BaseBranches baseBranches : baseBranchesList){
+//            baseBranches.setUpdateBy(username);
+//            int rowsAffected = baseBranchesService.updateBaseBranches(baseBranches);
+//        }
 
         return success("批量更新完成");
     }
@@ -147,5 +181,22 @@ public class BaseBranchesController extends BaseController
     public AjaxResult remove(@PathVariable Long[] IDs)
     {
         return toAjax(baseBranchesService.deleteBaseBranchesByIDs(IDs));
+    }
+
+    /**
+     * 根据起点路口ID和终点路口ID删除分支信息
+     */
+    @ApiOperation(value = "根据起点路口ID和终点路口ID删除分支信息")
+    @PreAuthorize("@ss.hasPermi('system:branches:remove')")
+    @Log(title = "分支信息", businessType = BusinessType.DELETE)
+    @DeleteMapping("/crossIds")
+    public AjaxResult deleteByCrossIdAndDesCrossId(@RequestBody BaseBranches baseBranches){
+        String crossId = baseBranches.getCrossId();
+        String desCrossId = baseBranches.getDesCrossId();
+        if (crossId.equals("") || desCrossId.equals("")) {
+            return error("起点路口ID和终点路口ID不能为空");
+        } else {
+            return success(baseBranchesService.deleteBaseBranchByCrossIds(crossId, desCrossId));
+        }
     }
 }

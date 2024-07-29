@@ -1,7 +1,10 @@
 package com.ruoyi.mapper;
 
 import java.util.List;
+import java.util.Map;
+
 import com.ruoyi.domain.BaseBranches;
+import io.lettuce.core.dynamic.annotation.Param;
 
 /**
  * 分支信息Mapper接口
@@ -68,4 +71,6 @@ public interface BaseBranchesMapper
      * @return 结果
      */
     public int deleteBaseBranchesByIDs(Long[] IDs);
+
+    public int deleteBaseBranchByCrossIds(@Param("params")Map<String, String> params);
 }

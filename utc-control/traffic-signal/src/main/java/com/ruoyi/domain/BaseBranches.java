@@ -27,6 +27,11 @@ public class BaseBranches extends BaseEntity
     @ApiModelProperty(value="路口ID")
     private String crossId;
 
+    /** 终点路口ID */
+    @Excel(name = "终点路口ID")
+    @ApiModelProperty(value="终点路口ID")
+    private String desCrossId;
+
     /** 分支顺序号 */
     @Excel(name = "分支顺序号")
     @ApiModelProperty(value = "分支顺序号")
@@ -98,6 +103,14 @@ public class BaseBranches extends BaseEntity
     public String getCrossId()
     {
         return crossId;
+    }
+
+    public String getDesCrossId() {
+        return desCrossId;
+    }
+
+    public void setDesCrossId(String desCrossId) {
+        this.desCrossId = desCrossId;
     }
 
     public Long getBranchOrder() {
@@ -203,6 +216,7 @@ public class BaseBranches extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getID())
             .append("crossId", getCrossId())
+            .append("desCrossId", getDesCrossId())
             .append("branchOrder", getBranchOrder())
             .append("branchName", getBranchName())
             .append("entranceNum", getEntranceNum())

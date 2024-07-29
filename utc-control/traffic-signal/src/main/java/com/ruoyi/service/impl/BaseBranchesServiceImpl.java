@@ -1,6 +1,9 @@
 package com.ruoyi.service.impl;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import com.ruoyi.common.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -110,4 +113,16 @@ public class BaseBranchesServiceImpl implements IBaseBranchesService
     {
         return baseBranchesMapper.deleteBaseBranchesByID(ID);
     }
+
+    /**
+     * 根据起点路口ID和终点路口ID删除分支信息
+     */
+    @Override
+    public int deleteBaseBranchByCrossIds(String crossId, String desCrossId){
+        Map<String, String> params = new HashMap<>();
+        params.put("crossId", crossId);
+        params.put("desCrossId", desCrossId);
+        return baseBranchesMapper.deleteBaseBranchByCrossIds(params);
+    }
+
 }

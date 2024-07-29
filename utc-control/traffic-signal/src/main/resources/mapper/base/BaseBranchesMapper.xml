@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="com.ruoyi.domain.BaseBranches" id="BaseBranchesResult">
         <result property="ID"    column="ID"    />
         <result property="crossId"    column="CROSS_ID"    />
+        <result property="desCrossId" column="DES_CROSS_ID" />
         <result property="branchOrder"      column="BRANCH_ORDER"   />
         <result property="branchName"    column="BRANCH_NAME"    />
         <result property="location"     column="LOCATION"   />
@@ -25,7 +26,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectBaseBranchesVo">
-        select ID, CROSS_ID, BRANCH_ORDER, BRANCH_NAME, LOCATION, ENTRANCE_NUM, EXIT_NUM, DEFLECTION_ANGLE, IS_PEDESTRIAN,
+        select ID, CROSS_ID, DES_CROSS_ID, BRANCH_ORDER, BRANCH_NAME, LOCATION, ENTRANCE_NUM, EXIT_NUM, DEFLECTION_ANGLE, IS_PEDESTRIAN,
                MEDIAN_STRIP, TWICE_CROSSING, SIGNAL_NUM, IS_VALID, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
         from base_branches
     </sql>
@@ -34,6 +35,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectBaseBranchesVo"/>
         <where>
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
+            <if test="desCrossId != null and desCrossId != ''"> and DES_CROSS_ID = #{desCrossId}</if>
             <if test="branchOrder != null and branchOrder != ''"> and BRANCH_ORDER = #{branchOrder}</if>
             <if test="branchName != null  and branchName != ''"> and BRANCH_NAME like concat('%', #{branchName}, '%')</if>
             <if test="location != null and location != ''"> and LOCATION = #{location}</if>
@@ -74,6 +76,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="ID != null">ID,</if>
             <if test="crossId != null and crossId != ''">CROSS_ID,</if>
+            <if test="desCrossId != null and desCrossId != ''">DES_CROSS_ID,</if>
             <if test="branchOrder != null and branchOrder != ''">BRANCH_ORDER,</if>
             <if test="branchName != null">BRANCH_NAME,</if>
             <if test="location != null">LOCATION,</if>
@@ -93,6 +96,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="ID != null">#{ID},</if>
             <if test="crossId != null and crossId != ''">#{crossId},</if>
+            <if test="desCrossId != null and desCrossId != ''">#{desCrossId},</if>
             <if test="branchOrder != null and branchOrder != ''">#{branchOrder},</if>
             <if test="branchName != null">#{branchName},</if>
             <if test="location != null">#{location},</if>
@@ -115,6 +119,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update base_branches
         <trim prefix="SET" suffixOverrides=",">
             <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
+            <if test="desCrossId != null and desCrossId != ''">DES_CROSS_ID = #{desCrossId},</if>
             <if test="branchOrder != null and branchOrder != ''">BRANCH_ORDER = #{branchOrder},</if>
             <if test="branchName != null">BRANCH_NAME = #{branchName},</if>
             <if test="location != null and location != ''">LOCATION = #{location},</if>
@@ -143,5 +148,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <foreach item="ID" collection="array" open="(" separator="," close=")">
             #{ID}
         </foreach>
+    </update>
+
+    <update id="deleteBaseBranchByCrossIds" parameterType="java.util.Map" >
+        update base_branches set IS_VALID = 0
+        where CROSS_ID = #{crossId}
+        and DES_CROSS_ID = #{desCrossId}
     </update>
 </mapper>
