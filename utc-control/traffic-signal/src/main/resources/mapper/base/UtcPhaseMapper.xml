@@ -18,6 +18,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="maxGreen2"    column="MAX_GREEN2"    />
         <result property="regularGreen"    column="REGULAR_GREEN"    />
         <result property="flashGreen"    column="FLASH_GREEN"    />
+        <result property="flashRed"     column="FLASH_RED"      />
+        <result property="yellow"       column="YELLOW"     />
+        <result property="allRed"       column="ALL_RED"    />
         <result property="additional"    column="ADDITIONAL"    />
         <result property="isFixed"    column="IS_FIXED"    />
         <result property="isTbd"    column="IS_TBD"    />
@@ -39,8 +42,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <sql id="selectUtcPhaseVo">
         select up.ID, up.CROSS_ID, up.PHASE_NO, up.PHASE_NAME, up.FEATURE,  up.PEDESTRIAN_CROSS,
-               up.PEDESTRIAN_CLEAR, up.MIN_GREEN, up.DELAY_GREEN, up.MAX_GREEN1, up.MAX_GREEN2, up.REGULAR_GREEN, up.FLASH_GREEN, up.ADDITIONAL, up.IS_FIXED, up.IS_TBD,
-               up.IS_ELASTIC, up.IS_PED, up.IS_BIKE, up.IS_VEHICLE, up.STAGE_FOLLOW, up.FOLLOW_VEHICLE, up.STAGE_SHOW, up.ROAD_PED, up.IS_ENABLED, up.CHANNELIZATION,
+               up.PEDESTRIAN_CLEAR, up.MIN_GREEN, up.DELAY_GREEN, up.MAX_GREEN1, up.MAX_GREEN2,
+               up.REGULAR_GREEN, up.FLASH_GREEN, up.FLASH_RED,
+               up.YELLOW, up.ALL_RED, up.ADDITIONAL, up.IS_FIXED, up.IS_TBD,
+               up.IS_ELASTIC, up.IS_PED, up.IS_BIKE, up.IS_VEHICLE, up.STAGE_FOLLOW,
+               up.FOLLOW_VEHICLE, up.STAGE_SHOW, up.ROAD_PED, up.IS_ENABLED, up.CHANNELIZATION,
                up.CREATE_BY, up.CREATE_TIME, up.UPDATE_BY, up.UPDATE_TIME
         from utc_phase up
         left join base_crosses bc on bc.ID = CROSS_ID
@@ -62,6 +68,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maxGreen2 != null "> and up.MAX_GREEN2 = #{maxGreen2}</if>
             <if test="regularGreen != null "> and up.REGULAR_GREEN = #{regularGreen}</if>
             <if test="flashGreen != null "> and up.FLASH_GREEN = #{flashGreen}</if>
+            <if test="flashRed != null"> and up.FLASH_RED = #{flashRed}</if>
+            <if test="yellow != null"> and up.YELLOW = #{yellow}</if>
+            <if test="allRed != null"> and up.ALL_RED = #{allRed}</if>
             <if test="additional != null "> and up.ADDITIONAL = #{additional}</if>
             <if test="isFixed != null "> and up.IS_FIXED = #{isFixed}</if>
             <if test="isTbd != null "> and up.IS_TBD = #{isTbd}</if>
@@ -105,6 +114,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maxGreen2 != null">MAX_GREEN2,</if>
             <if test="regularGreen != null">REGULAR_GREEN,</if>
             <if test="flashGreen != null">FLASH_GREEN,</if>
+            <if test="flashRed != null">FLASH_RED,</if>
+            <if test="yellow != null">YELLOW,</if>
+            <if test="allRed != null">ALL_RED,</if>
             <if test="additional != null">ADDITIONAL,</if>
             <if test="isFixed != null">IS_FIXED,</if>
             <if test="isTbd != null">IS_TBD,</if>
@@ -135,6 +147,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maxGreen2 != null">#{maxGreen2},</if>
             <if test="regularGreen != null">#{regularGreen},</if>
             <if test="flashGreen != null">#{flashGreen},</if>
+            <if test="flashRed != null">#{flashRed},</if>
+            <if test="yellow != null">#{yellow},</if>
+            <if test="allRed != null">#{allRed},</if>
             <if test="additional != null">#{additional},</if>
             <if test="isFixed != null">#{isFixed},</if>
             <if test="isTbd != null">#{isTbd},</if>
@@ -168,6 +183,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maxGreen2 != null">MAX_GREEN2 = #{maxGreen2},</if>
             <if test="regularGreen != null">REGULAR_GREEN = #{regularGreen},</if>
             <if test="flashGreen != null">FLASH_GREEN = #{flashGreen},</if>
+            <if test="flashRed != null">FLASH_RED = #{flashRed},</if>
+            <if test="yellow != null">YELLOW = #{yellow},</if>
+            <if test="allRed != null">ALL_RED = #{allRed},</if>
             <if test="additional != null">ADDITIONAL = #{additional},</if>
             <if test="isFixed != null">IS_FIXED = #{isFixed},</if>
             <if test="isTbd != null">IS_TBD = #{isTbd},</if>

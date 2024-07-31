@@ -83,6 +83,21 @@ public class UtcPhase extends BaseEntity
     @ApiModelProperty(value="绿闪时间")
     private Long flashGreen;
 
+    /** 红闪时间 */
+    @Excel(name = "红闪时间")
+    @ApiModelProperty(value="红闪时间")
+    private Long flashRed;
+
+    /** 黄灯时间 */
+    @Excel(name = "黄灯时间")
+    @ApiModelProperty(value="黄灯时间")
+    private Long yellow;
+
+    /** 全红时间 */
+    @Excel(name = "全红时间")
+    @ApiModelProperty(value="全红时间")
+    private Long allRed;
+
     /** 扩展 */
     @Excel(name = "扩展")
     @ApiModelProperty(value="扩展")
@@ -264,6 +279,30 @@ public class UtcPhase extends BaseEntity
         return flashGreen;
     }
 
+    public Long getFlashRed() {
+        return flashRed;
+    }
+
+    public void setFlashRed(Long flashRed) {
+        this.flashRed = flashRed;
+    }
+
+    public Long getYellow() {
+        return yellow;
+    }
+
+    public void setYellow(Long yellow) {
+        this.yellow = yellow;
+    }
+
+    public Long getAllRed() {
+        return allRed;
+    }
+
+    public void setAllRed(Long allRed) {
+        this.allRed = allRed;
+    }
+
     public Long getAdditional() {
         return additional;
     }
@@ -396,6 +435,9 @@ public class UtcPhase extends BaseEntity
             .append("maxGreen2", getMaxGreen2())
             .append("regularGreen", getRegularGreen())
             .append("flashGreen", getFlashGreen())
+            .append("flashRed", getFlashRed())
+            .append("yellow", getYellow())
+            .append("allRed", getAllRed())
             .append("ADDITIONAL", getAdditional())
             .append("isFixed", getIsFixed())
             .append("isTbd", getIsTbd())
