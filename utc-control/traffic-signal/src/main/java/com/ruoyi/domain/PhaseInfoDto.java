@@ -14,7 +14,7 @@ public class PhaseInfoDto {
     private String phaseName;
 
     /** 灯组信息，详见国标灯组定义 */
-    private List<Long> phaseLight;
+    private Long[] phaseLight = {0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L};
 
     /** 失去路权过渡灯色 */
     private LightInfoDto clearTrans1;
@@ -57,11 +57,11 @@ public class PhaseInfoDto {
         this.phaseName = phaseName;
     }
 
-    public List<Long> getPhaseLight() {
+    public Long[] getPhaseLight() {
         return phaseLight;
     }
 
-    public void setPhaseLight(List<Long> phaseLight) {
+    public void setPhaseLight(Long[] phaseLight) {
         this.phaseLight = phaseLight;
     }
 

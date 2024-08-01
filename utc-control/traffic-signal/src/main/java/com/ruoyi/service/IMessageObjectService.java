@@ -3,11 +3,12 @@ package com.ruoyi.service;
 import com.ruoyi.domain.MessageObject;
 
 import java.util.List;
+import java.util.Map;
 
 public interface IMessageObjectService {
 
     /**
      * 根据传入的crossId生成MessageObject
      */
-    public List<MessageObject> createMessageObjectByCrossId(Long crossId);
+    public Map<String, MessageObject> createMessageObjectByCrossId(Long crossId);
 }

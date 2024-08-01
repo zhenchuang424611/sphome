@@ -18,7 +18,7 @@ public interface IUtcStageSchemeService
      * @param stageSchemeId 阶段方案配时主键
      * @return 阶段方案配时
      */
-    public UtcStageScheme selectUtcStageSchemeByStageSchemeId(Long stageSchemeId);
+    public List<UtcStageScheme> selectUtcStageSchemeByStageSchemeId(Long stageSchemeId);
 
     /**
      * 查询阶段方案配时列表

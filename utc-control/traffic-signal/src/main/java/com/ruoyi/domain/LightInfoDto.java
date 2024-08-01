@@ -7,10 +7,10 @@ public class LightInfoDto {
     private static final long serialVersionUID = 1L;
 
     /** 灯色类型 */
-    private Long lightStatus;
+    private Long lightStatus = Long.valueOf(0);
 
     /** 灯色时间 */
-    private Long lightTime;
+    private Long lightTime = Long.valueOf(0);
 
     public Long getLightStatus() {
         return lightStatus;

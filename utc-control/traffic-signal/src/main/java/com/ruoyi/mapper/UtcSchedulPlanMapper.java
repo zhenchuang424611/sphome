@@ -33,6 +33,7 @@ public interface UtcSchedulPlanMapper
      */
     public List<UtcSchedulPlan> selectByCrossId(String crossId);
 
+
     /**
      * 检测日计划是否存在于调度表中
      */

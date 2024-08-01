@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 通信对象构建Controller
@@ -33,7 +34,7 @@ public class MessageObjectController {
     @PreAuthorize("@ss.hasPermi('system:crosses:list')")
     @GetMapping("/crossId/{crossId}")
     public AjaxResult getMessageObjectByCrossId(@PathVariable("crossId") Long crossId) {
-        List<MessageObject> result = messageObjectService.createMessageObjectByCrossId(crossId);
+        Map<String, MessageObject> result = messageObjectService.createMessageObjectByCrossId(crossId);
         return AjaxResult.success(result);
 
     }

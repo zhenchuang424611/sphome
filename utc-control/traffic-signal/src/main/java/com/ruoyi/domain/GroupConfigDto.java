@@ -12,13 +12,29 @@ public class GroupConfigDto {
     private Long groupId;
 
     /** 阶段中的相位 */
-    private List<Long> groupPhase;
+    private Long[] groupPhase = {0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L};
 
     /** 晚启动时间 */
-    private List<Long> laterTime;
+    private Long[] laterTime = {
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L};
 
     /** 早结束时间 */
-    private List<Long> earlyTime;
+    private Long[] earlyTime = {
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L};
 
     public Long getGroupId() {
         return groupId;
@@ -28,27 +44,27 @@ public class GroupConfigDto {
         this.groupId = groupId;
     }
 
-    public List<Long> getGroupPhase() {
+    public Long[] getGroupPhase() {
         return groupPhase;
     }
 
-    public void setGroupPhase(List<Long> groupPhase) {
+    public void setGroupPhase(Long[] groupPhase) {
         this.groupPhase = groupPhase;
     }
 
-    public List<Long> getLaterTime() {
+    public Long[] getLaterTime() {
         return laterTime;
     }
 
-    public void setLaterTime(List<Long> laterTime) {
+    public void setLaterTime(Long[] laterTime) {
         this.laterTime = laterTime;
     }
 
-    public List<Long> getEarlyTime() {
+    public Long[] getEarlyTime() {
         return earlyTime;
     }
 
-    public void setEarlyTime(List<Long> earlyTime) {
+    public void setEarlyTime(Long[] earlyTime) {
         this.earlyTime = earlyTime;
     }
 

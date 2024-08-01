@@ -31,6 +31,11 @@ public interface UtcPlanSchemeMapper
     public List<UtcPlanScheme> selectUtcPlanSchemeList(UtcPlanScheme utcPlanScheme);
 
     /**
+     * 查询日计划、方案组合
+     */
+    public List<UtcPlanScheme> selectUtcPlanSchemeByCrossIdAndPlanId(@Param("params") Map<String, Long> params);
+
+    /**
      * 检测方案是否存在于日计划中
      */
     public int checkPlanExistScheme(Long schemeId);

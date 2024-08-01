@@ -37,6 +37,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where CROSS_ID = #{crossId}
     </select>
 
+    <select id="selectUtcPlanSchemeByCrossIdAndPlanId" parameterType="java.util.Map" resultMap="UtcPlanSchemeResult">
+        <include refid="selectUtcPlanSchemeVo"  />
+        where CROSS_ID = #{crossId}
+        and PLAN_ID = #{planId}
+    </select>
+
     <select id="checkPlanExistScheme" resultType="Integer">
         select count(1) from utc_plan_scheme
         where SCHEME_ID = #{schemeId}
@@ -76,6 +82,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </trim>
         where PLAN_ID = #{planId}
         and SCHEME_ID = #{schemeId}
+        and START_TIME = #{startTime}
     </update>
 
     <delete id="deleteUtcPlanSchemeByCrossId" parameterType="Long">

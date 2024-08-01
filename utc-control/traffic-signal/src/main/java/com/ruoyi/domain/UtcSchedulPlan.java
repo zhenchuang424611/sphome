@@ -34,17 +34,17 @@ public class UtcSchedulPlan extends BaseEntity
     /** 计划月份 */
     @Excel(name = "计划月份")
     @ApiModelProperty(value="计划月份")
-    private int planMonth;
+    private Long planMonth;
 
     /** 计划周 */
     @Excel(name = "计划周")
     @ApiModelProperty(value="计划周")
-    private int planWeek;
+    private Long planWeek;
 
     /** 计划日 */
     @Excel(name = "计划日")
     @ApiModelProperty(value="计划日")
-    private int planDay;
+    private Long planDay;
 
     /** 时段id */
     @Excel(name = "时段id")
@@ -80,27 +80,27 @@ public class UtcSchedulPlan extends BaseEntity
         this.crossId = crossId;
     }
 
-    public int getPlanMonth() {
+    public Long getPlanMonth() {
         return planMonth;
     }
 
-    public void setPlanMonth(int planMonth) {
+    public void setPlanMonth(Long planMonth) {
         this.planMonth = planMonth;
     }
 
-    public int getPlanWeek() {
+    public Long getPlanWeek() {
         return planWeek;
     }
 
-    public void setPlanWeek(int planWeek) {
+    public void setPlanWeek(Long planWeek) {
         this.planWeek = planWeek;
     }
 
-    public int getPlanDay() {
+    public Long getPlanDay() {
         return planDay;
     }
 
-    public void setPlanDay(int planDay) {
+    public void setPlanDay(Long planDay) {
         this.planDay = planDay;
     }
 

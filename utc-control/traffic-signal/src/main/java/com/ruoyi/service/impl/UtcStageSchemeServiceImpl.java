@@ -35,7 +35,7 @@ public class UtcStageSchemeServiceImpl implements IUtcStageSchemeService
      * @return 阶段方案配时
      */
     @Override
-    public UtcStageScheme selectUtcStageSchemeByStageSchemeId(Long stageSchemeId)
+    public List<UtcStageScheme> selectUtcStageSchemeByStageSchemeId(Long stageSchemeId)
     {
         return utcStageSchemeMapper.selectUtcStageSchemeByStageSchemeId(stageSchemeId);
     }

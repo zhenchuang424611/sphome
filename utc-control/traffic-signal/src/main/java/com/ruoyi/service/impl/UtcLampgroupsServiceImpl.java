@@ -135,9 +135,25 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
             case "rightArrow":
                 return ((location + 1) / 2) + 8;
             case "pedestrian":
-                return ((location + 1) / 2) + 12;
+                if ((location + 1) / 2 == 1) {
+                    return 19L;
+                } else if ((location + 1) / 2 == 2) {
+                    return 20L;
+                } else if ((location + 1) / 2 == 3) {
+                    return 17L;
+                } else if ((location + 1) / 2 == 4) {
+                    return 18L;
+                }
             case "twiceCrossing":
-                return ((location + 1) / 2) + 16;
+                if ((location + 1) / 2 == 1) {
+                    return 15L;
+                } else if ((location + 1) / 2 == 2) {
+                    return 16L;
+                } else if ((location + 1) / 2 == 3) {
+                    return 13L;
+                } else if ((location + 1) / 2 == 4) {
+                    return 14L;
+                }
             case "brt":
                 return ((location + 1) / 2) + 20;
             case "bike":

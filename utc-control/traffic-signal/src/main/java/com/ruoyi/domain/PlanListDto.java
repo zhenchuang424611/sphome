@@ -24,13 +24,19 @@ public class PlanListDto {
     private Long offsetTime;
 
     /** 相位阶段链 */
-    private List<Long> phaseGroup;
+    private Long[] phaseGroup = {
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,};
 
     /** 相位阶段时间链 */
-    private List<Long> groupTime;
+    private Long[] groupTime = {
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,
+            0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L,};
 
     /** 相位阶段出现类型 */
-    private List<Long> groupType;
+    private Long[] groupType = {
+            16L, 16L, 16L, 16L, 16L, 16L, 16L, 16L,
+            16L, 16L, 16L, 16L, 16L, 16L, 16L, 16L,};
 
     public Long getPlanId() {
         return planId;
@@ -72,27 +78,27 @@ public class PlanListDto {
         this.offsetTime = offsetTime;
     }
 
-    public List<Long> getPhaseGroup() {
+    public Long[] getPhaseGroup() {
         return phaseGroup;
     }
 
-    public void setPhaseGroup(List<Long> phaseGroup) {
+    public void setPhaseGroup(Long[] phaseGroup) {
         this.phaseGroup = phaseGroup;
     }
 
-    public List<Long> getGroupTime() {
+    public Long[] getGroupTime() {
         return groupTime;
     }
 
-    public void setGroupTime(List<Long> groupTime) {
+    public void setGroupTime(Long[] groupTime) {
         this.groupTime = groupTime;
     }
 
-    public List<Long> getGroupType() {
+    public Long[] getGroupType() {
         return groupType;
     }
 
-    public void setGroupType(List<Long> groupType) {
+    public void setGroupType(Long[] groupType) {
         this.groupType = groupType;
     }
 
