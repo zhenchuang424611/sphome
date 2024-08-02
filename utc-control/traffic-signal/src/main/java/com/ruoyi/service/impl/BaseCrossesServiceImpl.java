@@ -134,6 +134,9 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
         Map<Long, BaseBranches> branchMap = new TreeMap<>();
         for (BaseBranches branch : listBranch) {
             Long branchAngle = (branch.getLocation() - 1) * 45 + branch.getDeflectionAngle() - 360;
+            if (branchAngle < 0) {
+                branchAngle += 360;
+            }
             branchMap.put(branchAngle, branch);
         }
         for (Map.Entry<Long, BaseBranches> entry : branchMap.entrySet()) {
