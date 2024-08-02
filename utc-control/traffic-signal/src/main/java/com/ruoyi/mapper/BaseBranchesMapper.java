@@ -72,5 +72,10 @@ public interface BaseBranchesMapper
      */
     public int deleteBaseBranchesByIDs(Long[] IDs);
 
+    /**
+     * 根据路口id删除分支
+     */
+    public int deleteBranchByCrossId(String crossId);
+
     public int deleteBaseBranchByCrossIds(@Param("params")Map<String, String> params);
 }

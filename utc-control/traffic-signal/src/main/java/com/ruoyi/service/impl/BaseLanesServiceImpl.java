@@ -94,6 +94,15 @@ public class BaseLanesServiceImpl implements IBaseLanesService
     }
 
     /**
+     * 根据路口id删除车道数据
+     */
+    @Override
+    public int deleteLanesByCrossId(String crossId) {
+        return baseLanesMapper.deleteLanesByCrossId(crossId);
+    }
+
+
+    /**
      * 根据分支id获取车道信息
      */
     @Override

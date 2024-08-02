@@ -110,6 +110,14 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
         return utcLampgroupsMapper.deleteUtcLampgroupsByID(ID);
     }
 
+    /**
+     * 根据分支id删除灯组
+     */
+    @Override
+    public int deleteLampgroupsByBranchId(Long branchId) {
+        return utcLampgroupsMapper.deleteLampgroupsByBranchId(branchId);
+    }
+
     /** 根据灯组所处的分支的方向，以及灯组的direction，计算得到灯组对应的lightId */
     public Long calculateLightId(UtcLampgroups utcLampgroups) {
         // 获取灯组对应的分支

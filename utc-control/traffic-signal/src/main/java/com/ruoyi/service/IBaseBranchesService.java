@@ -65,6 +65,11 @@ public interface IBaseBranchesService
     public int deleteBaseBranchesByID(Long ID);
 
     /**
+     * 根据路口id删除分支
+     */
+    public int deleteBranchByCrossId(String crossId);
+
+    /**
      * 根据起点路口ID和终点路口ID删除分支信息
      */
     public int deleteBaseBranchByCrossIds(String crossId, String desCrossId);

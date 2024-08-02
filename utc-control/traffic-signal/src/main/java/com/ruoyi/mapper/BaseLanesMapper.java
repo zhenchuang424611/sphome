@@ -64,4 +64,9 @@ public interface BaseLanesMapper
      */
     public int deleteBaseLanesByIDs(Long[] IDs);
 
+    /**
+     * 根据路口id删除车道数据
+     */
+    public int deleteLanesByCrossId(String crossId);
+
 }

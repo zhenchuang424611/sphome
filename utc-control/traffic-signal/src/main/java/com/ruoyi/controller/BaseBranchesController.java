@@ -5,6 +5,8 @@ import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
 import com.ruoyi.domain.EmsTsControlers;
+import com.ruoyi.service.IBaseLanesService;
+import com.ruoyi.service.IUtcLampgroupsService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -32,6 +34,12 @@ public class BaseBranchesController extends BaseController
 {
     @Autowired
     private IBaseBranchesService baseBranchesService;
+
+    @Autowired
+    private IBaseLanesService baseLanesService;
+
+    @Autowired
+    private IUtcLampgroupsService utcLampgroupsService;
 
     /**
      * 查询分支信息列表
@@ -181,6 +189,28 @@ public class BaseBranchesController extends BaseController
     public AjaxResult remove(@PathVariable Long[] IDs)
     {
         return toAjax(baseBranchesService.deleteBaseBranchesByIDs(IDs));
+    }
+
+    /**
+     * 根据路口id删除分支信息，还要同时删除车道、灯组等数据
+     */
+    @ApiOperation(value = "根据路口id删除分支信息")
+    @PreAuthorize("@ss.hasPermi('system:branches:remove')")
+    @Log(title = "分支信息", businessType = BusinessType.DELETE)
+    @DeleteMapping("/crossId/{crossId}")
+    public AjaxResult deleteByCrossId(@PathVariable String crossId){
+        if (crossId.equals("")) {
+            return error("路口ID不能为空");
+        } else {
+            // 以此删除车道、灯组、分支数据
+            List<BaseBranches> listBranch = baseBranchesService.selectBaseBranchesByCrossId(crossId);
+            baseLanesService.deleteLanesByCrossId(crossId);
+            for (BaseBranches branch : listBranch) {
+                utcLampgroupsService.deleteLampgroupsByBranchId(branch.getID());
+            }
+            baseBranchesService.deleteBranchByCrossId(crossId);
+            return success();
+        }
     }
 
     /**

@@ -115,6 +115,14 @@ public class BaseBranchesServiceImpl implements IBaseBranchesService
     }
 
     /**
+     * 根据路口id删除分支
+     */
+    @Override
+    public int deleteBranchByCrossId(String crossId) {
+        return baseBranchesMapper.deleteBranchByCrossId(crossId);
+    }
+
+    /**
      * 根据起点路口ID和终点路口ID删除分支信息
      */
     @Override

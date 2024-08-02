@@ -57,6 +57,11 @@ public interface IUtcLampgroupsService
     public int deleteUtcLampgroupsByIDs(Long[] IDs);
 
     /**
+     * 根据分支id删除灯组
+     */
+    public int deleteLampgroupsByBranchId(Long branchId);
+
+    /**
      * 删除相位灯组信息
      *
      * @param ID 相位灯组主键

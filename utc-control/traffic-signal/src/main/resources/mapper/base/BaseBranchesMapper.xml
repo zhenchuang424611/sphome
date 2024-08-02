@@ -150,6 +150,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </foreach>
     </update>
 
+    <update id="deleteBranchByCrossId" parameterType="String">
+        update base_branches set IS_VALID = 0
+                             where CROSS_ID = #{crossId}
+    </update>
+
     <update id="deleteBaseBranchByCrossIds" parameterType="java.util.Map" >
         update base_branches set IS_VALID = 0
         where CROSS_ID = #{crossId}

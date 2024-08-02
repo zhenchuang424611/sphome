@@ -63,4 +63,9 @@ public interface UtcLampgroupsMapper
      * @return 结果
      */
     public int deleteUtcLampgroupsByIDs(Long[] IDs);
+
+    /**
+     * 根据分支id删除灯组
+     */
+    public int deleteLampgroupsByBranchId(Long branchId);
 }

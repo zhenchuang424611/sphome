@@ -102,4 +102,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{ID}
         </foreach>
     </delete>
+
+    <delete id="deleteLampgroupsByBranchId" parameterType="Long">
+        delete from utc_lampgroups
+        where BRANCH_ID = #{branchId}
+    </delete>
 </mapper>

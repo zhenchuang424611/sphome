@@ -103,4 +103,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectBaseLanesVo"/>
         where BRANCH_ID = #{branchId}
     </select>
+
+    <delete id="deleteLanesByCrossId" parameterType="String">
+        delete from base_lanes
+        where CROSS_ID = #{crossId}
+    </delete>
 </mapper>

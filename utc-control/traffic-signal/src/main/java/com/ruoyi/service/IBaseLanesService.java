@@ -61,6 +61,11 @@ public interface IBaseLanesService
     public int deleteBaseLanesByID(Long ID);
 
     /**
+     * 根据路口id删除车道数据
+     */
+    public int deleteLanesByCrossId(String crossId);
+
+    /**
      * 根据分支id获取车道信息
      */
     public List<BaseLanes> getLanesByBranchId(Long branchId);
