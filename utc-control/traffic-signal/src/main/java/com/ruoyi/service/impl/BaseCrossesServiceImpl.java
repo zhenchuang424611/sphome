@@ -133,7 +133,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
         List<BaseBranches> listBranch = baseBranchesMapper.selectBaseBranchesByCrossId(String.valueOf(crossId));
         Map<Long, BaseBranches> branchMap = new TreeMap<>();
         for (BaseBranches branch : listBranch) {
-            Long branchAngle = (8 - branch.getLocation()) * 45 + branch.getDeflectionAngle() - 360;
+            Long branchAngle = (branch.getLocation() - 1) * 45 + branch.getDeflectionAngle() - 360;
             branchMap.put(branchAngle, branch);
         }
         for (Map.Entry<Long, BaseBranches> entry : branchMap.entrySet()) {
