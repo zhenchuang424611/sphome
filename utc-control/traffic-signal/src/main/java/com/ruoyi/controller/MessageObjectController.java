@@ -30,8 +30,8 @@ public class MessageObjectController {
      */
     @ApiOperation(value = "根据路口id获取所有关联的详细信息：路口、分支、车道、灯组")
     @PreAuthorize("@ss.hasPermi('system:crosses:list')")
-    @GetMapping
-    public AjaxResult getMessageObjectByCrossId(CrossSignalDto crossSignalDto) {
+    @PostMapping
+    public AjaxResult getMessageObjectByCrossId(@RequestBody CrossSignalDto crossSignalDto) {
         System.out.println(crossSignalDto);
         Map<String, MessageObject> result = messageObjectService.createMessageObjectByCrossId(crossSignalDto);
         return AjaxResult.success(result);
