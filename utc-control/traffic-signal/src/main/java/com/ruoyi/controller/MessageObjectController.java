@@ -1,16 +1,14 @@
 package com.ruoyi.controller;
 
 import com.ruoyi.common.core.domain.AjaxResult;
+import com.ruoyi.domain.CrossSignalDto;
 import com.ruoyi.domain.MessageObject;
 import com.ruoyi.service.IMessageObjectService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -32,9 +30,10 @@ public class MessageObjectController {
      */
     @ApiOperation(value = "根据路口id获取所有关联的详细信息：路口、分支、车道、灯组")
     @PreAuthorize("@ss.hasPermi('system:crosses:list')")
-    @GetMapping("/crossId/{crossId}")
-    public AjaxResult getMessageObjectByCrossId(@PathVariable("crossId") Long crossId) {
-        Map<String, MessageObject> result = messageObjectService.createMessageObjectByCrossId(crossId);
+    @GetMapping
+    public AjaxResult getMessageObjectByCrossId(@RequestBody CrossSignalDto crossSignalDto) {
+        System.out.println(crossSignalDto);
+        Map<String, MessageObject> result = messageObjectService.createMessageObjectByCrossId(crossSignalDto);
         return AjaxResult.success(result);
 
     }

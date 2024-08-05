@@ -50,10 +50,11 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
      * 根据传入的crossId生成MessageObject
      */
     @Override
-    public Map<String, MessageObject> createMessageObjectByCrossId(Long crossId){
+    public Map<String, MessageObject> createMessageObjectByCrossId(CrossSignalDto crossSignalDto){
         // 查询路口数据，并获取相应信号机ID
+        Long crossId = crossSignalDto.getCrossId();
         BaseCrosses baseCrosses = baseCrossesMapper.selectBaseCrossesByID(crossId);
-        Long signalNo = Long.valueOf(baseCrosses.getTsControlerId());
+        Long signalNo = crossSignalDto.getSignalNo();
         if (baseCrosses == null || signalNo == null) {
             return null;
         }
