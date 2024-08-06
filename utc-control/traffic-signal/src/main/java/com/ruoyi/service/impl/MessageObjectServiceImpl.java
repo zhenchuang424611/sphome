@@ -106,34 +106,45 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
 //            phase.setPhaseName(utcPhase.getPhaseName());
             phase.setPhaseId(utcPhase.getId());
             List<Long> lightId = new ArrayList<>();
-            // 灯组信息暂时不清楚怎么处理
             // 处理渠化数据，得到单个元素仅包含数字3和数字2的字符串数组，每个元素代表一个分支
             // 分支方向默认为北、东、南、西
-            List<String> channelizationGroup = splitNumber(utcPhase.getChannelization());
-            for (int i = 0; i < channelizationGroup.size(); i++) {
-                BaseBranchesDto nowBranch = baseCrossesDto.getListBaseBranchDto().get(i);
-                boolean pedestrian = true;
-                for (int j = 0; j < channelizationGroup.get(i).length(); j++) {
-                    char ch = channelizationGroup.get(i).charAt(j);
-                    switch (ch) {
-                        case '2':
-                            // 只有是绿灯的时候才需要考虑设为1
-                            // 渠化的顺序为：车道灯组、人行道灯组、二次过街灯组
-                            int lampgroupSize = nowBranch.getListUtcLampgroups().size();
-                            if (j < lampgroupSize) {
-                                lightId.add(nowBranch.getListUtcLampgroups().get(j).getLightId());
-                            } else {
-                                // 下标需要减去车道灯组数量
-                                lightId.add(nowBranch.getListPedestrian().get(j - lampgroupSize).getLightId());
-                            }
-                        case '3':
-                            break;
-                        default:
-                            break;
-                    }
-                    }
-
+//            List<String> channelizationGroup = splitNumber(utcPhase.getChannelization());
+//            for (int i = 0; i < channelizationGroup.size(); i++) {
+//                BaseBranchesDto nowBranch = baseCrossesDto.getListBaseBranchDto().get(i);
+//                boolean pedestrian = true;
+//                for (int j = 0; j < channelizationGroup.get(i).length(); j++) {
+//                    char ch = channelizationGroup.get(i).charAt(j);
+//                    switch (ch) {
+//                        case '2':
+//                            // 只有是绿灯的时候才需要考虑设为1
+//                            // 渠化的顺序为：车道灯组、人行道灯组、二次过街灯组
+//                            int lampgroupSize = nowBranch.getListUtcLampgroups().size();
+//                            if (j < lampgroupSize) {
+//                                lightId.add(nowBranch.getListUtcLampgroups().get(j).getLightId());
+//                            } else {
+//                                // 下标需要减去车道灯组数量
+//                                lightId.add(nowBranch.getListPedestrian().get(j - lampgroupSize).getLightId());
+//                            }
+//                        case '3':
+//                            break;
+//                        default:
+//                            break;
+//                    }
+//                    }
+//
+//                }
+            // 现在的渠化数据是32位的数据，按照LightId排序的
+            String channelization = utcPhase.getChannelization();
+            for (int i = 0; i < channelization.length(); i++) {
+                char ch = channelization.charAt(i);
+                switch (ch) {
+                    case '2':
+                        lightId.add(Long.valueOf(i + 1));
+                        break;
+                    default:
+                        break;
                 }
+            }
             if (lightId.size() != 0) {
                 for (Long light : lightId) {
                     Long location = (light - 1) / 8;  // 获取相位处于哪一位元素
