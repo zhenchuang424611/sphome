@@ -340,19 +340,18 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
 
         Map<String, Object> dataInfo = new HashMap<>();
 
-        List<UtcSchedule> listSchedule = utcScheduleMapper.selectUtcScheduleByCrossId(crossId);
+        List<UtcSchedulPlan> listSchedule = utcSchedulPlanMapper.selectByCrossId(String.valueOf(crossId));
         dataInfo.put("dispatchNum", listSchedule.size());
         List<DispatchListDto> dispatchList = new ArrayList<>();
-        for (UtcSchedule utcSchedule : listSchedule) {
+        for (UtcSchedulPlan utcSchedule : listSchedule) {
             DispatchListDto dispatch = new DispatchListDto();
-            UtcSchedulPlan utcSchedulPlan = utcSchedulPlanMapper.selectUtcSchedulPlanByID(utcSchedule.getScheduleId());
-            dispatch.setDispatchId(utcSchedule.getScheduleId()); // 不确定对不对
+            dispatch.setDispatchId(utcSchedule.getId()); // 不确定对不对
             dispatch.setCrossNo(crossId);
-            dispatch.setLevel(Long.valueOf(utcSchedulPlan.getPriority()));
-            dispatch.setWeek(Long.valueOf(utcSchedulPlan.getPlanWeek()));
-            dispatch.setMonth(Long.valueOf(utcSchedulPlan.getPlanMonth()));
-            dispatch.setDay(Long.valueOf(utcSchedulPlan.getPlanDay()));
-            dispatch.setDayplanNo(utcSchedulPlan.getPlanId());
+            dispatch.setLevel(Long.valueOf(utcSchedule.getPriority()));
+            dispatch.setWeek(Long.valueOf(utcSchedule.getPlanWeek()));
+            dispatch.setMonth(Long.valueOf(utcSchedule.getPlanMonth()));
+            dispatch.setDay(Long.valueOf(utcSchedule.getPlanDay()));
+            dispatch.setDayplanNo(utcSchedule.getPlanId());
             dispatchList.add(dispatch);
         }
         dataInfo.put("dispatchList", dispatchList);
