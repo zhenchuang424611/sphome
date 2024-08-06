@@ -11,7 +11,10 @@ public class PhaseInfoDto {
     private static final long serialVersionUID = 1L;
 
     /** 相位名 */
-    private String phaseName;
+//    private String phaseName;
+
+    /** 相位id */
+    private Long phaseId;
 
     /** 灯组信息，详见国标灯组定义 */
     private Long[] phaseLight = {0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L};
@@ -49,12 +52,21 @@ public class PhaseInfoDto {
     /** 相位需求 */
     private Object demand;
 
-    public String getPhaseName() {
-        return phaseName;
+//    public String getPhaseName() {
+//        return phaseName;
+//    }
+//
+//    public void setPhaseName(String phaseName) {
+//        this.phaseName = phaseName;
+//    }
+
+
+    public Long getPhaseId() {
+        return phaseId;
     }
 
-    public void setPhaseName(String phaseName) {
-        this.phaseName = phaseName;
+    public void setPhaseId(Long phaseId) {
+        this.phaseId = phaseId;
     }
 
     public Long[] getPhaseLight() {
@@ -204,7 +216,7 @@ public class PhaseInfoDto {
     @Override
     public String toString() {
         return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
-                .append("phaseName", getPhaseName())
+                .append("phaseId", getPhaseId())
                 .append("phaseLight", getPhaseLight())
                 .append("clearTrans1", getClearTrans1())
                 .append("clearTrans2", getClearTrans2())

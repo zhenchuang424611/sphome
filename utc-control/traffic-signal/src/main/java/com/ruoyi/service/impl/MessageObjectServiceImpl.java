@@ -103,7 +103,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
 //            List<ItcStagePhase> listStagePhase = itcStagePhaseMapper.selectItcStagePhaseListByPhaseId(utcPhase.getId());
 //            // 以此循环获取相关阶段表
             PhaseInfoDto phase = new PhaseInfoDto();
-            phase.setPhaseName(utcPhase.getPhaseName());
+//            phase.setPhaseName(utcPhase.getPhaseName());
+            phase.setPhaseId(utcPhase.getId());
             List<Long> lightId = new ArrayList<>();
             // 灯组信息暂时不清楚怎么处理
             // 处理渠化数据，得到单个元素仅包含数字3和数字2的字符串数组，每个元素代表一个分支
