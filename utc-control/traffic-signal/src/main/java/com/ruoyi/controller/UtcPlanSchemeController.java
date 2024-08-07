@@ -84,7 +84,8 @@ public class UtcPlanSchemeController extends BaseController
     public AjaxResult add(@RequestBody UtcPlanScheme utcPlanScheme)
     {
         utcPlanScheme.setCreateBy(getUsername());
-        return toAjax(utcPlanSchemeService.insertUtcPlanScheme(utcPlanScheme));
+        utcPlanSchemeService.insertUtcPlanScheme(utcPlanScheme);
+        return toAjax(Math.toIntExact(utcPlanScheme.getId()));
     }
 
     /**
@@ -107,11 +108,13 @@ public class UtcPlanSchemeController extends BaseController
     @PreAuthorize("@ss.hasPermi('system:scheme:remove')")
     @DeleteMapping
     public AjaxResult deleteByPlanIdAndSchemeId(@RequestBody UtcPlanScheme utcPlanScheme){
-        // 实际根据schemeId和planId删除
-        Long planId = utcPlanScheme.getPlanId();
-        Long schemeId = utcPlanScheme.getSchemeId();
-        String startTime = utcPlanScheme.getStartTime();
-        return toAjax(utcPlanSchemeService.deleteByPlanIdAndSchemeIdAndTime(planId, schemeId, startTime));
+        // 根据schemeId和planId删除
+//        Long planId = utcPlanScheme.getPlanId();
+//        Long schemeId = utcPlanScheme.getSchemeId();
+//        String startTime = utcPlanScheme.getStartTime();
+//        return toAjax(utcPlanSchemeService.deleteByPlanIdAndSchemeIdAndTime(planId, schemeId, startTime));
+        // 改为根据id删除
+        return toAjax(utcPlanSchemeService.deleteUtcPlanSchemeById(utcPlanScheme.getId()));
     }
 
     /**

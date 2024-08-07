@@ -78,7 +78,8 @@ public class UtcPlanSchemeServiceImpl implements IUtcPlanSchemeService
     @Override
     public int updateUtcPlanScheme(UtcPlanScheme utcPlanScheme)
     {
-        return utcPlanSchemeMapper.updateUtcPlanScheme(utcPlanScheme);
+//        return utcPlanSchemeMapper.updateUtcPlanScheme(utcPlanScheme);
+        return utcPlanSchemeMapper.updateUtcPlanSchemeById(utcPlanScheme);
     }
 
     /**
@@ -119,4 +120,13 @@ public class UtcPlanSchemeServiceImpl implements IUtcPlanSchemeService
     {
         return utcPlanSchemeMapper.deleteUtcPlanSchemeByCrossId(crossId);
     }
+
+    /**
+     * 根据id删除
+     */
+    @Override
+    public int deleteUtcPlanSchemeById(Long id){
+        return utcPlanSchemeMapper.deleteById(id);
+    }
+
 }

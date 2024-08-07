@@ -71,4 +71,9 @@ public interface IUtcPlanSchemeService
      * @return 结果
      */
     public int deleteUtcPlanSchemeByCrossId(Long crossId);
+
+    /**
+     * 根据id删除
+     */
+    public int deleteUtcPlanSchemeById(Long id);
 }

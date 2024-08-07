@@ -21,6 +21,11 @@ public class UtcPlanScheme extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
+    /** 主键ID */
+    @Excel(name = "主键ID")
+    @ApiModelProperty(value="主键ID")
+    private Long id;
+
     /** 路口id */
     @Excel(name = "路口id")
     @ApiModelProperty(value="路口id")
@@ -45,6 +50,14 @@ public class UtcPlanScheme extends BaseEntity
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
     @ApiModelProperty(value="${comment}")
     private Long planId;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public void setCrossId(Long crossId)
     {
@@ -94,6 +107,7 @@ public class UtcPlanScheme extends BaseEntity
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
+            .append("id", getId())
             .append("crossId", getCrossId())
             .append("startTime", getStartTime())
             .append("operatingMode", getOperatingMode())

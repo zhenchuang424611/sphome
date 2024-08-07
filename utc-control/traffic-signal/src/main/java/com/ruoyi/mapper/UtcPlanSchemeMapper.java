@@ -57,6 +57,11 @@ public interface UtcPlanSchemeMapper
     public int updateUtcPlanScheme(UtcPlanScheme utcPlanScheme);
 
     /**
+     * 修改日计划与方案关系
+     */
+    public int updateUtcPlanSchemeById(UtcPlanScheme utcPlanScheme);
+
+    /**
      * 删除日计划与方案关系
      *
      * @param crossId 日计划与方案关系主键
@@ -78,4 +83,9 @@ public interface UtcPlanSchemeMapper
      * @return 结果
      */
     public int deleteUtcPlanSchemeByCrossIds(Long[] crossIds);
+
+    /**
+     * 删除日计划与方案关系
+     */
+    public int deleteById(Long id);
 }
