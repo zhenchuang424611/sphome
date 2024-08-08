@@ -9,7 +9,8 @@ public class MessageObject {
     private static final long serialVersionUID = 1L;
 
     /** 信号机ID数字型 */
-    private Long signalNo;
+//    private Long signalNo;
+    private String signalNo;
 
     /** 请求帧序号 */
     private Long frameId = 255L;
@@ -20,11 +21,20 @@ public class MessageObject {
     /** 数据信息 */
     private Map<String, Object> dataInfo;
 
-    public Long getSignalNo() {
+//    public Long getSignalNo() {
+//        return signalNo;
+//    }
+//
+//    public void setSignalNo(Long signalNo) {
+//        this.signalNo = signalNo;
+//    }
+
+
+    public String getSignalNo() {
         return signalNo;
     }
 
-    public void setSignalNo(Long signalNo) {
+    public void setSignalNo(String signalNo) {
         this.signalNo = signalNo;
     }
 

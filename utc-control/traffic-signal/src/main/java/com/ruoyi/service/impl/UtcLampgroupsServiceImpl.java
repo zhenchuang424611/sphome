@@ -144,16 +144,6 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
                 return ((location + 1) / 2) + 8;
             case "pedestrian":
                 if ((location + 1) / 2 == 1) {
-                    return 19L;
-                } else if ((location + 1) / 2 == 2) {
-                    return 20L;
-                } else if ((location + 1) / 2 == 3) {
-                    return 17L;
-                } else if ((location + 1) / 2 == 4) {
-                    return 18L;
-                }
-            case "twiceCrossing":
-                if ((location + 1) / 2 == 1) {
                     return 15L;
                 } else if ((location + 1) / 2 == 2) {
                     return 16L;
@@ -161,6 +151,16 @@ public class UtcLampgroupsServiceImpl implements IUtcLampgroupsService
                     return 13L;
                 } else if ((location + 1) / 2 == 4) {
                     return 14L;
+                }
+            case "twiceCrossing":
+                if ((location + 1) / 2 == 1) {
+                    return 19L;
+                } else if ((location + 1) / 2 == 2) {
+                    return 20L;
+                } else if ((location + 1) / 2 == 3) {
+                    return 17L;
+                } else if ((location + 1) / 2 == 4) {
+                    return 18L;
                 }
             case "brt":
                 return ((location + 1) / 2) + 20;

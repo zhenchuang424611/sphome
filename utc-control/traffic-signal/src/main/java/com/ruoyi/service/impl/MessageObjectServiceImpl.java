@@ -88,7 +88,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
     /** 处理相位数据，生成相应的数据包 */
     private MessageObject createPhaseSet(Long signalNo, Long crossId) {
         MessageObject result = new MessageObject();
-        result.setSignalNo(signalNo);
+//        result.setSignalNo(signalNo);
+        result.setSignalNo(String.valueOf(signalNo));
         result.setFrameId(255L);
         result.setDataType(4L);
 
@@ -103,8 +104,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
 //            List<ItcStagePhase> listStagePhase = itcStagePhaseMapper.selectItcStagePhaseListByPhaseId(utcPhase.getId());
 //            // 以此循环获取相关阶段表
             PhaseInfoDto phase = new PhaseInfoDto();
-//            phase.setPhaseName(utcPhase.getPhaseName());
-            phase.setPhaseId(utcPhase.getId());
+            phase.setPhaseName(String.valueOf(utcPhase.getId()));
+//            phase.setPhaseId(utcPhase.getId());
             List<Long> lightId = new ArrayList<>();
             // 处理渠化数据，得到单个元素仅包含数字3和数字2的字符串数组，每个元素代表一个分支
             // 分支方向默认为北、东、南、西
@@ -210,7 +211,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
     /** 处理相位阶段数据，生成相应的数据包 */
     private MessageObject createPhaseGroupSet(Long signalNo, Long crossId) {
         MessageObject result = new MessageObject();
-        result.setSignalNo(signalNo);
+//        result.setSignalNo(signalNo);
+        result.setSignalNo(String.valueOf(signalNo));
         result.setFrameId(255L);
         result.setDataType(6L);
         Map<String, Object> dataInfo = new HashMap<>();
@@ -248,7 +250,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
     /** 处理方案数据，生成相应的数据包 */
     private MessageObject createPlanSet(Long signalNo, Long crossId) {
         MessageObject result = new MessageObject();
-        result.setSignalNo(signalNo);
+//        result.setSignalNo(signalNo);
+        result.setSignalNo(String.valueOf(signalNo));
         result.setFrameId(255L);
         result.setDataType(9L);
         Map<String, Object> dataInfo = new HashMap<>();
@@ -295,7 +298,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
     /** 处理日计划数据，生成相应的数据包 */
     private MessageObject createDayPlanSet(Long signalNo, Long crossId) {
         MessageObject result = new MessageObject();
-        result.setSignalNo(signalNo);
+//        result.setSignalNo(signalNo);
+        result.setSignalNo(String.valueOf(signalNo));
         result.setFrameId(255L);
         result.setDataType(11L);
 
@@ -346,7 +350,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
     /** 处理调度表数据，生成相应的数据包 */
     private MessageObject createDispatchSet(Long signalNo, Long crossId) {
         MessageObject result = new MessageObject();
-        result.setSignalNo(signalNo);
+//        result.setSignalNo(signalNo);
+        result.setSignalNo(String.valueOf(signalNo));
         result.setFrameId(255L);
         result.setDataType(12L);
 
