@@ -104,8 +104,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
 //            List<ItcStagePhase> listStagePhase = itcStagePhaseMapper.selectItcStagePhaseListByPhaseId(utcPhase.getId());
 //            // 以此循环获取相关阶段表
             PhaseInfoDto phase = new PhaseInfoDto();
-            phase.setPhaseName(String.valueOf(utcPhase.getId()));
-//            phase.setPhaseId(utcPhase.getId());
+//            phase.setPhaseName(String.valueOf(utcPhase.getId()));
+            phase.setPhaseId(utcPhase.getId());
             List<Long> lightId = new ArrayList<>();
             // 处理渠化数据，得到单个元素仅包含数字3和数字2的字符串数组，每个元素代表一个分支
             // 分支方向默认为北、东、南、西
