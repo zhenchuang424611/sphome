@@ -191,10 +191,10 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
             phase.setStartClear3(new LightInfoDto());
 
             // 最小绿、最大绿12、延长绿、相位需求
-            phase.setMinGreen(utcPhase.getMinGreen());
-            phase.setMaxGreen1(utcPhase.getMaxGreen1());
-            phase.setMaxGreen2(utcPhase.getMaxGreen2());
-            phase.setDelayGreen(utcPhase.getDelayGreen());
+            phase.setMinGreen(utcPhase.getMinGreen() * 10);
+            phase.setMaxGreen1(utcPhase.getMaxGreen1() * 10);
+            phase.setMaxGreen2(utcPhase.getMaxGreen2() * 10);
+            phase.setDelayGreen(utcPhase.getDelayGreen() * 10);
             phase.setDemand(null);
 
             // 添加到phaseInfo数组中
