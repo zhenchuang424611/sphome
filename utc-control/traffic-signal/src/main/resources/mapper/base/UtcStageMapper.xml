@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="UtcStage" id="UtcStageResult">
         <result property="id"    column="ID"    />
         <result property="crossId"    column="CROSS_ID"    />
+        <result property="stageNo"      column="STAGE_NO"   />
         <result property="stageNam"    column="STAGE_NAM"    />
         <result property="feature"    column="FEATURE"    />
         <result property="green"    column="GREEN"    />
@@ -21,7 +22,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectUtcStageVo">
-        select ID, CROSS_ID, STAGE_NAM, FEATURE, GREEN, RED_YELLOW, YELLOW, ALL_RED,
+        select ID, CROSS_ID, STAGE_NO, STAGE_NAM, FEATURE, GREEN, RED_YELLOW, YELLOW, ALL_RED,
                CHANNELIZATION, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_stage
     </sql>
 
@@ -29,6 +30,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectUtcStageVo"/>
         <where>
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
+            <if test="stageNo != null and stageNo != ''"> and STAGE_NO = #{stageNo}</if>
             <if test="stageNam != null  and stageNam != ''"> and STAGE_NAM = #{stageNam}</if>
             <if test="feature != null  and FEATURE != ''"> and FEATURE = #{feature}</if>
             <if test="green != null "> and GREEN = #{green}</if>
@@ -54,6 +56,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
             <if test="crossId != null and crossId != ''">CROSS_ID,</if>
+            <if test="stageNo != null and stageNo != ''">STAGE_NO,</if>
             <if test="stageNam != null">STAGE_NAM,</if>
             <if test="feature != null">FEATURE,</if>
             <if test="green != null">GREEN,</if>
@@ -67,6 +70,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="crossId != null and crossId != ''">#{crossId},</if>
+            <if test="stageNo != null and stageNo != ''">#{stageNo},</if>
             <if test="stageNam != null">#{stageNam},</if>
             <if test="feature != null">#{feature},</if>
             <if test="green != null">#{green},</if>
@@ -83,6 +87,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update utc_stage
         <trim prefix="SET" suffixOverrides=",">
             <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
+            <if test="stageNo != null and stageNo != ''">STAGE_NO = #{stageNo},</if>
             <if test="stageNam != null">STAGE_NAM = #{stageNam},</if>
             <if test="feature != null">FEATURE = #{feature},</if>
             <if test="green != null">GREEN = #{green},</if>

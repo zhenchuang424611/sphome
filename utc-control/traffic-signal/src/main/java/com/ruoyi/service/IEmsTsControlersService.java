@@ -38,6 +38,11 @@ public interface IEmsTsControlersService
     public List<EmsTsControlers> getEnterByAndConstructUnit(EmsTsControlers emsTsControlers);
 
     /**
+     * 根据IP查询信号机
+     */
+    public EmsTsControlers selectEmsTsControlersByIp(String signalIp);
+
+    /**
      * 新增信号机信息
      *
      * @param emsTsControlers 信号机信息

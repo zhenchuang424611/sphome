@@ -26,6 +26,9 @@ public class UtcSchedule extends BaseEntity
     /** $column.columnComment */
     private Long scheduleId;
 
+    /** 调度计划序号，1-128 */
+    private Long scheduleNo;
+
     /** $column.columnComment */
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
     @ApiModelProperty(value="${comment}")
@@ -49,6 +52,15 @@ public class UtcSchedule extends BaseEntity
     {
         return scheduleId;
     }
+
+    public Long getScheduleNo() {
+        return scheduleNo;
+    }
+
+    public void setScheduleNo(Long scheduleNo) {
+        this.scheduleNo = scheduleNo;
+    }
+
     public void setScheduleName(String scheduleName)
     {
         this.scheduleName = scheduleName;
@@ -64,6 +76,7 @@ public class UtcSchedule extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("crossId", getCrossId())
             .append("scheduleId", getScheduleId())
+            .append("scheduleNo", getScheduleNo())
             .append("scheduleName", getScheduleName())
             .toString();
     }

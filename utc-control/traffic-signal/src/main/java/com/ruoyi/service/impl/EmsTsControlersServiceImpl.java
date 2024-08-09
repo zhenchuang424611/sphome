@@ -74,6 +74,14 @@ public class EmsTsControlersServiceImpl implements IEmsTsControlersService
     }
 
     /**
+     * 根据IP查询信号机
+     */
+    @Override
+    public EmsTsControlers selectEmsTsControlersByIp(String signalIp) {
+        return emsTsControlersMapper.selectEmsTsControlersByIp(signalIp);
+    }
+
+    /**
      * 构建部门-信号机信息
      */
     @Override

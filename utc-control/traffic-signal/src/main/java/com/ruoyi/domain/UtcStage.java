@@ -28,6 +28,11 @@ public class UtcStage extends BaseEntity
     @ApiModelProperty(value="路口ID全局唯一 12+5")
     private String crossId;
 
+    /** 阶段序号 1-64 */
+    @Excel(name = "阶段序号 1-64")
+    @ApiModelProperty(value="阶段序号 1-64")
+    private Long stageNo;
+
     /** 阶段名称 */
     @Excel(name = "阶段名称")
     @ApiModelProperty(value="阶段名称")
@@ -76,6 +81,15 @@ public class UtcStage extends BaseEntity
     {
         return crossId;
     }
+
+    public Long getStageNo() {
+        return stageNo;
+    }
+
+    public void setStageNo(Long stageNo) {
+        this.stageNo = stageNo;
+    }
+
     public void setStageNam(String stageNam)
     {
         this.stageNam = stageNam;
@@ -147,6 +161,7 @@ public class UtcStage extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
             .append("crossId", getCrossId())
+            .append("stageNo", getStageNo())
             .append("stageNam", getStageNam())
             .append("FEATURE", getFeature())
             .append("GREEN", getGreen())

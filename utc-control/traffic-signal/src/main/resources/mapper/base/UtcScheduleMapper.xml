@@ -7,17 +7,19 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="UtcSchedule" id="UtcScheduleResult">
         <result property="crossId"    column="CROSS_ID"    />
         <result property="scheduleId"    column="SCHEDULE_ID"    />
+        <result property="scheduleNo"   column="SCHEDULE_NO"    />
         <result property="scheduleName"    column="SCHEDULE_NAME"    />
     </resultMap>
 
     <sql id="selectUtcScheduleVo">
-        select CROSS_ID, SCHEDULE_ID, SCHEDULE_NAME from utc_schedule
+        select CROSS_ID, SCHEDULE_ID, SCHEDULE_NO, SCHEDULE_NAME from utc_schedule
     </sql>
 
     <select id="selectUtcScheduleList" parameterType="UtcSchedule" resultMap="UtcScheduleResult">
         <include refid="selectUtcScheduleVo"/>
         <where>
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
+            <if test="scheduleNo != null and scheduleNo != ''"> and SCHEDULE_NO = #{scheduleNo}</if>
             <if test="scheduleName != null  and scheduleName != ''"> and SCHEDULE_NAME like concat('%', #{scheduleName}, '%')</if>
         </where>
     </select>
@@ -36,10 +38,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         insert into utc_schedule
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="crossId != null">CROSS_ID,</if>
+            <if test="scheduleNo != null">SCHEDULE_NO,</if>
             <if test="scheduleName != null">SCHEDULE_NAME,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="crossId != null">#{crossId},</if>
+            <if test="scheduleNo != null">#{scheduleNo},</if>
             <if test="scheduleName != null">#{scheduleName},</if>
          </trim>
     </insert>
@@ -48,6 +52,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update utc_schedule
         <trim prefix="SET" suffixOverrides=",">
             <if test="crossId != null">CROSS_ID = #{crossId},</if>
+            <if test="scheduleNo != null">SCHEDULE_NO = #{scheduleNo},</if>
             <if test="scheduleName != null">SCHEDULE_NAME = #{scheduleName},</if>
         </trim>
         where SCHEDULE_ID = #{scheduleId}

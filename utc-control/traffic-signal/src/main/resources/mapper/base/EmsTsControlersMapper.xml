@@ -96,6 +96,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where ID = #{id}
     </select>
 
+    <select id="selectEmsTsControlersByIp" parameterType="String" resultMap="EmsTsControlersResult">
+        <include refid="selectEmsTsControlersVo" />
+        where SIGNAL_IP = #{signalIp}
+    </select>
+
     <select id="getEnterByAndConstructUnit" parameterType="EmsTsControlers" resultMap="EmsTsControlersResult">
         select distinct CONSTRUCT_UNIT, ENTER_BY
         from ems_ts_controlers

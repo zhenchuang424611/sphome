@@ -98,7 +98,10 @@ public class UtcPlanController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody UtcPlan utcPlan)
     {
-        utcPlanService.insertUtcPlan(utcPlan);
+        int result = utcPlanService.insertUtcPlan(utcPlan);
+        if (result == -1) {
+            return error("日计划未分配路口，或日计划数量过多，不允许添加");
+        }
         return toAjax(Math.toIntExact(utcPlan.getPlanId()));
     }
 

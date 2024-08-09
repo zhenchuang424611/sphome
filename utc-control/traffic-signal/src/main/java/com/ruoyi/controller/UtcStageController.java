@@ -99,7 +99,10 @@ public class UtcStageController extends BaseController
     public AjaxResult add(@RequestBody UtcStage utcStage)
     {
         utcStage.setCreateBy(getUsername());
-        utcStageService.insertUtcStage(utcStage);
+        int result = utcStageService.insertUtcStage(utcStage);
+        if (result == -1) {
+            return error("阶段未配置路口，或阶段数量过多，不允许添加");
+        }
         return toAjax(Math.toIntExact(utcStage.getId()));
     }
 

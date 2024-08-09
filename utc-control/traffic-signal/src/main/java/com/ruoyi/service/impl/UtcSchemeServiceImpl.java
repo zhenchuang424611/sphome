@@ -1,7 +1,10 @@
 package com.ruoyi.service.impl;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.domain.UtcPhase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.UtcSchemeMapper;
@@ -61,6 +64,20 @@ public class UtcSchemeServiceImpl implements IUtcSchemeService
     @Override
     public int insertUtcScheme(UtcScheme utcScheme)
     {
+        if (utcScheme.getCrossId() == null) {
+            return -1;
+        }
+        //向utcScheme中添加SchemeNo属性，取值范围1-128
+        List<UtcScheme> listScheme = utcSchemeMapper.selectUtcSchemesByCrossId(Long.valueOf(utcScheme.getCrossId()));
+        List<Long> sortedSchemeNos = listScheme.stream()
+                .sorted((p1, p2) -> Long.compare(p1.getSchemeNo(), p2.getSchemeNo()))
+                .map(UtcScheme::getSchemeNo)
+                .collect(Collectors.toList());
+        long nextSchemeNo = findMissingSchemeNo(sortedSchemeNos);
+        if (nextSchemeNo == -1L) {
+            return -1;
+        }
+        utcScheme.setSchemeNo(nextSchemeNo);
         return utcSchemeMapper.insertUtcScheme(utcScheme);
     }
 
@@ -99,5 +116,20 @@ public class UtcSchemeServiceImpl implements IUtcSchemeService
     public int deleteUtcSchemeByID(Long ID)
     {
         return utcSchemeMapper.deleteUtcSchemeByID(ID);
+    }
+
+    private long findMissingSchemeNo(List<Long> schemeNos) {
+        long expectedSchemeNo = 1L;
+
+        for (long actualPhaseNo : schemeNos) {
+            if (actualPhaseNo != expectedSchemeNo) {
+                return expectedSchemeNo;
+            }
+            expectedSchemeNo++;
+            if (expectedSchemeNo > 128L) {
+                return -1L;
+            }
+        }
+        return Math.min(expectedSchemeNo, 128L);
     }
 }

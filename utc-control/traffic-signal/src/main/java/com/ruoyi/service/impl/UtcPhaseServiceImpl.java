@@ -1,6 +1,7 @@
 package com.ruoyi.service.impl;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.ruoyi.common.annotation.DataScope;
 import com.ruoyi.common.utils.DateUtils;
@@ -67,6 +68,20 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
     @Override
     public int insertUtcPhase(UtcPhase utcPhase)
     {
+        if (utcPhase.getCrossId() == null) {
+            return -1;
+        }
+        // 向utcPhase中添加PhaseNo属性的值，取值范围1-64
+        List<UtcPhase> listPhase = utcPhaseMapper.selectUtcPhaseByCrossId(utcPhase.getCrossId());
+        List<Long> sortedPhaseNos = listPhase.stream()
+                .sorted((p1, p2) -> Long.compare(p1.getPhaseNo(), p2.getPhaseNo()))
+                .map(UtcPhase::getPhaseNo)
+                .collect(Collectors.toList());
+        long nextPhaseNo = findMissingPhaseNo(sortedPhaseNos);
+        if (nextPhaseNo == -1L) {
+            return -1;
+        }
+        utcPhase.setPhaseNo(nextPhaseNo);
         return utcPhaseMapper.insertUtcPhase(utcPhase);
     }
 
@@ -105,5 +120,23 @@ public class UtcPhaseServiceImpl implements IUtcPhaseService
     public int deleteUtcPhaseByID(Long ID)
     {
         return utcPhaseMapper.deleteUtcPhaseByID(ID);
+    }
+
+    /**
+     * 搜索PhaseNo
+     */
+    private long findMissingPhaseNo(List<Long> phaseNos) {
+        long expectedPhaseNo = 1L;
+
+        for (long actualPhaseNo : phaseNos) {
+            if (actualPhaseNo != expectedPhaseNo) {
+                return expectedPhaseNo;
+            }
+            expectedPhaseNo++;
+            if (expectedPhaseNo > 64L) {
+                return -1L;
+            }
+        }
+        return Math.min(expectedPhaseNo, 64L);
     }
 }

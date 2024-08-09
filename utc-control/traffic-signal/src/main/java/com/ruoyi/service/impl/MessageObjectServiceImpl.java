@@ -46,6 +46,9 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
     @Autowired
     private UtcSchedulPlanMapper utcSchedulPlanMapper;
 
+    @Autowired
+    private EmsTsControlersMapper emsTsControlersMapper;
+
     /**
      * 根据传入的crossId生成MessageObject
      */
@@ -105,7 +108,9 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
 //            // 以此循环获取相关阶段表
             PhaseInfoDto phase = new PhaseInfoDto();
 //            phase.setPhaseName(String.valueOf(utcPhase.getId()));
-            phase.setPhaseId(utcPhase.getId());
+//            phase.setPhaseId(utcPhase.getId());
+            // 改用phaseNo，取值范围1-64
+            phase.setPhaseId(utcPhase.getPhaseNo());
             List<Long> lightId = new ArrayList<>();
             // 处理渠化数据，得到单个元素仅包含数字3和数字2的字符串数组，每个元素代表一个分支
             // 分支方向默认为北、东、南、西
@@ -223,7 +228,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
         List<GroupConfigDto> groupConfig = new ArrayList<>();
         for (UtcStage utcStage : listStage) {
             GroupConfigDto group = new GroupConfigDto();
-            group.setGroupId(utcStage.getId());
+//            group.setGroupId(utcStage.getId());
+            group.setGroupId(utcStage.getStageNo());
             // 获取当前阶段下对应的每个相位的ID
             List<ItcStagePhase> listStagePhase = itcStagePhaseMapper.selectItcStagePhaseByStageId(utcStage.getId());
             for (ItcStagePhase stagePhase : listStagePhase) {
@@ -282,7 +288,9 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
             int listLength = listStageScheme.size() > 16 ? 16 : listStageScheme.size();
             for (int i = 0; i < listLength; i++) {
                 // 方案相位阶段链
-                plan.getPhaseGroup()[i] = listStageScheme.get(i).getStageId();
+//                plan.getPhaseGroup()[i] = listStageScheme.get(i).getStageId();
+                UtcStage stage = utcStageMapper.selectUtcStageByID(listStageScheme.get(i).getStageId());
+                plan.getPhaseGroup()[i] = stage.getStageNo();
                 // 方案相位阶段链时间
                 plan.getGroupTime()[i] = Long.valueOf(listStageScheme.get(i).getStageTime());
             }
@@ -312,8 +320,10 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
         for (UtcPlan utcPlan : listPlan) {
             Long planId = utcPlan.getPlanId();
             DayPlanListDto dayplan = new DayPlanListDto();
-            dayplan.setDayId(planId);
-            dayplan.setCrossNo(crossId);
+//            dayplan.setDayId(planId);
+            dayplan.setDayId(utcPlan.getPlanNo());
+            // crossNo取值范围1-8，表示一台信号机控制的路口数量，默认为1
+            dayplan.setCrossNo(1L);
             Map<String, Long> params = new HashMap<>();
             params.put("crossId", crossId);
             params.put("planId", planId);
@@ -333,7 +343,9 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
                 dayplan.getPlanStar()[i * 2 + 1] = Long.valueOf(minute);
 
                 // 时段执行方案链
-                dayplan.getPlanNum()[i] = utcPlanScheme.getSchemeId();
+//                dayplan.getPlanNum()[i] = utcPlanScheme.getSchemeId();
+                UtcScheme scheme = utcSchemeMapper.selectUtcSchemeByID(utcPlanScheme.getSchemeId());
+                dayplan.getPlanNum()[i] = scheme.getSchemeNo();
 
                 // 时段运行模式链
                 dayplan.getPlanType()[i] = utcPlanScheme.getOperatingMode();
@@ -362,13 +374,17 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
         List<DispatchListDto> dispatchList = new ArrayList<>();
         for (UtcSchedulPlan utcSchedule : listSchedule) {
             DispatchListDto dispatch = new DispatchListDto();
-            dispatch.setDispatchId(utcSchedule.getId()); // 不确定对不对
-            dispatch.setCrossNo(crossId);
+//            dispatch.setDispatchId(utcSchedule.getId()); // 不确定对不对
+            UtcSchedule schedule = utcScheduleMapper.selectUtcScheduleByScheduleId(utcSchedule.getId());
+            dispatch.setDispatchId(schedule.getScheduleNo());
+            // crossNo取值范围1-8，表示一台信号机控制的路口数量，默认为1
+            dispatch.setCrossNo(1L);
             dispatch.setLevel(Long.valueOf(utcSchedule.getPriority()));
             dispatch.setWeek(Long.valueOf(utcSchedule.getPlanWeek()));
             dispatch.setMonth(Long.valueOf(utcSchedule.getPlanMonth()));
             dispatch.setDay(Long.valueOf(utcSchedule.getPlanDay()));
-            dispatch.setDayplanNo(utcSchedule.getPlanId());
+            UtcPlan plan = utcPlanMapper.selectUtcPlanByPlanId(utcSchedule.getPlanId());
+            dispatch.setDayplanNo(plan.getPlanNo());
             dispatchList.add(dispatch);
         }
         dataInfo.put("dispatchList", dispatchList);
@@ -414,6 +430,57 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
         }
 
         return groups;
+    }
+
+    /** 处理回传的数据，返回相应的包体 */
+    @Override
+    public Map<String, Object> createMessageObjectBySchemeNoAndStageNo(MessageQueryObject messageQueryObject){
+        Map<String, Object> result = new HashMap<>();
+        String signalIp = messageQueryObject.getSignalId();
+        EmsTsControlers emsTsControlers = emsTsControlersMapper.selectEmsTsControlersByIp(signalIp);
+        if (emsTsControlers == null || emsTsControlers.getCrossId() == null) {
+            return null;
+        }
+        String crossId = emsTsControlers.getCrossId();
+
+        // 尝试用对象加list请求获取数据，如果不行就用另外一个方法
+        UtcScheme searchScheme = new UtcScheme();
+        searchScheme.setCrossId(crossId);
+        searchScheme.setSchemeNo(messageQueryObject.getDataInfo().getPlanNo());
+        // 查询指定路口id下指定SchemeNo的scheme数据
+        List<UtcScheme> listScheme = utcSchemeMapper.selectUtcSchemeList(searchScheme);
+        if (listScheme.size() == 0) {
+            return null;
+        }
+        UtcScheme resultScheme = listScheme.get(0);
+        result.put("scheme", resultScheme);
+
+        // 查询相应scheme相关的所有stageScheme数据
+        List<UtcStageScheme> listStageScheme = utcStageSchemeMapper.selectUtcStageSchemeByStageSchemeId(resultScheme.getId());
+        if (listStageScheme.size() == 0) {
+            return null;
+        }
+        result.put("listStageScheme", listStageScheme);
+
+        UtcStage searchStage = new UtcStage();
+        searchStage.setCrossId(crossId);
+        searchStage.setStageNo(messageQueryObject.getDataInfo().getPhasegroupNo());
+        List<UtcStage> listStage = utcStageMapper.selectUtcStageList(searchStage);
+        if (listStage.size() == 0) {
+            return null;
+        }
+        Long stageId = listStage.get(0).getId();
+
+        UtcStageScheme searchStageScheme = new UtcStageScheme();
+        searchStageScheme.setStageId(stageId);
+        searchStageScheme.setStageSchemeId(resultScheme.getId());
+        List<UtcStageScheme> list = utcStageSchemeMapper.selectUtcStageSchemeList(searchStageScheme);
+        if (list.size() == 0) {
+            return null;
+        }
+        result.put("usingStageScheme", list.get(0));
+
+        return result;
     }
 
 }

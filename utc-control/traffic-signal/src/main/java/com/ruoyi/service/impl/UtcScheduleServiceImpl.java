@@ -1,6 +1,9 @@
 package com.ruoyi.service.impl;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
+import com.ruoyi.domain.UtcPhase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.UtcScheduleMapper;
@@ -60,6 +63,20 @@ public class UtcScheduleServiceImpl implements IUtcScheduleService
     @Override
     public int insertUtcSchedule(UtcSchedule utcSchedule)
     {
+        if (utcSchedule.getCrossId() == null) {
+            return -1;
+        }
+        // 向utcSchedule中添加scheduleNo属性的值，取值范围1-128
+        List<UtcSchedule> listSchedule = utcScheduleMapper.selectUtcScheduleByCrossId(Long.valueOf(utcSchedule.getCrossId()));
+        List<Long> sortedScheduleNos = listSchedule.stream()
+                .sorted((p1, p2) -> Long.compare(p1.getScheduleNo(), p2.getScheduleNo()))
+                .map(UtcSchedule::getScheduleNo)
+                .collect(Collectors.toList());
+        long nextScheduleNo = findMissingScheduleNo(sortedScheduleNos);
+        if (nextScheduleNo == -1L) {
+            return -1;
+        }
+        utcSchedule.setScheduleNo(nextScheduleNo);
         return utcScheduleMapper.insertUtcSchedule(utcSchedule);
     }
 
@@ -97,5 +114,21 @@ public class UtcScheduleServiceImpl implements IUtcScheduleService
     public int deleteUtcScheduleByScheduleId(Long scheduleId)
     {
         return utcScheduleMapper.deleteUtcScheduleByScheduleId(scheduleId);
+    }
+
+
+    private long findMissingScheduleNo(List<Long> scheduleNos) {
+        long expectedScheduleNo = 1L;
+
+        for (long actualScheduleNo : scheduleNos) {
+            if (actualScheduleNo != expectedScheduleNo) {
+                return expectedScheduleNo;
+            }
+            expectedScheduleNo++;
+            if (expectedScheduleNo > 128L) {
+                return -1L;
+            }
+        }
+        return Math.min(expectedScheduleNo, 128L);
     }
 }

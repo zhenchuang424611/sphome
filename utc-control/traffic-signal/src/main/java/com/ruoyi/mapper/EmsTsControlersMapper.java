@@ -1,6 +1,8 @@
 package com.ruoyi.mapper;
 
 import java.util.List;
+
+import com.ruoyi.controller.EmsTsControlersController;
 import com.ruoyi.domain.EmsTsControlers;
 
 /**
@@ -18,6 +20,11 @@ public interface EmsTsControlersMapper
      * @return 信号机信息
      */
     public EmsTsControlers selectEmsTsControlersByID(Long ID);
+
+    /**
+     * 根据IP查询信号机
+     */
+    public EmsTsControlers selectEmsTsControlersByIp(String signalIp);
 
     /**
      * 查询信号机信息列表

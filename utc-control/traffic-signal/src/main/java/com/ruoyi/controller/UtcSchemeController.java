@@ -92,7 +92,10 @@ public class UtcSchemeController extends BaseController
     public AjaxResult add(@RequestBody UtcScheme utcScheme)
     {
         utcScheme.setCreateBy(getUsername());
-        utcSchemeService.insertUtcScheme(utcScheme);
+        int result = utcSchemeService.insertUtcScheme(utcScheme);
+        if (result == -1) {
+            return error("方案未配置路口，或阶段数量过多，不允许添加");
+        }
         return toAjax(Math.toIntExact(utcScheme.getId()));
     }
 

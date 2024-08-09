@@ -3,6 +3,7 @@ package com.ruoyi.controller;
 import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.domain.CrossSignalDto;
 import com.ruoyi.domain.MessageObject;
+import com.ruoyi.domain.MessageQueryObject;
 import com.ruoyi.service.IMessageObjectService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -36,5 +37,28 @@ public class MessageObjectController {
         Map<String, MessageObject> result = messageObjectService.createMessageObjectByCrossId(crossSignalDto);
         return AjaxResult.success(result);
 
+    }
+
+    /**
+     * 传来阶段和方案的No，返回前端相应的包体
+     */
+    @ApiOperation(value = "根据方案和阶段No获取方案和阶段信息")
+    @PreAuthorize("@ss.hasPermi('system:crosses:list')")
+    @PostMapping("/replys")
+    public AjaxResult getMessageBySchemeNoAndStageNo(@RequestBody MessageQueryObject messageQueryObject){
+        String signalIp = messageQueryObject.getSignalId();
+        if (signalIp == null) {
+            return AjaxResult.error("信号机IP为空");
+        } else if (!signalIp.matches("^([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])$")) {
+            return AjaxResult.error("信号机IP不符合IPv4格式");
+        }
+        Map<String, Object> result = messageObjectService.createMessageObjectBySchemeNoAndStageNo(messageQueryObject);
+        if (result == null) {
+            return AjaxResult.error("信号机IP或路口名为空，或不存在相应的方案和阶段数据，请求失败");
+        }
+        return AjaxResult.success(result);
     }
 }

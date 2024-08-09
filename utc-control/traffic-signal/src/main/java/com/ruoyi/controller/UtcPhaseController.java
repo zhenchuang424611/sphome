@@ -85,7 +85,10 @@ public class UtcPhaseController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody UtcPhase utcPhase) {
         utcPhase.setCreateBy(getUsername());
-        utcPhaseService.insertUtcPhase(utcPhase);
+        int result = utcPhaseService.insertUtcPhase(utcPhase);
+        if (result == -1) {
+            return error("相位未设置路口或相位数量超出64，不允许添加");
+        }
         return toAjax(Math.toIntExact(utcPhase.getId()));
     }
 

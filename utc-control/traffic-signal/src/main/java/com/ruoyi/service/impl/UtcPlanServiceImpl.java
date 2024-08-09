@@ -1,6 +1,9 @@
 package com.ruoyi.service.impl;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
+import com.ruoyi.domain.UtcPhase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.UtcPlanMapper;
@@ -63,6 +66,20 @@ public class UtcPlanServiceImpl implements IUtcPlanService
     @Override
     public int insertUtcPlan(UtcPlan utcPlan)
     {
+        if (utcPlan.getCrossId() == null) {
+            return -1;
+        }
+        // 向utcPlan中添加PlanNo属性的值，取值范围1-128
+        List<UtcPlan> listPlan = utcPlanMapper.selectUtcPlanByCrossId(utcPlan.getCrossId());
+        List<Long> sortedPlanNos = listPlan.stream()
+                .sorted((p1, p2) -> Long.compare(p1.getPlanNo(), p2.getPlanNo()))
+                .map(UtcPlan::getPlanNo)
+                .collect(Collectors.toList());
+        long nextPlanNo = findMissingPlanNo(sortedPlanNos);
+        if (nextPlanNo == -1L) {
+            return -1;
+        }
+        utcPlan.setPlanNo(nextPlanNo);
         return utcPlanMapper.insertUtcPlan(utcPlan);
     }
 
@@ -101,4 +118,20 @@ public class UtcPlanServiceImpl implements IUtcPlanService
     {
         return utcPlanMapper.deleteUtcPlanByPlanId(planId);
     }
+
+    private long findMissingPlanNo(List<Long> planNos) {
+        long expectedPlanNo = 1L;
+
+        for (long actualPlanNo : planNos) {
+            if (actualPlanNo != expectedPlanNo) {
+                return expectedPlanNo;
+            }
+            expectedPlanNo++;
+            if (expectedPlanNo > 64L) {
+                return -1L;
+            }
+        }
+        return Math.min(expectedPlanNo, 64L);
+    }
+
 }

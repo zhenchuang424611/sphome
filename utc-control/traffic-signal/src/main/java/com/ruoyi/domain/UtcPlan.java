@@ -26,6 +26,9 @@ public class UtcPlan extends BaseEntity
     /**  */
     private Long planId;
 
+    /** 方案序号 */
+    private Long planNo;
+
     /** $column.columnComment */
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
     @ApiModelProperty(value="${comment}")
@@ -49,6 +52,15 @@ public class UtcPlan extends BaseEntity
     {
         return planId;
     }
+
+    public Long getPlanNo() {
+        return planNo;
+    }
+
+    public void setPlanNo(Long planNo) {
+        this.planNo = planNo;
+    }
+
     public void setPlanName(String planName)
     {
         this.planName = planName;
@@ -64,6 +76,7 @@ public class UtcPlan extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("crossId", getCrossId())
             .append("planId", getPlanId())
+            .append("planNo", getPlanNo())
             .append("planName", getPlanName())
             .toString();
     }
