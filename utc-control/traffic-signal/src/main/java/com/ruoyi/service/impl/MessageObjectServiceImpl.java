@@ -194,7 +194,7 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
             phase.setMinGreen(utcPhase.getMinGreen());
             phase.setMaxGreen1(utcPhase.getMaxGreen1());
             phase.setMaxGreen2(utcPhase.getMaxGreen2());
-            phase.setDelayGreen(utcPhase.getDelayGreen());
+            phase.setDelayGreen(utcPhase.getDelayGreen() * 10);
             phase.setDemand(null);
 
             // 添加到phaseInfo数组中
