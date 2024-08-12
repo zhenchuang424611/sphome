@@ -26,6 +26,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectUtcStageSchemeList" parameterType="UtcStageScheme" resultMap="UtcStageSchemeResult">
         <include refid="selectUtcStageSchemeVo"/>
         <where>
+            <if test="stageSchemeId != null"> and STAGESCHEME_ID = #{stageSchemeId}</if>
+            <if test="stageId != null"> and STAGE_ID = #{stageId}</if>
             <if test="stageSn != null "> and STAGE_SN = #{stageSn}</if>
             <if test="stageTime != null "> and STAGE_TIME = #{stageTime}</if>
             <if test="shieldFlag != null "> and SHIELD_FLAG = #{shieldFlag}</if>
