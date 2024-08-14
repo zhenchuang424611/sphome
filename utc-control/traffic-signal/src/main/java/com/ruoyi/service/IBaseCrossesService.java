@@ -57,6 +57,11 @@ public interface IBaseCrossesService
     public BaseCrossesDto selectBaseCrossDtoById(Long crossId);
 
     /**
+     * 根据信号机IP查询路口ID
+     */
+    public BaseCrosses selectCrossIdBySignalIp(String signalIp);
+
+    /**
      * 新增路口信息
      *
      * @param baseCrosses 路口信息

@@ -120,6 +120,17 @@ public class BaseCrossesController extends BaseController
     }
 
     /**
+     * 根据信号机IP查询路口ID
+     */
+    @ApiOperation(value="根据信号机IP查询路口ID")
+    @PreAuthorize("@ss.hasPermi('system:crosses:query')")
+    @GetMapping("/signalIp/{signalIp}")
+    public AjaxResult getCrossIdBySignalIp(@PathVariable("signalIp") String signalIp) {
+        BaseCrosses cross = baseCrossesService.selectCrossIdBySignalIp(signalIp);
+        return success(cross.getId());
+    }
+
+    /**
      * 新增路口信息
      */
     @ApiOperation(value="新增路口信息")

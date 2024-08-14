@@ -124,6 +124,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where CROSS_NAME = #{crossName}
     </select>
 
+    <select id="selectCrossIdBySignalIp" parameterType="String" resultMap="BaseCrossesResult">
+        <include refid="selectBaseCrossesVo" />
+        where etc.SIGNAL_IP = #{signalIp}
+    </select>
+
     <insert id="insertBaseCrosses" parameterType="com.ruoyi.domain.BaseCrosses" useGeneratedKeys="true" keyProperty="id">
         insert into base_crosses
         <trim prefix="(" suffix=")" suffixOverrides=",">

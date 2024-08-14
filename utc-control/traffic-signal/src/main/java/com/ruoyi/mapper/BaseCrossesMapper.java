@@ -44,6 +44,11 @@ public interface BaseCrossesMapper
     public List<BaseCrosses> selectBaseCrossesFormList(BaseCrosses baseCrosses);
 
     /**
+     * 根据信号机IP查找路口id
+     */
+    public BaseCrosses selectCrossIdBySignalIp(String signalIp);
+
+    /**
      * 新增路口信息
      *
      * @param baseCrosses 路口信息

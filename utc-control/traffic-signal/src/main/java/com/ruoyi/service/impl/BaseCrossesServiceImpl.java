@@ -170,6 +170,14 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
     }
 
     /**
+     * 根据信号机IP查询路口ID
+     */
+    @Override
+    public BaseCrosses selectCrossIdBySignalIp(String signalIp){
+        return baseCrossesMapper.selectCrossIdBySignalIp(signalIp);
+    }
+
+    /**
      * 新增路口信息
      *
      * @param baseCrosses 路口信息
