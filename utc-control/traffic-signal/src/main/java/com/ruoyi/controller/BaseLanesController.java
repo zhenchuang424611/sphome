@@ -197,4 +197,16 @@ public class BaseLanesController extends BaseController
         return toAjax(baseLanesService.deleteBaseLanesByIDs(IDs));
     }
 
+    // 此功能已在BaseBranchController中实现
+//    /**
+//     * 根据路口id删除车道
+//     */
+//    @ApiOperation(value = "根据路口id删除车道")
+//    @PreAuthorize("@ss.hasPermi('system:lanes:remove')")
+//    @Log(title = "车道", businessType = BusinessType.DELETE)
+//    @DeleteMapping("/crossId/{crossId}")
+//    public AjaxResult deleteByCrossId(@PathVariable("crossId") String crossId) {
+//        return toAjax(baseLanesService.deleteLanesByCrossId(crossId));
+//    }
+
 }

@@ -43,6 +43,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where ID = #{id}
     </select>
 
+    <select id="getLanesByBranchId" parameterType="Long" resultMap="BaseLanesResult">
+        <include refid="selectBaseLanesVo"/>
+        where BRANCH_ID = #{branchId}
+    </select>
 
     <insert id="insertBaseLanes" parameterType="BaseLanes">
         insert into base_lanes
@@ -99,13 +103,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </foreach>
     </delete>
 
-    <select id="getLanesByBranchId" parameterType="Long" resultMap="BaseLanesResult">
-        <include refid="selectBaseLanesVo"/>
-        where BRANCH_ID = #{branchId}
-    </select>
-
     <delete id="deleteLanesByCrossId" parameterType="String">
         delete from base_lanes
         where CROSS_ID = #{crossId}
     </delete>
+
 </mapper>
