@@ -5,6 +5,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.ruoyi.common.core.domain.TreeSelect;
 import com.ruoyi.common.core.domain.entity.SysArea;
+import com.ruoyi.domain.BaseCrosses;
 import com.ruoyi.domain.EmsInfo;
 import com.ruoyi.domain.EmsTsControlerTypes;
 import com.ruoyi.service.IBaseCrossesService;
@@ -155,6 +156,30 @@ public class EmsTsControlersController extends BaseController
     }
 
     /**
+     * 根据信号机ip获取信号机，再修改信号机状态
+     */
+    @ApiOperation(value="根据信号机ip获取信号机，再修改信号机状态")
+    @PreAuthorize("@ss.hasPermi('system:controlers:edit')")
+    @Log(title = "信号机信息", businessType = BusinessType.UPDATE)
+    @PutMapping("/updateStatusByIp")
+    public AjaxResult updateStatusBySignalIp(@RequestBody EmsTsControlers emsTsControlers) {
+        String ip = emsTsControlers.getSignalIp();
+        if (!ip.matches("^([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\."
+                + "([01]?\\d\\d?|2[0-4]\\d|25[0-5])$")) {
+            // ip地址不符合ipv4格式
+            return AjaxResult.error("IP地址不符合IPv4格式！");
+        }
+        EmsTsControlers controlers = emsTsControlersService.selectEmsTsControlersByIp(ip);
+        if (emsTsControlers.getEmsStatus() == null) {
+            return AjaxResult.error("传入状态值无效！");
+        }
+        controlers.setEmsStatus(emsTsControlers.getEmsStatus());
+        return success(emsTsControlersService.updateEmsTsControlers(controlers));
+    }
+
+    /**
      * 根据id删除信号机信息
      */
     @ApiOperation(value="根据id删除信号机信息")
@@ -163,6 +188,8 @@ public class EmsTsControlersController extends BaseController
     @DeleteMapping
     public AjaxResult deleteById(@RequestBody EmsTsControlers emsTsControlers){
         Long id = emsTsControlers.getId();
+        BaseCrosses cross = baseCrossesService.selectCrossIdBySignalIp(emsTsControlers.getSignalIp());
+        baseCrossesService.deleteTsControlerId(cross);
         return toAjax(emsTsControlersService.deleteEmsTsControlersByID(id));
     }
 

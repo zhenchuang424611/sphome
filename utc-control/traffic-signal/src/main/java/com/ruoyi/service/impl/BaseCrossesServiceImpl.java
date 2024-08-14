@@ -202,6 +202,14 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
     }
 
     /**
+     * 修改路口的信号机ID为空
+     */
+    @Override
+    public int deleteTsControlerId(BaseCrosses baseCrosses) {
+        return baseCrossesMapper.deleteTsControlerId(baseCrosses);
+    }
+
+    /**
      * 批量删除路口信息
      *
      * @param IDs 需要删除的路口信息主键

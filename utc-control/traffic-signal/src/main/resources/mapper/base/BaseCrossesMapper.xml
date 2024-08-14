@@ -182,6 +182,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where bc.ID = #{id}
     </update>
 
+    <update id="deleteTsControlerId" parameterType="com.ruoyi.domain.BaseCrosses">
+        update base_crosses bc
+        <trim prefix="SET" suffixOverrides=",">
+            TS_CONTROLER_ID = null
+        </trim>
+        where bc.ID = #{id}
+    </update>
+
     <delete id="deleteBaseCrossesByID" parameterType="Long">
         delete from base_crosses where ID = #{id}
     </delete>

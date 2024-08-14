@@ -65,6 +65,11 @@ public interface BaseCrossesMapper
     public int updateBaseCrosses(BaseCrosses baseCrosses);
 
     /**
+     * 修改路口的信号机ID为空
+     */
+    public int deleteTsControlerId(BaseCrosses baseCrosses);
+
+    /**
      * 删除路口信息
      *
      * @param ID 路口信息主键
