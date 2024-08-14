@@ -1,6 +1,9 @@
 package com.ruoyi.service.impl;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
+import com.ruoyi.domain.UtcSchedule;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.UtcSchedulPlanMapper;
@@ -70,6 +73,20 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     @Override
     public int insertUtcSchedulPlan(UtcSchedulPlan utcSchedulPlan)
     {
+        if (utcSchedulPlan.getCrossId() == null) {
+            return -1;
+        }
+        // 向utcSchedulePlan中添加scheduleNo属性的值，取值范围1-128
+        List<UtcSchedulPlan> listSchedule = utcSchedulPlanMapper.selectByCrossId(utcSchedulPlan.getCrossId());
+        List<Long> sortedScheduleNos = listSchedule.stream()
+                .sorted((p1, p2) -> Long.compare(p1.getScheduleNo(), p2.getScheduleNo()))
+                .map(UtcSchedulPlan::getScheduleNo)
+                .collect(Collectors.toList());
+        long nextScheduleNo = findMissingSchedulePlanNo(sortedScheduleNos);
+        if (nextScheduleNo == -1L) {
+            return -1;
+        }
+        utcSchedulPlan.setScheduleNo(nextScheduleNo);
         return utcSchedulPlanMapper.insertUtcSchedulPlan(utcSchedulPlan);
     }
 
@@ -112,6 +129,21 @@ public class UtcSchedulPlanServiceImpl implements IUtcSchedulPlanService
     @Override
     public int deleteUtcSchedulPlanByIdAndCrossId(UtcSchedulPlan utcSchedulPlan){
         return utcSchedulPlanMapper.deleteUtcSchedulPlanByIdAndCrossId(utcSchedulPlan);
+    }
+
+    private long findMissingSchedulePlanNo(List<Long> schedulePlanNos) {
+        long expectedSchedulePlanNo = 1L;
+
+        for (long actualSchedulePlanNo : schedulePlanNos) {
+            if (actualSchedulePlanNo != expectedSchedulePlanNo) {
+                return expectedSchedulePlanNo;
+            }
+            expectedSchedulePlanNo++;
+            if (expectedSchedulePlanNo > 128L) {
+                return -1L;
+            }
+        }
+        return Math.min(expectedSchedulePlanNo, 128L);
     }
 
 }

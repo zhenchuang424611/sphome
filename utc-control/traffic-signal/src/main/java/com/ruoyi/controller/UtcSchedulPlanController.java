@@ -93,7 +93,10 @@ public class UtcSchedulPlanController extends BaseController
     public AjaxResult add(@RequestBody UtcSchedulPlan utcSchedulPlan)
     {
         utcSchedulPlan.setCreateBy(getUsername());
-        utcSchedulPlanService.insertUtcSchedulPlan(utcSchedulPlan);
+        int result = utcSchedulPlanService.insertUtcSchedulPlan(utcSchedulPlan);
+        if (result == -1) {
+            return error("调度计划未分配路口，或调度计划数量过多，不允许添加");
+        }
         return toAjax(Math.toIntExact(utcSchedulPlan.getId()));
     }
 

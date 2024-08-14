@@ -31,6 +31,11 @@ public class UtcSchedulPlan extends BaseEntity
     @ApiModelProperty(value="信号机ID取值12位交通管理部门机构代码+5位数字")
     private String crossId;
 
+    /** 调度表序号1-128 */
+    @Excel(name = "调度表序号1-128")
+    @ApiModelProperty(value="调度表序号1-128")
+    private Long scheduleNo;
+
     /** 计划月份 */
     @Excel(name = "计划月份")
     @ApiModelProperty(value="计划月份")
@@ -80,6 +85,14 @@ public class UtcSchedulPlan extends BaseEntity
         this.crossId = crossId;
     }
 
+    public Long getScheduleNo() {
+        return scheduleNo;
+    }
+
+    public void setScheduleNo(Long scheduleNo) {
+        this.scheduleNo = scheduleNo;
+    }
+
     public Long getPlanMonth() {
         return planMonth;
     }
@@ -126,6 +139,7 @@ public class UtcSchedulPlan extends BaseEntity
             .append("ID", getId())
             .append("planId", getPlanId())
             .append("crossId", getCrossId())
+            .append("scheduleNo", getScheduleNo())
             .append("planMonth", getPlanMonth())
             .append("planWeek", getPlanWeek())
             .append("planDay", getPlanDay())
