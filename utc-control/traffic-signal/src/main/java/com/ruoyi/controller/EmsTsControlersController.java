@@ -157,9 +157,9 @@ public class EmsTsControlersController extends BaseController
 
     /**
      * 根据信号机ip获取信号机，再修改信号机状态
+     * 无需登录即可使用该接口，但是怎么记录日志
      */
     @ApiOperation(value="根据信号机ip获取信号机，再修改信号机状态")
-    @PreAuthorize("@ss.hasPermi('system:controlers:edit')")
     @Log(title = "信号机信息", businessType = BusinessType.UPDATE)
     @PutMapping("/updateStatusByIp")
     public AjaxResult updateStatusBySignalIp(@RequestBody EmsTsControlers emsTsControlers) {
