@@ -375,7 +375,7 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
         for (UtcSchedulPlan utcSchedule : listSchedule) {
             DispatchListDto dispatch = new DispatchListDto();
 //            dispatch.setDispatchId(utcSchedule.getId()); // 不确定对不对
-            UtcSchedule schedule = utcScheduleMapper.selectUtcScheduleByScheduleId(utcSchedule.getId());
+//            UtcSchedule schedule = utcScheduleMapper.selectUtcScheduleByScheduleId(utcSchedule.getId());
             dispatch.setDispatchId(utcSchedule.getScheduleNo());
             // crossNo取值范围1-8，表示一台信号机控制的路口数量，默认为1
             dispatch.setCrossNo(1L);
