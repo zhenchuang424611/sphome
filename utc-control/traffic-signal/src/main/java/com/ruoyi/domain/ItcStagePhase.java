@@ -24,6 +24,9 @@ public class ItcStagePhase extends BaseEntity
     /** 相位ID */
     private Long phaseId;
 
+    /** 相位名称 */
+    private String phaseName;
+
     /** 相位顺序 */
     @Excel(name = "相位顺序")
     @ApiModelProperty(value="相位顺序")
@@ -61,6 +64,15 @@ public class ItcStagePhase extends BaseEntity
     {
         return phaseId;
     }
+
+    public String getPhaseName() {
+        return phaseName;
+    }
+
+    public void setPhaseName(String phaseName) {
+        this.phaseName = phaseName;
+    }
+
     public void setPhaseOrder(Long phaseOrder)
     {
         this.phaseOrder = phaseOrder;
@@ -102,6 +114,7 @@ public class ItcStagePhase extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("stageId", getStageId())
             .append("phaseId", getPhaseId())
+            .append("phaseName",getPhaseName())
             .append("phaseOrder", getPhaseOrder())
             .append("deferSyTime", getDeferSyTime())
             .append("earlyEndTime", getEarlyEndTime())

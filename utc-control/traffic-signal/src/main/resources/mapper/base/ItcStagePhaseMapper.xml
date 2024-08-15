@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="ItcStagePhase" id="ItcStagePhaseResult">
         <result property="stageId"    column="STAGE_ID"    />
         <result property="phaseId"    column="PHASE_ID"    />
+        <result property="phaseName" column="PHASE_NAME"    />
         <result property="phaseOrder"    column="PHASE_ORDER"    />
         <result property="deferSyTime"    column="DEFER_SY_TIME"    />
         <result property="earlyEndTime"    column="EARLY_END_TIME"    />
@@ -18,13 +19,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectItcStagePhaseVo">
-        select STAGE_ID, PHASE_ID, PHASE_ORDER, DEFER_SY_TIME, EARLY_END_TIME , CHANNELIZATION,
+        select STAGE_ID, PHASE_ID, PHASE_NAME, PHASE_ORDER, DEFER_SY_TIME, EARLY_END_TIME , CHANNELIZATION,
                CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from itc_stage_phase
     </sql>
 
     <select id="selectItcStagePhaseList" parameterType="ItcStagePhase" resultMap="ItcStagePhaseResult">
         <include refid="selectItcStagePhaseVo"/>
         <where>
+            <if test="phaseName != null"> and PHASE_NAME = #{phaseName}</if>
             <if test="phaseOrder != null "> and PHASE_ORDER = #{phaseOrder}</if>
             <if test="deferSyTime != null "> and DEFER_SY_TIME = #{deferSyTime}</if>
             <if test="earlyEndTime != null "> and EARLY_END_TIME = #{earlyEndTime}</if>
@@ -56,6 +58,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <insert id="insertItcStagePhase" parameterType="ItcStagePhase">
         insert into itc_stage_phase
         <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="phaseName != null">PHASE_NAME,</if>
             <if test="stageId != null">STAGE_ID,</if>
             <if test="phaseId != null">PHASE_ID,</if>
             <if test="phaseOrder != null">PHASE_ORDER,</if>
@@ -66,6 +69,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             CREATE_TIME
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="phaseName != null">#{phaseName},</if>
             <if test="stageId != null">#{stageId},</if>
             <if test="phaseId != null">#{phaseId},</if>
             <if test="phaseOrder != null">#{phaseOrder},</if>
@@ -80,6 +84,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateItcStagePhase" parameterType="ItcStagePhase">
         update itc_stage_phase
         <trim prefix="SET" suffixOverrides=",">
+            <if test="phaseName != null">PHASE_NAME = #{phaseName},</if>
             <if test="phaseOrder != null">PHASE_ORDER = #{phaseOrder},</if>
             <if test="deferSyTime != null">DEFER_SY_TIME = #{deferSyTime},</if>
             <if test="earlyEndTime != null">EARLY_END_TIME = #{earlyEndTime},</if>
