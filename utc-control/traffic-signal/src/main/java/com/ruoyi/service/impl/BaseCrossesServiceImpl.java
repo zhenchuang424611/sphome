@@ -162,7 +162,10 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
                     branchDto.getListUtcLampgroups().add(utcLampGroup);
                 }
             }
-            branchDto.setListBaseLanes(baseLanesMapper.getLanesByBranchId(branch.getID()));
+            // 反转车道的顺序
+            List<BaseLanes> listLane = baseLanesMapper.getLanesByBranchId(branch.getID());
+            Collections.reverse(listLane);
+            branchDto.setListBaseLanes(listLane);
             crossDto.getListBaseBranchDto().add(branchDto);
         }
 
