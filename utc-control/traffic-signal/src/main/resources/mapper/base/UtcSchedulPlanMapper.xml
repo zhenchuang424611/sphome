@@ -9,6 +9,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="planId"    column="PLAN_ID"    />
         <result property="crossId"    column="CROSS_ID"    />
         <result property="scheduleNo"   column="SCHEDULE_NO"    />
+        <result property="scheduleName"     column="SCHEDULE_NAME" />
         <result property="planMonth"    column="PLAN_MONTH"    />
         <result property="planWeek"    column="PLAN_WEEK"    />
         <result property="planDay"    column="PLAN_DAY"    />
@@ -21,7 +22,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectUtcSchedulPlanVo">
-        select ID, PLAN_ID, CROSS_ID, SCHEDULE_NO, PLAN_MONTH, PLAN_WEEK, PLAN_DAY, TIME_TYPE,
+        select ID, PLAN_ID, CROSS_ID, SCHEDULE_NO, SCHEDULE_NAME, PLAN_MONTH, PLAN_WEEK, PLAN_DAY, TIME_TYPE,
                PRIORITY, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_schedul_plan
     </sql>
 
@@ -31,6 +32,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="planId != null  and planId != ''"> and PLAN_ID like concat('%', #{planId}, '%')</if>
             <if test="crossId != null "> and CROSS_ID = #{crossId}</if>
             <if test="scheduleNo != null"> and SCHEDULE_NO = #{scheduleNo}</if>
+            <if test="scheduleName != null"> and SCHEDULE_NAME = #{scheduleName}</if>
             <if test="planMonth != null "> and PLAN_MONTH = #{planMonth}</if>
             <if test="planWeek != null "> and PLAN_WEEK = #{planWeek}</if>
             <if test="planDay != null "> and PLAN_DAY = #{planDay}</if>
@@ -61,6 +63,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="planId != null">PLAN_ID,</if>
             <if test="crossId != null">CROSS_ID,</if>
             <if test="scheduleNo != null">SCHEDULE_NO,</if>
+            <if test="scheduleName != null">SCHEDULE_NAME,</if>
             <if test="planMonth != null">PLAN_MONTH,</if>
             <if test="planWeek != null">PLAN_WEEK,</if>
             <if test="planDay != null">PLAN_DAY,</if>
@@ -74,6 +77,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="planId != null">#{planId},</if>
             <if test="crossId != null">#{crossId},</if>
             <if test="scheduleNo != null">#{scheduleNo},</if>
+            <if test="scheduleName != null">#{scheduleName},</if>
             <if test="planMonth != null">#{planMonth},</if>
             <if test="planWeek != null">#{planWeek},</if>
             <if test="planDay != null">#{planDay},</if>
@@ -90,6 +94,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="planId != null">PLAN_ID = #{planId},</if>
             <if test="crossId != null">CROSS_ID = #{crossId},</if>
             <if test="scheduleNo != null">SCHEDULE_NO = #{scheduleNo},</if>
+            <if test="scheduleName != null">SCHEDULE_NAME = #{scheduleName},</if>
             <if test="planMonth != null">PLAN_MONTH = #{planMonth},</if>
             <if test="planWeek != null">PLAN_WEEK = #{planWeek},</if>
             <if test="planDay != null">PLAN_DAY = #{planDay},</if>

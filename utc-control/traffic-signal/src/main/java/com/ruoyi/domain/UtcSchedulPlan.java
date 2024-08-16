@@ -36,6 +36,11 @@ public class UtcSchedulPlan extends BaseEntity
     @ApiModelProperty(value="调度表序号1-128")
     private Long scheduleNo;
 
+    /** 调度表名称 */
+    @Excel(name = "调度表名称")
+    @ApiModelProperty(value="调度表名称")
+    private String scheduleName;
+
     /** 计划月份 */
     @Excel(name = "计划月份")
     @ApiModelProperty(value="计划月份")
@@ -93,6 +98,14 @@ public class UtcSchedulPlan extends BaseEntity
         this.scheduleNo = scheduleNo;
     }
 
+    public String getScheduleName() {
+        return scheduleName;
+    }
+
+    public void setScheduleName(String scheduleName) {
+        this.scheduleName = scheduleName;
+    }
+
     public Long getPlanMonth() {
         return planMonth;
     }
@@ -140,6 +153,7 @@ public class UtcSchedulPlan extends BaseEntity
             .append("planId", getPlanId())
             .append("crossId", getCrossId())
             .append("scheduleNo", getScheduleNo())
+            .append("scheduleName", getScheduleName())
             .append("planMonth", getPlanMonth())
             .append("planWeek", getPlanWeek())
             .append("planDay", getPlanDay())
