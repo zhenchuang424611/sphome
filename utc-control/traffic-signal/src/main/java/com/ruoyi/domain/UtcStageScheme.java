@@ -24,6 +24,9 @@ public class UtcStageScheme extends BaseEntity
     /** 阶段ID */
     private Long stageId;
 
+    /** 阶段名称 */
+    private String stageName;
+
     /** 阶段链中相对序号 */
     @Excel(name = "阶段链中相对序号")
     @ApiModelProperty(value="阶段链中相对序号")
@@ -66,6 +69,15 @@ public class UtcStageScheme extends BaseEntity
     {
         return stageId;
     }
+
+    public String getStageName() {
+        return stageName;
+    }
+
+    public void setStageName(String stageName) {
+        this.stageName = stageName;
+    }
+
     public void setStageSn(Integer stageSn)
     {
         this.stageSn = stageSn;
@@ -116,6 +128,7 @@ public class UtcStageScheme extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("stageSchemeId", getStageSchemeId())
             .append("stageId", getStageId())
+            .append("stageName", getStageName())
             .append("stageSn", getStageSn())
             .append("stageTime", getStageTime())
             .append("shieldFlag", getShieldFlag())

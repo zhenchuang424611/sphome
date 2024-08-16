@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="com.ruoyi.domain.UtcStageScheme" id="UtcStageSchemeResult">
         <result property="stageSchemeId"    column="STAGESCHEME_ID"    />
         <result property="stageId"    column="STAGE_ID"    />
+        <result property="stageName"   column="STAGE_NAME"  />
         <result property="stageSn"    column="STAGE_SN"    />
         <result property="stageTime"    column="STAGE_TIME"    />
         <result property="shieldFlag"    column="SHIELD_FLAG"    />
@@ -19,7 +20,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectUtcStageSchemeVo">
-        select STAGESCHEME_ID, STAGE_ID, STAGE_SN, STAGE_TIME, SHIELD_FLAG, FORBID_FLAG, CHANNELIZATION,
+        select STAGESCHEME_ID, STAGE_ID, STAGE_NAME, STAGE_SN, STAGE_TIME,
+               SHIELD_FLAG, FORBID_FLAG, CHANNELIZATION,
                CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_stage_scheme
     </sql>
 
@@ -28,6 +30,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <where>
             <if test="stageSchemeId != null"> and STAGESCHEME_ID = #{stageSchemeId}</if>
             <if test="stageId != null"> and STAGE_ID = #{stageId}</if>
+            <if test="stageName != null"> and STAGE_NAME = #{stageName}</if>
             <if test="stageSn != null "> and STAGE_SN = #{stageSn}</if>
             <if test="stageTime != null "> and STAGE_TIME = #{stageTime}</if>
             <if test="shieldFlag != null "> and SHIELD_FLAG = #{shieldFlag}</if>
@@ -64,6 +67,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="stageSchemeId != null">STAGESCHEME_ID,</if>
             <if test="stageId != null">STAGE_ID,</if>
+            <if test="stageName != null">STAGE_NAME,</if>
             <if test="stageSn != null">STAGE_SN,</if>
             <if test="stageTime != null">STAGE_TIME,</if>
             <if test="shieldFlag != null">SHIELD_FLAG,</if>
@@ -75,6 +79,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="stageSchemeId != null">#{stageSchemeId},</if>
             <if test="stageId != null">#{stageId},</if>
+            <if test="stageName != null">#{stageName},</if>
             <if test="stageSn != null">#{stageSn},</if>
             <if test="stageTime != null">#{stageTime},</if>
             <if test="shieldFlag != null">#{shieldFlag},</if>
@@ -88,6 +93,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateUtcStageScheme" parameterType="UtcStageScheme">
         update utc_stage_scheme
         <trim prefix="SET" suffixOverrides=",">
+            <if test="stageName != null">STAGE_NAME = #{stageName},</if>
             <if test="stageSn != null">STAGE_SN = #{stageSn},</if>
             <if test="stageTime != null">STAGE_TIME = #{stageTime},</if>
             <if test="shieldFlag != null">SHIELD_FLAG = #{shieldFlag},</if>
