@@ -26,6 +26,11 @@ public class UtcScheme extends BaseEntity
     @ApiModelProperty(value="路口ID全局唯一  12+5")
     private String crossId;
 
+    /** 方案名称 */
+    @Excel(name = "方案名称")
+    @ApiModelProperty(value="方案名称")
+    private String schemeName;
+
     /** 方案序号 */
     @Excel(name = "方案序号")
     @ApiModelProperty(value="方案序号")
@@ -69,6 +74,13 @@ public class UtcScheme extends BaseEntity
         return crossId;
     }
 
+    public String getSchemeName() {
+        return schemeName;
+    }
+
+    public void setSchemeName(String schemeName) {
+        this.schemeName = schemeName;
+    }
 
     public Long getSchemeNo() {
         return schemeNo;
@@ -119,6 +131,7 @@ public class UtcScheme extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getId())
             .append("crossId", getCrossId())
+            .append("schemeName", getSchemeName())
             .append("schemeNo", getSchemeNo())
             .append("cycleLen", getCycleLen())
             .append("coordPhaseNo", getCoordPhaseNo())

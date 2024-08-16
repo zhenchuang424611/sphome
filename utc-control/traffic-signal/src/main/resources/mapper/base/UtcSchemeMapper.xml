@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="com.ruoyi.domain.UtcScheme" id="UtcSchemeResult">
         <result property="id"    column="ID"    />
         <result property="crossId"    column="CROSS_ID"    />
+        <result property="schemeName"   column="SCHEME_NAME"    />
         <result property="schemeNo"    column="SCHEME_NO"    />
         <result property="cycleLen"    column="CYCLE_LEN"    />
         <result property="coordPhaseNo"    column="COORD_PHASE_NO"    />
@@ -18,13 +19,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectUtcSchemeVo">
-        select ID, CROSS_ID, SCHEME_NO, CYCLE_LEN, COORD_PHASE_NO, OFF_SET,
+        select ID, CROSS_ID, SCHEME_NAME, SCHEME_NO, CYCLE_LEN, COORD_PHASE_NO, OFF_SET,
                CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_scheme
     </sql>
 
     <select id="selectUtcSchemeList" parameterType="UtcScheme" resultMap="UtcSchemeResult">
         <include refid="selectUtcSchemeVo"/>
         <where>
+            <if test="schemeName != null"> and SCHEME_NAME = #{schemeName}</if>
             <if test="crossId != null  and crossId != ''"> and CROSS_ID = #{crossId}</if>
             <if test="schemeNo != null "> and SCHEME_NO = #{schemeNo}</if>
             <if test="cycleLen != null "> and CYCLE_LEN = #{cycleLen}</if>
@@ -48,6 +50,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">ID,</if>
             <if test="crossId != null and crossId != ''">CROSS_ID,</if>
+            <if test="schemeName != null">SCHEME_NAME,</if>
             <if test="schemeNo != null">SCHEME_NO,</if>
             <if test="cycleLen != null">CYCLE_LEN,</if>
             <if test="coordPhaseNo != null">COORD_PHASE_NO,</if>
@@ -58,6 +61,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="crossId != null and crossId != ''">#{crossId},</if>
+            <if test="schemeName != null">#{schemeName},</if>
             <if test="schemeNo != null">#{schemeNo},</if>
             <if test="cycleLen != null">#{cycleLen},</if>
             <if test="coordPhaseNo != null">#{coordPhaseNo},</if>
@@ -71,6 +75,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update utc_scheme
         <trim prefix="SET" suffixOverrides=",">
             <if test="crossId != null and crossId != ''">CROSS_ID = #{crossId},</if>
+            <if test="schemeName != null">SCHEME_NAME = #{schemeName},</if>
             <if test="schemeNo != null">SCHEME_NO = #{schemeNo},</if>
             <if test="cycleLen != null">CYCLE_LEN = #{cycleLen},</if>
             <if test="coordPhaseNo != null">COORD_PHASE_NO = #{coordPhaseNo},</if>
