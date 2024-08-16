@@ -270,8 +270,8 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
             PlanListDto plan = new PlanListDto();
             // 方案序号
             plan.setPlanId(utcScheme.getSchemeNo());
-            // 路口序号
-            plan.setCrossNo(crossId);
+            // 管理的路口数量
+            plan.setCrossNo(1L);
             // 方案周期
             plan.setCycleLen(utcScheme.getCycleLen());
             // 方案协调序号
