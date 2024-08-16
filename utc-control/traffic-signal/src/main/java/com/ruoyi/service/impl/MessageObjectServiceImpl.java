@@ -292,7 +292,10 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
                 UtcStage stage = utcStageMapper.selectUtcStageByID(listStageScheme.get(i).getStageId());
                 plan.getPhaseGroup()[i] = stage.getStageNo();
                 // 方案相位阶段链时间
-                plan.getGroupTime()[i] = Long.valueOf(listStageScheme.get(i).getStageTime());
+                Long stageTime = Long.valueOf(listStageScheme.get(i).getStageTime());
+                Long low8Bits = stageTime & 0xFF;
+                Long mid9To16Bits = (stageTime >> 8) & 0xFF;
+                plan.getGroupTime()[i] = (low8Bits << 8) + mid9To16Bits;
             }
 
             planList.add(plan);
