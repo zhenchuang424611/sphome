@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.GreenwaveDetailMapper">
+
+    <resultMap type="GreenwaveDetail" id="GreenwaveDetailResult">
+        <result property="greenwaveId"    column="GREENWAVE_ID"    />
+        <result property="crossId"    column="CROSS_ID"    />
+        <result property="crossSn"    column="CROSS_SN"    />
+        <result property="corTime"    column="COR_TIME"    />
+    </resultMap>
+
+    <sql id="selectGreenwaveDetailVo">
+        select GREENWAVE_ID, CROSS_ID, CROSS_SN, COR_TIME from greenwave_detail
+    </sql>
+
+    <select id="selectGreenwaveDetailList" parameterType="GreenwaveDetail" resultMap="GreenwaveDetailResult">
+        <include refid="selectGreenwaveDetailVo"/>
+        <where>
+            <if test="greenwaveId != null "> and GREENWAVE_ID = #{greenwaveId}</if>
+            <if test="crossId != null "> and CROSS_ID = #{crossId}</if>
+            <if test="crossSn != null "> and CROSS_SN = #{crossSn}</if>
+            <if test="corTime != null "> and COR_TIME = #{corTime}</if>
+        </where>
+    </select>
+
+    <select id="selectGreenwaveDetailByGreenwaveId" parameterType="Long" resultMap="GreenwaveDetailResult">
+        <include refid="selectGreenwaveDetailVo"/>
+        where GREENWAVE_ID = #{greenwaveId}
+    </select>
+
+    <insert id="insertGreenwaveDetail" parameterType="GreenwaveDetail">
+        insert into greenwave_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="greenwaveId != null">GREENWAVE_ID,</if>
+            <if test="crossId != null">CROSS_ID,</if>
+            <if test="crossSn != null">CROSS_SN,</if>
+            <if test="corTime != null">COR_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="greenwaveId != null">#{greenwaveId},</if>
+            <if test="crossId != null">#{crossId},</if>
+            <if test="crossSn != null">#{crossSn},</if>
+            <if test="corTime != null">#{corTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateGreenwaveDetail" parameterType="GreenwaveDetail">
+        update greenwave_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="crossId != null">CROSS_ID = #{crossId},</if>
+            <if test="crossSn != null">CROSS_SN = #{crossSn},</if>
+            <if test="corTime != null">COR_TIME = #{corTime},</if>
+        </trim>
+        where GREENWAVE_ID = #{greenwaveId}
+    </update>
+
+    <delete id="deleteGreenwaveDetailByGreenwaveId" parameterType="Long">
+        delete from greenwave_detail where GREENWAVE_ID = #{greenwaveId}
+    </delete>
+
+    <delete id="deleteGreenwaveDetailByGreenwaveIds" parameterType="String">
+        delete from greenwave_detail where GREENWAVE_ID in
+        <foreach item="greenwaveId" collection="array" open="(" separator="," close=")">
+            #{greenwaveId}
+        </foreach>
+    </delete>
+</mapper>
