@@ -31,7 +31,7 @@ import io.swagger.annotations.ApiOperation;
  */
 @Api("【请填写功能名称】")
 @RestController
-@RequestMapping("/system/detail")
+@RequestMapping("/system/greenDetail")
 public class GreenwaveDetailController extends BaseController
 {
     @Autowired

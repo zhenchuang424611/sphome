@@ -31,7 +31,7 @@ import io.swagger.annotations.ApiOperation;
  */
 @Api("绿波线路")
 @RestController
-@RequestMapping("/system/info")
+@RequestMapping("/system/greenInfo")
 public class GreenwaveInfoController extends BaseController
 {
     @Autowired
