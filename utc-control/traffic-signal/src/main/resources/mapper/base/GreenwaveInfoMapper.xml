@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.GreenwaveInfoMapper">
+
+    <resultMap type="GreenwaveInfo" id="GreenwaveInfoResult">
+        <result property="ID"    column="ID"    />
+        <result property="keyCrossId"    column="KEY_CROSS_ID"    />
+        <result property="throughSpeed"    column="THROUGH_SPEED"    />
+    </resultMap>
+
+    <sql id="selectGreenwaveInfoVo">
+        select ID, KEY_CROSS_ID, THROUGH_SPEED from greenwave_info
+    </sql>
+
+    <select id="selectGreenwaveInfoList" parameterType="GreenwaveInfo" resultMap="GreenwaveInfoResult">
+        <include refid="selectGreenwaveInfoVo"/>
+        <where>
+            <if test="keyCrossId != null  and keyCrossId != ''"> and KEY_CROSS_ID = #{keyCrossId}</if>
+            <if test="throughSpeed != null "> and THROUGH_SPEED = #{throughSpeed}</if>
+        </where>
+    </select>
+
+    <select id="selectGreenwaveInfoByID" parameterType="Long" resultMap="GreenwaveInfoResult">
+        <include refid="selectGreenwaveInfoVo"/>
+        where ID = #{ID}
+    </select>
+
+    <insert id="insertGreenwaveInfo" parameterType="GreenwaveInfo" useGeneratedKeys="true" keyProperty="ID">
+        insert into greenwave_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="keyCrossId != null">KEY_CROSS_ID,</if>
+            <if test="throughSpeed != null">THROUGH_SPEED,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="keyCrossId != null">#{keyCrossId},</if>
+            <if test="throughSpeed != null">#{throughSpeed},</if>
+         </trim>
+    </insert>
+
+    <update id="updateGreenwaveInfo" parameterType="GreenwaveInfo">
+        update greenwave_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="keyCrossId != null">KEY_CROSS_ID = #{keyCrossId},</if>
+            <if test="throughSpeed != null">THROUGH_SPEED = #{throughSpeed},</if>
+        </trim>
+        where ID = #{ID}
+    </update>
+
+    <delete id="deleteGreenwaveInfoByID" parameterType="Long">
+        delete from greenwave_info where ID = #{ID}
+    </delete>
+
+    <delete id="deleteGreenwaveInfoByIDs" parameterType="String">
+        delete from greenwave_info where ID in
+        <foreach item="ID" collection="array" open="(" separator="," close=")">
+            #{ID}
+        </foreach>
+    </delete>
+</mapper>
