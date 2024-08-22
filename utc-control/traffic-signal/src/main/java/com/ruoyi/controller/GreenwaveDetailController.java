@@ -41,7 +41,7 @@ public class GreenwaveDetailController extends BaseController
      * 查询【请填写功能名称】列表
      */
     @ApiOperation(value="查询【请填写功能名称】列表")
-    @PreAuthorize("@ss.hasPermi('system:detail:list')")
+    @PreAuthorize("@ss.hasPermi('system:greendetail:list')")
     @GetMapping("/list")
     public TableDataInfo list(GreenwaveDetail greenwaveDetail)
     {
@@ -53,7 +53,7 @@ public class GreenwaveDetailController extends BaseController
     /**
      * 导出【请填写功能名称】列表
      */
-    @PreAuthorize("@ss.hasPermi('system:detail:export')")
+    @PreAuthorize("@ss.hasPermi('system:greendetail:export')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, GreenwaveDetail greenwaveDetail)
@@ -67,7 +67,7 @@ public class GreenwaveDetailController extends BaseController
      * 获取【请填写功能名称】详细信息
      */
     @ApiOperation(value="获取【请填写功能名称】详细信息")
-    @PreAuthorize("@ss.hasPermi('system:detail:query')")
+    @PreAuthorize("@ss.hasPermi('system:greendetail:query')")
     @GetMapping(value = "/{greenwaveId}")
     public AjaxResult getInfo(@PathVariable("greenwaveId") Long greenwaveId)
     {
@@ -78,7 +78,7 @@ public class GreenwaveDetailController extends BaseController
      * 新增【请填写功能名称】
      */
     @ApiOperation(value="新增【请填写功能名称】")
-    @PreAuthorize("@ss.hasPermi('system:detail:add')")
+    @PreAuthorize("@ss.hasPermi('system:greendetail:add')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody GreenwaveDetail greenwaveDetail)
@@ -90,7 +90,7 @@ public class GreenwaveDetailController extends BaseController
      * 修改【请填写功能名称】
      */
     @ApiOperation(value="修改【请填写功能名称】")
-    @PreAuthorize("@ss.hasPermi('system:detail:edit')")
+    @PreAuthorize("@ss.hasPermi('system:greendetail:edit')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody GreenwaveDetail greenwaveDetail)
@@ -99,10 +99,21 @@ public class GreenwaveDetailController extends BaseController
     }
 
     /**
+     * 删除绿波详细信息
+     */
+    @ApiOperation(value="删除绿波详细信息")
+    @PreAuthorize("@ss.hasPermi('system:greendetail:remove')")
+    @Log(title = "绿波详细信息", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult remove(@RequestBody GreenwaveDetail greenwaveDetail){
+        return toAjax(greenwaveDetailService.deleteGreenwaveDetailByGreenwaveId(greenwaveDetail.getGreenwaveId()));
+    }
+
+    /**
      * 删除【请填写功能名称】
      */
     @ApiOperation(value="删除【请填写功能名称】")
-    @PreAuthorize("@ss.hasPermi('system:detail:remove')")
+    @PreAuthorize("@ss.hasPermi('system:greendetail:remove')")
     @Log(title = "【请填写功能名称】", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{greenwaveIds}")
     public AjaxResult remove(@PathVariable Long[] greenwaveIds)

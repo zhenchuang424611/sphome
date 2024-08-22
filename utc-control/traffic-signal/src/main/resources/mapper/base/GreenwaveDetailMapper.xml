@@ -50,15 +50,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateGreenwaveDetail" parameterType="GreenwaveDetail">
         update greenwave_detail
         <trim prefix="SET" suffixOverrides=",">
-            <if test="crossId != null">CROSS_ID = #{crossId},</if>
             <if test="crossSn != null">CROSS_SN = #{crossSn},</if>
             <if test="corTime != null">COR_TIME = #{corTime},</if>
         </trim>
         where GREENWAVE_ID = #{greenwaveId}
+        and CROSS_ID = #{crossId}
     </update>
 
     <delete id="deleteGreenwaveDetailByGreenwaveId" parameterType="Long">
         delete from greenwave_detail where GREENWAVE_ID = #{greenwaveId}
+        and CROSS_ID = #{crossId}
     </delete>
 
     <delete id="deleteGreenwaveDetailByGreenwaveIds" parameterType="String">

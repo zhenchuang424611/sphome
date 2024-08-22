@@ -41,7 +41,7 @@ public class GreenwaveInfoController extends BaseController
      * 查询绿波线路列表
      */
     @ApiOperation(value="查询绿波线路列表")
-    @PreAuthorize("@ss.hasPermi('system:info:list')")
+    @PreAuthorize("@ss.hasPermi('system:greeninfo:list')")
     @GetMapping("/list")
     public TableDataInfo list(GreenwaveInfo greenwaveInfo)
     {
@@ -53,7 +53,7 @@ public class GreenwaveInfoController extends BaseController
     /**
      * 导出绿波线路列表
      */
-    @PreAuthorize("@ss.hasPermi('system:info:export')")
+    @PreAuthorize("@ss.hasPermi('system:greeninfo:export')")
     @Log(title = "绿波线路", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, GreenwaveInfo greenwaveInfo)
@@ -67,7 +67,7 @@ public class GreenwaveInfoController extends BaseController
      * 获取绿波线路详细信息
      */
     @ApiOperation(value="获取绿波线路详细信息")
-    @PreAuthorize("@ss.hasPermi('system:info:query')")
+    @PreAuthorize("@ss.hasPermi('system:greeninfo:query')")
     @GetMapping(value = "/{ID}")
     public AjaxResult getInfo(@PathVariable("ID") Long ID)
     {
@@ -78,7 +78,7 @@ public class GreenwaveInfoController extends BaseController
      * 获取绿波所有信息
      */
     @ApiOperation(value="获取绿波所有信息")
-    @PreAuthorize("@ss.hasPermi('system:info:query')")
+    @PreAuthorize("@ss.hasPermi('system:greeninfo:query')")
     @GetMapping("/getAll")
     public AjaxResult getAllGreenWaveInfo() {
         List<GreenwaveInfo> list = greenwaveInfoService.selectAllGreenWave(new GreenwaveInfo());
@@ -89,7 +89,7 @@ public class GreenwaveInfoController extends BaseController
      * 新增绿波线路
      */
     @ApiOperation(value="新增绿波线路")
-    @PreAuthorize("@ss.hasPermi('system:info:add')")
+    @PreAuthorize("@ss.hasPermi('system:greeninfo:add')")
     @Log(title = "绿波线路", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody GreenwaveInfo greenwaveInfo)
@@ -102,7 +102,7 @@ public class GreenwaveInfoController extends BaseController
      * 修改绿波线路
      */
     @ApiOperation(value="修改绿波线路")
-    @PreAuthorize("@ss.hasPermi('system:info:edit')")
+    @PreAuthorize("@ss.hasPermi('system:greeninfo:edit')")
     @Log(title = "绿波线路", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody GreenwaveInfo greenwaveInfo)
@@ -114,7 +114,18 @@ public class GreenwaveInfoController extends BaseController
      * 删除绿波线路
      */
     @ApiOperation(value="删除绿波线路")
-    @PreAuthorize("@ss.hasPermi('system:info:remove')")
+    @PreAuthorize("@ss.hasPermi('system:greeninfo:remove')")
+    @Log(title = "绿波线路", businessType = BusinessType.DELETE)
+    @DeleteMapping
+    public AjaxResult remove(@RequestBody GreenwaveInfo greenwaveInfo){
+        return toAjax(greenwaveInfoService.deleteGreenwaveInfoByID(greenwaveInfo.getID()));
+    }
+
+    /**
+     * 删除绿波线路
+     */
+    @ApiOperation(value="删除绿波线路")
+    @PreAuthorize("@ss.hasPermi('system:greeninfo:remove')")
     @Log(title = "绿波线路", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{IDs}")
     public AjaxResult remove(@PathVariable Long[] IDs)
