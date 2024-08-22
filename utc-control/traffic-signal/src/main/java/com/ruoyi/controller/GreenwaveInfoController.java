@@ -82,9 +82,6 @@ public class GreenwaveInfoController extends BaseController
     @GetMapping("/getAll")
     public AjaxResult getAllGreenWaveInfo() {
         List<GreenwaveInfo> list = greenwaveInfoService.selectAllGreenWave(new GreenwaveInfo());
-        if (list == null){
-            return error("无绿波数据，请添加绿波数据后再重新使用");
-        }
         return success(list);
     }
 
