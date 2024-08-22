@@ -8,10 +8,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="ID"    column="ID"    />
         <result property="keyCrossId"    column="KEY_CROSS_ID"    />
         <result property="throughSpeed"    column="THROUGH_SPEED"    />
+        <result property="greenwaveName"    column="GREENWAVE_NAME" />
     </resultMap>
 
     <sql id="selectGreenwaveInfoVo">
-        select ID, KEY_CROSS_ID, THROUGH_SPEED from greenwave_info
+        select ID, KEY_CROSS_ID, THROUGH_SPEED, GREENWAVE_NAME from greenwave_info
     </sql>
 
     <select id="selectGreenwaveInfoList" parameterType="GreenwaveInfo" resultMap="GreenwaveInfoResult">
@@ -19,6 +20,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <where>
             <if test="keyCrossId != null  and keyCrossId != ''"> and KEY_CROSS_ID = #{keyCrossId}</if>
             <if test="throughSpeed != null "> and THROUGH_SPEED = #{throughSpeed}</if>
+            <if test="greenwaveName != null"> and GREENWAVE_NAME = #{greenwaveName}</if>
         </where>
     </select>
 
@@ -32,10 +34,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="keyCrossId != null">KEY_CROSS_ID,</if>
             <if test="throughSpeed != null">THROUGH_SPEED,</if>
+            <if test="greenwaveName != null">GREENWAVE_NAME,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="keyCrossId != null">#{keyCrossId},</if>
             <if test="throughSpeed != null">#{throughSpeed},</if>
+            <if test="greenwaveName != null">#{greenwaveName},</if>
          </trim>
     </insert>
 
@@ -44,6 +48,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="SET" suffixOverrides=",">
             <if test="keyCrossId != null">KEY_CROSS_ID = #{keyCrossId},</if>
             <if test="throughSpeed != null">THROUGH_SPEED = #{throughSpeed},</if>
+            <if test="greenwaveName != null">GREENWAVE_NAME = #{greenwaveName},</if>
         </trim>
         where ID = #{ID}
     </update>

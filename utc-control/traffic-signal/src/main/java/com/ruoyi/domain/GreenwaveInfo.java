@@ -33,6 +33,11 @@ public class GreenwaveInfo extends BaseEntity
     @ApiModelProperty(value="绿波通行速度")
     private Long throughSpeed;
 
+    /** 绿波名称 */
+    @Excel(name = "绿波名称")
+    @ApiModelProperty(value="绿波名称")
+    private String greenwaveName;
+
     @ApiModelProperty(value="绿波详细信息")
     private List<GreenwaveDetail> listDetail;
     public void setID(Long ID)
@@ -63,6 +68,14 @@ public class GreenwaveInfo extends BaseEntity
         return throughSpeed;
     }
 
+    public String getGreenwaveName() {
+        return greenwaveName;
+    }
+
+    public void setGreenwaveName(String greenwaveName) {
+        this.greenwaveName = greenwaveName;
+    }
+
     public List<GreenwaveDetail> getListDetail() {
         return listDetail;
     }
@@ -77,6 +90,7 @@ public class GreenwaveInfo extends BaseEntity
             .append("ID", getID())
             .append("keyCrossId", getKeyCrossId())
             .append("throughSpeed", getThroughSpeed())
+            .append("greenwaveName", getGreenwaveName())
             .append("listDetail", getListDetail())
             .toString();
     }
