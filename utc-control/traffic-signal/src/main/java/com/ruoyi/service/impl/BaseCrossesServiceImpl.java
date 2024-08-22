@@ -172,6 +172,7 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
         return crossDto;
     }
 
+
     /**
      * 根据信号机IP查询路口ID
      */

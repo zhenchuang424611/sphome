@@ -17,7 +17,7 @@ public interface IGreenwaveDetailService
      * @param greenwaveId 【请填写功能名称】主键
      * @return 【请填写功能名称】
      */
-    public GreenwaveDetail selectGreenwaveDetailByGreenwaveId(Long greenwaveId);
+    public List<GreenwaveDetail> selectGreenwaveDetailByGreenwaveId(Long greenwaveId);
 
     /**
      * 查询【请填写功能名称】列表

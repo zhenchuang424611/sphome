@@ -7,6 +7,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import com.ruoyi.common.core.domain.BaseEntity;
 
+import java.util.List;
+
 /**
  * 绿波线路对象 greenwave_info
  *
@@ -31,6 +33,8 @@ public class GreenwaveInfo extends BaseEntity
     @ApiModelProperty(value="绿波通行速度")
     private Long throughSpeed;
 
+    @ApiModelProperty(value="绿波详细信息")
+    private List<GreenwaveDetail> listDetail;
     public void setID(Long ID)
     {
         this.ID = ID;
@@ -59,12 +63,21 @@ public class GreenwaveInfo extends BaseEntity
         return throughSpeed;
     }
 
+    public List<GreenwaveDetail> getListDetail() {
+        return listDetail;
+    }
+
+    public void setListDetail(List<GreenwaveDetail> listDetail) {
+        this.listDetail = listDetail;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("ID", getID())
             .append("keyCrossId", getKeyCrossId())
             .append("throughSpeed", getThroughSpeed())
+            .append("listDetail", getListDetail())
             .toString();
     }
 }

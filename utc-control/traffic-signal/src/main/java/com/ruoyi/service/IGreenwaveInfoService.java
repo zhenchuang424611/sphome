@@ -1,6 +1,8 @@
 package com.ruoyi.service;
 
 import java.util.List;
+import java.util.Map;
+
 import com.ruoyi.domain.GreenwaveInfo;
 
 /**
@@ -26,6 +28,11 @@ public interface IGreenwaveInfoService
      * @return 绿波线路集合
      */
     public List<GreenwaveInfo> selectGreenwaveInfoList(GreenwaveInfo greenwaveInfo);
+
+    /**
+     * 查询绿波线路详细信息
+     */
+    public List<GreenwaveInfo> selectAllGreenWave(GreenwaveInfo greenwaveInfo);
 
     /**
      * 新增绿波线路

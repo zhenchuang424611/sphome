@@ -75,6 +75,20 @@ public class GreenwaveInfoController extends BaseController
     }
 
     /**
+     * 获取绿波所有信息
+     */
+    @ApiOperation(value="获取绿波所有信息")
+    @PreAuthorize("@ss.hasPermi('system:info:query')")
+    @GetMapping("/getAll")
+    public AjaxResult getAllGreenWaveInfo() {
+        List<GreenwaveInfo> list = greenwaveInfoService.selectAllGreenWave(new GreenwaveInfo());
+        if (list == null){
+            return error("无绿波数据，请添加绿波数据后再重新使用");
+        }
+        return success(list);
+    }
+
+    /**
      * 新增绿波线路
      */
     @ApiOperation(value="新增绿波线路")

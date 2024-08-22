@@ -26,7 +26,7 @@ public class GreenwaveDetailServiceImpl implements IGreenwaveDetailService
      * @return 【请填写功能名称】
      */
     @Override
-    public GreenwaveDetail selectGreenwaveDetailByGreenwaveId(Long greenwaveId)
+    public List<GreenwaveDetail> selectGreenwaveDetailByGreenwaveId(Long greenwaveId)
     {
         return greenwaveDetailMapper.selectGreenwaveDetailByGreenwaveId(greenwaveId);
     }

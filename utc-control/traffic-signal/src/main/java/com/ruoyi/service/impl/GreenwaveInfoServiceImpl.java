@@ -1,6 +1,9 @@
 package com.ruoyi.service.impl;
 
 import java.util.List;
+
+import com.ruoyi.domain.GreenwaveDetail;
+import com.ruoyi.mapper.GreenwaveDetailMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.GreenwaveInfoMapper;
@@ -18,6 +21,9 @@ public class GreenwaveInfoServiceImpl implements IGreenwaveInfoService
 {
     @Autowired
     private GreenwaveInfoMapper greenwaveInfoMapper;
+
+    @Autowired
+    private GreenwaveDetailMapper greenwaveDetailMapper;
 
     /**
      * 查询绿波线路
@@ -41,6 +47,24 @@ public class GreenwaveInfoServiceImpl implements IGreenwaveInfoService
     public List<GreenwaveInfo> selectGreenwaveInfoList(GreenwaveInfo greenwaveInfo)
     {
         return greenwaveInfoMapper.selectGreenwaveInfoList(greenwaveInfo);
+    }
+
+    /**
+     * 查询绿波线路详细信息
+     */
+    @Override
+    public List<GreenwaveInfo> selectAllGreenWave(GreenwaveInfo greenwaveInfo){
+        List<GreenwaveInfo> list = greenwaveInfoMapper.selectGreenwaveInfoList(greenwaveInfo);
+        if (list.isEmpty()) {
+            return null;
+        }
+        for (int i = 0; i < list.size(); i++) {
+            GreenwaveInfo info = list.get(i);
+            Long greenWaveId = info.getID();
+            List<GreenwaveDetail> listDetail = greenwaveDetailMapper.selectGreenwaveDetailByGreenwaveId(greenWaveId);
+            list.get(i).setListDetail(listDetail);
+        }
+        return list;
     }
 
     /**
