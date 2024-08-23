@@ -165,6 +165,8 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
             // 反转车道的顺序
             List<BaseLanes> listLane = baseLanesMapper.getLanesByBranchId(branch.getID());
             Collections.reverse(listLane);
+            // 由于前端是从左往右画，这里需要对灯组信息重新反转
+            Collections.reverse(branchDto.getListUtcLampgroups());
             branchDto.setListBaseLanes(listLane);
             crossDto.getListBaseBranchDto().add(branchDto);
         }
