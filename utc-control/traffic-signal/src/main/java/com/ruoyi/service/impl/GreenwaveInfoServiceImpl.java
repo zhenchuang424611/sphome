@@ -3,7 +3,9 @@ package com.ruoyi.service.impl;
 import java.util.List;
 
 import com.ruoyi.domain.GreenwaveDetail;
+import com.ruoyi.domain.UtcStage;
 import com.ruoyi.mapper.GreenwaveDetailMapper;
+import com.ruoyi.mapper.UtcStageMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.GreenwaveInfoMapper;
@@ -24,6 +26,9 @@ public class GreenwaveInfoServiceImpl implements IGreenwaveInfoService
 
     @Autowired
     private GreenwaveDetailMapper greenwaveDetailMapper;
+
+    @Autowired
+    private UtcStageMapper utcStageMapper;
 
     /**
      * 查询绿波线路
@@ -62,6 +67,10 @@ public class GreenwaveInfoServiceImpl implements IGreenwaveInfoService
             GreenwaveInfo info = list.get(i);
             Long greenWaveId = info.getID();
             List<GreenwaveDetail> listDetail = greenwaveDetailMapper.selectGreenwaveDetailByGreenwaveId(greenWaveId);
+            for (int i1 = 0; i1 < listDetail.size(); i1++) {
+                UtcStage stage = utcStageMapper.selectUtcStageByID(listDetail.get(i1).getStageId());
+                listDetail.get(i1).setChannelization(stage.getChannelization());
+            }
             list.get(i).setListDetail(listDetail);
         }
         return list;

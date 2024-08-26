@@ -1,5 +1,6 @@
 package com.ruoyi.domain;
 
+import io.swagger.annotations.Api;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
@@ -38,6 +39,30 @@ public class GreenwaveDetail extends BaseEntity
     @ApiModelProperty(value="${comment}")
     private Long corTime;
 
+    /** 绿波阶段号 */
+    @Excel(name = "绿波阶段号")
+    @ApiModelProperty(value="绿波阶段号")
+    private Long stageId;
+
+    /** 绿波方案号 */
+    @Excel(name = "绿波方案号")
+    @ApiModelProperty(value="绿波方案号")
+    private Long schemeId;
+
+    /** 绿波日计划号 */
+    @Excel(name = "绿波日计划号")
+    @ApiModelProperty(value="绿波日计划号")
+    private Long planId;
+
+    /** 绿波调度计划号 */
+    @Excel(name = "绿波调度计划号")
+    @ApiModelProperty(value="绿波调度计划号")
+    private Long scheduleId;
+
+    /** 与xx对应的渠化信息 */
+    @ApiModelProperty(value="与xx对应的渠化信息")
+    private String channelization;
+
     public void setGreenwaveId(Long greenwaveId)
     {
         this.greenwaveId = greenwaveId;
@@ -75,6 +100,46 @@ public class GreenwaveDetail extends BaseEntity
         return corTime;
     }
 
+    public Long getStageId() {
+        return stageId;
+    }
+
+    public void setStageId(Long stageId) {
+        this.stageId = stageId;
+    }
+
+    public Long getSchemeId() {
+        return schemeId;
+    }
+
+    public void setSchemeId(Long schemeId) {
+        this.schemeId = schemeId;
+    }
+
+    public Long getPlanId() {
+        return planId;
+    }
+
+    public void setPlanId(Long planId) {
+        this.planId = planId;
+    }
+
+    public Long getScheduleId() {
+        return scheduleId;
+    }
+
+    public void setScheduleId(Long scheduleId) {
+        this.scheduleId = scheduleId;
+    }
+
+    public String getChannelization() {
+        return channelization;
+    }
+
+    public void setChannelization(String channelization) {
+        this.channelization = channelization;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -82,6 +147,11 @@ public class GreenwaveDetail extends BaseEntity
             .append("crossId", getCrossId())
             .append("crossSn", getCrossSn())
             .append("corTime", getCorTime())
+            .append("stageId", getStageId())
+            .append("schemeId", getSchemeId())
+            .append("planId", getPlanId())
+            .append("scheduleId", getScheduleId())
+            .append("channelization", getChannelization())
             .toString();
     }
 }

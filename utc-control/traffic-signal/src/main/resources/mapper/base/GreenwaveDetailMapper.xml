@@ -9,10 +9,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="crossId"    column="CROSS_ID"    />
         <result property="crossSn"    column="CROSS_SN"    />
         <result property="corTime"    column="COR_TIME"    />
+        <result property="stageId"      column="STAGE_ID"   />
+        <result property="schemeId"     column="SCHEME_ID"  />
+        <result property="planId"       column="PLAN_ID"    />
+        <result property="scheduleId"   column="SCHEDULE_ID" />
     </resultMap>
 
     <sql id="selectGreenwaveDetailVo">
-        select GREENWAVE_ID, CROSS_ID, CROSS_SN, COR_TIME from greenwave_detail
+        select GREENWAVE_ID, CROSS_ID, CROSS_SN, COR_TIME,
+               STAGE_ID, SCHEME_ID, PLAN_ID, SCHEDULE_ID
+               from greenwave_detail
     </sql>
 
     <select id="selectGreenwaveDetailList" parameterType="GreenwaveDetail" resultMap="GreenwaveDetailResult">
@@ -22,6 +28,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="crossId != null "> and CROSS_ID = #{crossId}</if>
             <if test="crossSn != null "> and CROSS_SN = #{crossSn}</if>
             <if test="corTime != null "> and COR_TIME = #{corTime}</if>
+            <if test="stageId != null"> and STAGE_ID = #{stageId}</if>
+            <if test="schemeId != null"> and SCHEME_ID = #{schemeId}</if>
+            <if test="planId != null"> and PLAN_ID = #{planId}</if>
+            <if test="scheduleId != null"> and SCHEDULE_ID = #{scheduleId}</if>
         </where>
     </select>
 
@@ -38,12 +48,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="crossId != null">CROSS_ID,</if>
             <if test="crossSn != null">CROSS_SN,</if>
             <if test="corTime != null">COR_TIME,</if>
+            <if test="stageId != null">STAGE_ID,</if>
+            <if test="schemeId != null">SCHEME_ID,</if>
+            <if test="planId != null">PLAN_ID,</if>
+            <if test="scheduleId != null">SCHEDULE_ID,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="greenwaveId != null">#{greenwaveId},</if>
             <if test="crossId != null">#{crossId},</if>
             <if test="crossSn != null">#{crossSn},</if>
             <if test="corTime != null">#{corTime},</if>
+            <if test="stageId != null">#{stageId},</if>
+            <if test="schemeId != null">#{schemeId},</if>
+            <if test="planId != null">#{planId},</if>
+            <if test="scheduleId != null">#{scheduleId},</if>
          </trim>
     </insert>
 
@@ -52,6 +70,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="SET" suffixOverrides=",">
             <if test="crossSn != null">CROSS_SN = #{crossSn},</if>
             <if test="corTime != null">COR_TIME = #{corTime},</if>
+            <if test="stageId != null">STAGE_ID = #{stageId},</if>
+            <if test="schemeId != null">SCHEME_ID = #{schemeId},</if>
+            <if test="planId != null">PLAN_ID = #{planId},</if>
+            <if test="scheduleId != null">SCHEDULE_ID = #{scheduleId},</if>
         </trim>
         where GREENWAVE_ID = #{greenwaveId}
         and CROSS_ID = #{crossId}
