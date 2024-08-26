@@ -69,7 +69,11 @@ public class GreenwaveInfoServiceImpl implements IGreenwaveInfoService
             List<GreenwaveDetail> listDetail = greenwaveDetailMapper.selectGreenwaveDetailByGreenwaveId(greenWaveId);
             for (int i1 = 0; i1 < listDetail.size(); i1++) {
                 UtcStage stage = utcStageMapper.selectUtcStageByID(listDetail.get(i1).getStageId());
-                listDetail.get(i1).setChannelization(stage.getChannelization());
+                if (stage == null) {
+                    listDetail.get(i1).setChannelization(null);
+                } else {
+                    listDetail.get(i1).setChannelization(stage.getChannelization());
+                }
             }
             list.get(i).setListDetail(listDetail);
         }
