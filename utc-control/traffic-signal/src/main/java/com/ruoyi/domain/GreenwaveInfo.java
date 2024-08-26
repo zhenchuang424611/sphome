@@ -26,7 +26,7 @@ public class GreenwaveInfo extends BaseEntity
     /** 关键路口ID */
     @Excel(name = "关键路口ID")
     @ApiModelProperty(value="关键路口ID")
-    private String keyCrossId;
+    private Long keyCrossId;
 
     /** 绿波通行速度 */
     @Excel(name = "绿波通行速度")
@@ -49,15 +49,15 @@ public class GreenwaveInfo extends BaseEntity
     {
         return ID;
     }
-    public void setKeyCrossId(String keyCrossId)
-    {
+
+    public Long getKeyCrossId() {
+        return keyCrossId;
+    }
+
+    public void setKeyCrossId(Long keyCrossId) {
         this.keyCrossId = keyCrossId;
     }
 
-    public String getKeyCrossId()
-    {
-        return keyCrossId;
-    }
     public void setThroughSpeed(Long throughSpeed)
     {
         this.throughSpeed = throughSpeed;
