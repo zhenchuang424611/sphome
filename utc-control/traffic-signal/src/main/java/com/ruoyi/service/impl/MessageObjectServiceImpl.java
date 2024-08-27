@@ -391,7 +391,7 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
             Long dbMonth = utcSchedule.getPlanMonth();
             Long protocolMonth = dbMonthToProtocolMonth(dbMonth);
             dispatch.setMonth(protocolMonth);
-            // 数据库中的日数值bit31代表一号，bit1代表31号；协议中bit0代表一号，bit30代表31号
+            // 数据库中的日数值bit30代表一号，bit0代表31号；协议中bit0代表一号，bit30代表31号
             Long dbDay = utcSchedule.getPlanDay();
             Long protocolDay = dbDayToProtocolDay(dbDay);
             dispatch.setDay(protocolDay);
@@ -498,7 +498,7 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
     // 周数值转换
     private Long dbWeekToProtocolWeek(Long dbWeek) {
         if (dbWeek == null) {
-            return null;
+            return 0L;
         }
         Long result = 0L;
         // 周日
@@ -513,7 +513,7 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
     // 月数值转换
     private Long dbMonthToProtocolMonth(Long dbMonth) {
         if (dbMonth == null) {
-            return null;
+            return 0L;
         }
         Long result = 0L;
         for(int i = 0; i <= 11; i++) {
@@ -525,11 +525,11 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
     // 日期数值转换
     private Long dbDayToProtocolDay(Long dbDay) {
         if (dbDay == null) {
-            return null;
+            return 0L;
         }
         Long result = 0L;
-        for (int i = 0; i < 31; i++) {
-            result += (((dbDay >> (31 - i)) & 0x01) << i);
+        for (int i = 0; i <= 30; i++) {
+            result += (((dbDay >> (30 - i)) & 0x01) << i);
         }
         return result;
     }
