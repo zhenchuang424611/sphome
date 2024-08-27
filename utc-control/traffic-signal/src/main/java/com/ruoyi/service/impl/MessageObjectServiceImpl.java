@@ -383,9 +383,18 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
             // crossNo取值范围1-8，表示一台信号机控制的路口数量，默认为1
             dispatch.setCrossNo(1L);
             dispatch.setLevel(Long.valueOf(utcSchedule.getPriority()));
-            dispatch.setWeek(Long.valueOf(utcSchedule.getPlanWeek()));
-            dispatch.setMonth(Long.valueOf(utcSchedule.getPlanMonth()));
-            dispatch.setDay(Long.valueOf(utcSchedule.getPlanDay()));
+            // 数据库中的周数值bit7代表周一，bit1代表周日；协议的bit0代表周日，bit6代表周六
+            Long dbWeek = utcSchedule.getPlanWeek();
+            Long protocolWeek = dbWeekToProtocolWeek(dbWeek);
+            dispatch.setWeek(protocolWeek);
+            // 数据库中的月数值bit11代表一月，bit0代表十二月；协议的bit1代表一月，bit12代表十二月
+            Long dbMonth = utcSchedule.getPlanMonth();
+            Long protocolMonth = dbMonthToProtocolMonth(dbMonth);
+            dispatch.setMonth(protocolMonth);
+            // 数据库中的日数值bit31代表一号，bit1代表31号；协议中bit0代表一号，bit30代表31号
+            Long dbDay = utcSchedule.getPlanDay();
+            Long protocolDay = dbDayToProtocolDay(dbDay);
+            dispatch.setDay(protocolDay);
             UtcPlan plan = utcPlanMapper.selectUtcPlanByPlanId(utcSchedule.getPlanId());
             dispatch.setDayplanNo(plan.getPlanNo());
             dispatchList.add(dispatch);
@@ -485,5 +494,51 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
 
         return result;
     }
+
+    // 周数值转换
+    private Long dbWeekToProtocolWeek(Long dbWeek) {
+        if (dbWeek == null) {
+            return null;
+        }
+        Long result = 0L;
+        // 周日
+        result += ((dbWeek >> 1) & 0x01);
+        // 周一到周六
+        for (int i = 1; i <= 6; i++) {
+            result += (((dbWeek >> (8 - i)) & 0x01) << i);
+        }
+        return result;
+    }
+
+    // 月数值转换
+    private Long dbMonthToProtocolMonth(Long dbMonth) {
+        if (dbMonth == null) {
+            return null;
+        }
+        Long result = 0L;
+        for(int i = 0; i <= 11; i++) {
+            result += (((dbMonth >> (11 - i)) & 0x01) << (i + 1));
+        }
+        return result;
+    }
+
+    // 日期数值转换
+    private Long dbDayToProtocolDay(Long dbDay) {
+        if (dbDay == null) {
+            return null;
+        }
+        Long result = 0L;
+        for (int i = 0; i < 31; i++) {
+            result += (((dbDay >> (31 - i)) & 0x01) << i);
+        }
+        return result;
+    }
+//    /** 传来phaseSet、以及上述方法中的数据，回传所需要的数据 */
+//    @Override
+//    public Map<String, Object> createStageSchemeRelateByMessage(MessageQueryObject messageQueryObject, MessageObject phaseSet){
+//
+//
+//        return null;
+//    }
 
 }
