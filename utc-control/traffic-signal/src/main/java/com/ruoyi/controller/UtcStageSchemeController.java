@@ -84,11 +84,12 @@ public class UtcStageSchemeController extends BaseController
     @GetMapping("cross")
     public AjaxResult getByCrossId(Long crossId){
         List<UtcStageScheme> stageSchemes = utcStageSchemeService.selectUtcStageSchemesByCrossId(crossId);
-        if (stageSchemes != null){
-            return success(stageSchemes);
-        } else {
-            return warn("未找到该路口的配时方案");
-        }
+//        if (stageSchemes != null){
+//            return success(stageSchemes);
+//        } else {
+//            return warn("未找到该路口的配时方案");
+//        }
+        return success(stageSchemes);
     }
 
     /**
