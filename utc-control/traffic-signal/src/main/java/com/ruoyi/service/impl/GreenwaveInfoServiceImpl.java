@@ -1,5 +1,6 @@
 package com.ruoyi.service.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.ruoyi.domain.GreenwaveDetail;
@@ -61,7 +62,7 @@ public class GreenwaveInfoServiceImpl implements IGreenwaveInfoService
     public List<GreenwaveInfo> selectAllGreenWave(GreenwaveInfo greenwaveInfo){
         List<GreenwaveInfo> list = greenwaveInfoMapper.selectGreenwaveInfoList(greenwaveInfo);
         if (list.isEmpty()) {
-            return null;
+            return new ArrayList<>();
         }
         for (int i = 0; i < list.size(); i++) {
             GreenwaveInfo info = list.get(i);
