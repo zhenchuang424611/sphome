@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="UtcPlanScheme" id="UtcPlanSchemeResult">
         <result property="id"   column="ID" />
         <result property="crossId"    column="CROSS_ID"    />
+        <result property="schemeName" column="SCHEME_NAME"  />
         <result property="startTime"    column="START_TIME"    />
         <result property="operatingMode"    column="OPERATING_MODE"    />
         <result property="schemeId"    column="SCHEME_ID"    />
@@ -18,31 +19,33 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectUtcPlanSchemeVo">
-        select ID, CROSS_ID, START_TIME, OPERATING_MODE, SCHEME_ID, PLAN_ID,
-               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from utc_plan_scheme
+        select ups.ID, ups.CROSS_ID, ups.START_TIME, ups.OPERATING_MODE, ups.SCHEME_ID, ups.PLAN_ID,
+               ups.CREATE_BY, ups.CREATE_TIME, ups.UPDATE_BY, ups.UPDATE_TIME, us.SCHEME_NAME as SCHEME_NAME
+        from utc_plan_scheme ups
+        left join utc_scheme us on us.ID = ups.SCHEME_ID
     </sql>
 
     <select id="selectUtcPlanSchemeList" parameterType="UtcPlanScheme" resultMap="UtcPlanSchemeResult">
         <include refid="selectUtcPlanSchemeVo"/>
         <where>
-            <if test="id != null"> and ID = #{id}</if>
-            <if test="crossId != null "> and CROSS_ID = #{crossId}</if>
-            <if test="startTime != null "> and START_TIME = #{startTime}</if>
-            <if test="operatingMode != null "> and OPERATING_MODE = #{operatingMode}</if>
-            <if test="schemeId != null "> and SCHEME_ID = #{schemeId}</if>
-            <if test="planId != null "> and PLAN_ID = #{planId}</if>
+            <if test="id != null"> and ups.ID = #{id}</if>
+            <if test="crossId != null "> and ups.CROSS_ID = #{crossId}</if>
+            <if test="startTime != null "> and ups.START_TIME = #{startTime}</if>
+            <if test="operatingMode != null "> and ups.OPERATING_MODE = #{operatingMode}</if>
+            <if test="schemeId != null "> and ups.SCHEME_ID = #{schemeId}</if>
+            <if test="planId != null "> and ups.PLAN_ID = #{planId}</if>
         </where>
     </select>
 
     <select id="selectUtcPlanSchemeByCrossId" parameterType="Long" resultMap="UtcPlanSchemeResult">
         <include refid="selectUtcPlanSchemeVo"/>
-        where CROSS_ID = #{crossId}
+        where ups.CROSS_ID = #{crossId}
     </select>
 
     <select id="selectUtcPlanSchemeByCrossIdAndPlanId" parameterType="java.util.Map" resultMap="UtcPlanSchemeResult">
         <include refid="selectUtcPlanSchemeVo"  />
-        where CROSS_ID = #{crossId}
-        and PLAN_ID = #{planId}
+        where ups.CROSS_ID = #{crossId}
+        and ups.PLAN_ID = #{planId}
     </select>
 
     <select id="checkPlanExistScheme" resultType="Integer">

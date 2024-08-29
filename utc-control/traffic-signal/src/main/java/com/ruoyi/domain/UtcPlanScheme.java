@@ -31,6 +31,11 @@ public class UtcPlanScheme extends BaseEntity
     @ApiModelProperty(value="路口id")
     private Long crossId;
 
+    /** 方案名称 */
+    @Excel(name = "方案名称")
+    @ApiModelProperty(value="方案名称")
+    private String schemeName;
+
     /** 开始时间相较0点偏移分钟数 */
     @Excel(name = "开始时间相较0点偏移分钟数")
     @ApiModelProperty(value="开始时间相较0点偏移分钟数")
@@ -67,6 +72,14 @@ public class UtcPlanScheme extends BaseEntity
     public Long getCrossId()
     {
         return crossId;
+    }
+
+    public String getSchemeName() {
+        return schemeName;
+    }
+
+    public void setSchemeName(String schemeName) {
+        this.schemeName = schemeName;
     }
 
     public String getStartTime() {
@@ -109,6 +122,7 @@ public class UtcPlanScheme extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("id", getId())
             .append("crossId", getCrossId())
+            .append("schemeName", getSchemeName())
             .append("startTime", getStartTime())
             .append("operatingMode", getOperatingMode())
             .append("schemeId", getSchemeId())
