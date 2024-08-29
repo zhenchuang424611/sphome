@@ -1,8 +1,10 @@
 package com.ruoyi.domain;
 
+import com.ruoyi.common.core.domain.BaseEntity;
+
 import java.util.List;
 
-public class SpecialServerInfoDto {
+public class SpecialServerInfoDto extends BaseEntity {
     private Long serverId;
 
     private String serverName;

@@ -99,6 +99,10 @@ public class UtcSpcialServerController extends BaseController
             SpecialServerInfoDto dto = new SpecialServerInfoDto();
             dto.setServerId(utcSpcialServer1.getServerId());
             dto.setServerName(utcSpcialServer1.getServerName());
+            dto.setCreateBy(utcSpcialServer1.getCreateBy());
+            dto.setCreateTime(utcSpcialServer1.getCreateTime());
+            dto.setUpdateBy(utcSpcialServer1.getUpdateBy());
+            dto.setUpdateTime(utcSpcialServer1.getUpdateTime());
             dto.setList(infoList);
             result.add(dto);
         }
