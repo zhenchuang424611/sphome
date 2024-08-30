@@ -166,7 +166,9 @@ public class BaseCrossesServiceImpl implements IBaseCrossesService
             List<BaseLanes> listLane = baseLanesMapper.getLanesByBranchId(branch.getID());
             Collections.reverse(listLane);
             // 由于前端是从左往右画，这里需要对灯组信息重新反转
-            Collections.reverse(branchDto.getListUtcLampgroups());
+            List<UtcLampgroups> unreversedLampGroups = branchDto.getListUtcLampgroups();
+            Collections.reverse(unreversedLampGroups);
+            branchDto.setListUtcLampgroups(unreversedLampGroups);
             branchDto.setListBaseLanes(listLane);
             crossDto.getListBaseBranchDto().add(branchDto);
         }
