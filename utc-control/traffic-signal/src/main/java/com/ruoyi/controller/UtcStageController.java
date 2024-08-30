@@ -3,6 +3,7 @@ package com.ruoyi.controller;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
+import com.ruoyi.service.IItcStagePhaseService;
 import com.ruoyi.service.IUtcStageSchemeService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +42,9 @@ public class UtcStageController extends BaseController
 
     @Autowired
     private IUtcStageSchemeService utcStageSchemeService;
+
+    @Autowired
+    private IItcStagePhaseService itcStagePhaseService;
 
     /**
      * 查询阶段信息列表
@@ -131,6 +135,7 @@ public class UtcStageController extends BaseController
         if (utcStageSchemeService.checkSchemeExistStage(id)) {
             return AjaxResult.warn("该阶段已被方案使用，无法删除");
         }
+        itcStagePhaseService.deleteItcStagePhaseByStageId(id);
         return toAjax(utcStageService.deleteUtcStageByID(id));
     }
 
