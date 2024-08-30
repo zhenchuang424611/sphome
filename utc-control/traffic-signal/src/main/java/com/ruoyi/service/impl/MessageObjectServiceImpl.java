@@ -502,10 +502,10 @@ public class MessageObjectServiceImpl implements IMessageObjectService {
         }
         Long result = 0L;
         // 周日
-        result += ((dbWeek >> 1) & 0x01);
+        result += (dbWeek & 0x01);
         // 周一到周六
         for (int i = 1; i <= 6; i++) {
-            result += (((dbWeek >> (8 - i)) & 0x01) << i);
+            result += (((dbWeek >> (7 - i)) & 0x01) << i);
         }
         return result;
     }
