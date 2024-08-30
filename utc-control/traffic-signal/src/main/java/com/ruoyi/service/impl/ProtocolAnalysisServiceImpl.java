@@ -598,12 +598,12 @@ public class ProtocolAnalysisServiceImpl implements IProtocolAnalysisService {
         // 周一到周六
         for (int i = 1; i <= 6; i++) {
             Long bitValue = (protocolWeek >> i) & 0x01;
-            result |= (bitValue << (8 - i));
+            result |= (bitValue << (7 - i));
         }
         // 周日
         boolean sunday = (protocolWeek & 0x01) == 1;
         if (sunday) {
-            result |= (1 << 1);
+            result |= (1);
         }
 
         return result;
