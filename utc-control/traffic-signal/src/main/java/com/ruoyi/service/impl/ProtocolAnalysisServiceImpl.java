@@ -512,6 +512,11 @@ public class ProtocolAnalysisServiceImpl implements IProtocolAnalysisService {
                 utcSchedulPlan.setPlanWeek(protocolWeekToDbWeek(weekLong));
                 utcSchedulPlan.setPlanMonth(protocolMonthToDbMonth(monthLong));
                 utcSchedulPlan.setPlanDay(protocolDayToDbDay(dayLong));
+                if (weekLong == 0L) {
+                    utcSchedulPlan.setTimeType(0);
+                } else {
+                    utcSchedulPlan.setTimeType(1);
+                }
                 planScheduleNowList.add(utcSchedulPlan);
             }
         }
