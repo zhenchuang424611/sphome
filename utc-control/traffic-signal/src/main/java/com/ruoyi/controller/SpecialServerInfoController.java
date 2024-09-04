@@ -87,7 +87,8 @@ public class SpecialServerInfoController extends BaseController
             return warn("添加的特勤管理已经存在，不允许重复添加");
         }
         specialServerInfo.setCreateBy(getUsername());
-        return toAjax(Math.toIntExact(specialServerInfoService.insertSpecialServerInfo(specialServerInfo)));
+        specialServerInfoService.insertSpecialServerInfo(specialServerInfo);
+        return toAjax(Math.toIntExact(specialServerInfo.getServerId()));
     }
 
     /**
