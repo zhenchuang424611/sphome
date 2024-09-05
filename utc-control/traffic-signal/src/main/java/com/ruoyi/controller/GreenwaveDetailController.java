@@ -106,7 +106,7 @@ public class GreenwaveDetailController extends BaseController
     @Log(title = "绿波详细信息", businessType = BusinessType.DELETE)
     @DeleteMapping
     public AjaxResult remove(@RequestBody GreenwaveDetail greenwaveDetail){
-        return toAjax(greenwaveDetailService.deleteGreenwaveDetailByGreenwaveId(greenwaveDetail.getGreenwaveId()));
+        return toAjax(greenwaveDetailService.deleteGreenwaveDetailByGreenwaveIdAndCrossId(greenwaveDetail));
     }
 
     /**

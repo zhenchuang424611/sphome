@@ -1,7 +1,10 @@
 package com.ruoyi.mapper;
 
 import java.util.List;
+import java.util.Map;
+
 import com.ruoyi.domain.GreenwaveDetail;
+import io.lettuce.core.dynamic.annotation.Param;
 
 /**
  * 【请填写功能名称】Mapper接口
@@ -50,6 +53,11 @@ public interface GreenwaveDetailMapper
      * @return 结果
      */
     public int deleteGreenwaveDetailByGreenwaveId(Long greenwaveId);
+
+    /**
+     * 根据greenwaveId和crossId删除detail
+     */
+    public int deleteGreenwaveDetailByGreenwaveIdAndCrossId(@Param("params")Map<String, Long> params);
 
     /**
      * 批量删除【请填写功能名称】

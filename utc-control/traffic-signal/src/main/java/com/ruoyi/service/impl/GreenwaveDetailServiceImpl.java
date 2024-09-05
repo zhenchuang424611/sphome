@@ -1,6 +1,9 @@
 package com.ruoyi.service.impl;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.mapper.GreenwaveDetailMapper;
@@ -89,5 +92,18 @@ public class GreenwaveDetailServiceImpl implements IGreenwaveDetailService
     public int deleteGreenwaveDetailByGreenwaveId(Long greenwaveId)
     {
         return greenwaveDetailMapper.deleteGreenwaveDetailByGreenwaveId(greenwaveId);
+    }
+
+    /**
+     * 根据greenwaveId和crossId删除detail
+     */
+    @Override
+    public int deleteGreenwaveDetailByGreenwaveIdAndCrossId(GreenwaveDetail greenwaveDetail) {
+        Long greenwaveId = greenwaveDetail.getGreenwaveId();
+        Long crossId = greenwaveDetail.getCrossId();
+        Map<String, Long> params = new HashMap<>();
+        params.put("greenwaveId", greenwaveId);
+        params.put("crossId", crossId);
+        return greenwaveDetailMapper.deleteGreenwaveDetailByGreenwaveIdAndCrossId(params);
     }
 }

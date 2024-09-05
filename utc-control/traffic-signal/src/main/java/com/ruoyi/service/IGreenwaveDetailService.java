@@ -58,4 +58,9 @@ public interface IGreenwaveDetailService
      * @return 结果
      */
     public int deleteGreenwaveDetailByGreenwaveId(Long greenwaveId);
+
+    /**
+     * 根据greenwaveId和crossId删除detail
+     */
+    public int deleteGreenwaveDetailByGreenwaveIdAndCrossId(GreenwaveDetail greenwaveDetail);
 }
