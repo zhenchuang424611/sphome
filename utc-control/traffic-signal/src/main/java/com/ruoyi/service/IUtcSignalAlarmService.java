@@ -6,7 +6,7 @@ import com.ruoyi.domain.UtcSignalAlarm;
 /**
  * 信号机报警记录Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-07-19
  */
 public interface IUtcSignalAlarmService

@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 车道灯组对象 utc_lane_lampgroup
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @ApiModel(value="车道灯组")

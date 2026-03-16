@@ -9,7 +9,7 @@ import io.lettuce.core.dynamic.annotation.Param;
 /**
  * 【请填写功能名称】Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-08-21
  */
 public interface GreenwaveDetailMapper

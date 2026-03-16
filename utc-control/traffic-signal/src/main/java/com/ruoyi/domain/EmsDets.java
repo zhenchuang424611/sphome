@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 检测器对象 ems_dets
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @ApiModel(value="检测器")

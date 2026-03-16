@@ -6,7 +6,7 @@ import com.ruoyi.domain.SpecialServerInfo;
 /**
  * 特勤管理详细信息Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-07-23
  */
 public interface ISpecialServerInfoService

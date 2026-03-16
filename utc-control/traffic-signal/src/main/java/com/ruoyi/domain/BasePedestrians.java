@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 人行道对象 base_pedestrians
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @ApiModel(value="人行道")

@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 路网信息对象 base_cross_branch
  *
- * @author ruoyi
+ *
  * @date 2024-07-02
  */
 @ApiModel(value="路网信息")

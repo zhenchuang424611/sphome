@@ -6,7 +6,7 @@ import com.ruoyi.domain.BaseCrossBranch;
 /**
  * 路网信息Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-07-02
  */
 public interface IBaseCrossBranchService

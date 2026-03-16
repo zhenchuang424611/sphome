@@ -7,7 +7,7 @@ import com.ruoyi.domain.SpecialServerInfoDto;
 /**
  * 特勤管理详细信息Mapper接口
  *
- * @author ruoyi
+ * 
  * @date 2024-07-23
  */
 public interface SpecialServerInfoMapper

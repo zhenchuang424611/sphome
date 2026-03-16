@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 绿波线路Controller
  *
- * @author ruoyi
+ *
  * @date 2024-08-21
  */
 @Api("绿波线路")

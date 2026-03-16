@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 灯组类型Controller
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @Api(tags = "灯组类型接口")

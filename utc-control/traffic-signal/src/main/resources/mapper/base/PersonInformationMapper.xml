@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.PersonInformationMapper">
+    
+    <resultMap type="PersonInformation" id="PersonInformationResult">
+        <result property="name"    column="name"    />
+        <result property="mathScore"    column="math_score"    />
+        <result property="chineseScore"    column="chinese_score"    />
+        <result property="englishScore"    column="english_score"    />
+        <result property="physics"    column="physics"    />
+        <result property="chemistryScore"    column="chemistry_score"    />
+        <result property="historyScore"    column="history_score"    />
+        <result property="politicsScore"    column="politics_score"    />
+        <result property="totalScore"    column="total_score"    />
+        <result property="examId"    column="exam_id"    />
+        <result property="examName"     column="exam_name" />
+    </resultMap>
+
+    <sql id="selectPersonInformationVo">
+        select pi.name, pi.math_score, pi.chinese_score, pi.english_score,
+               pi.physics, pi.chemistry_score, pi.history_score, pi.politics_score,
+               pi.total_score, pi.exam_id,
+               he.exam_name
+        from person_information pi
+        left join
+            history_exam he on he.id = pi.exam_id
+    </sql>
+
+    <select id="selectPersonInformationList" parameterType="PersonInformation" resultMap="PersonInformationResult">
+        <include refid="selectPersonInformationVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and pi.name like concat('%', #{name}, '%')</if>
+            <if test="mathScore != null "> and pi.math_score = #{mathScore}</if>
+            <if test="chineseScore != null "> and pi.chinese_score = #{chineseScore}</if>
+            <if test="englishScore != null "> and pi.english_score = #{englishScore}</if>
+            <if test="physics != null "> and pi.physics = #{physics}</if>
+            <if test="chemistryScore != null "> and pi.chemistry_score = #{chemistryScore}</if>
+            <if test="historyScore != null "> and pi.history_score = #{historyScore}</if>
+            <if test="politicsScore != null "> and pi.politics_score = #{politicsScore}</if>
+            <if test="totalScore != null "> and pi.total_score = #{totalScore}</if>
+            <if test="examId != null "> and pi.exam_id = #{examId}</if>
+        </where>
+    </select>
+    
+    <select id="selectPersonInformationByName" parameterType="String" resultMap="PersonInformationResult">
+        <include refid="selectPersonInformationVo"/>
+        where pi.name = #{name}
+    </select>
+
+    <select id="selectPersonInformationByExamId" parameterType="Long" resultMap="PersonInformationResult">
+        <include refid="selectPersonInformationVo" />
+        where pi.exam_id = #{examId}
+    </select>
+
+    <insert id="insertPersonInformation" parameterType="PersonInformation">
+        insert into person_information
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="mathScore != null">math_score,</if>
+            <if test="chineseScore != null">chinese_score,</if>
+            <if test="englishScore != null">english_score,</if>
+            <if test="physics != null">physics,</if>
+            <if test="chemistryScore != null">chemistry_score,</if>
+            <if test="historyScore != null">history_score,</if>
+            <if test="politicsScore != null">politics_score,</if>
+            <if test="totalScore != null">total_score,</if>
+            <if test="examId != null">exam_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="mathScore != null">#{mathScore},</if>
+            <if test="chineseScore != null">#{chineseScore},</if>
+            <if test="englishScore != null">#{englishScore},</if>
+            <if test="physics != null">#{physics},</if>
+            <if test="chemistryScore != null">#{chemistryScore},</if>
+            <if test="historyScore != null">#{historyScore},</if>
+            <if test="politicsScore != null">#{politicsScore},</if>
+            <if test="totalScore != null">#{totalScore},</if>
+            <if test="examId != null">#{examId},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePersonInformation" parameterType="PersonInformation">
+        update person_information
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mathScore != null">math_score = #{mathScore},</if>
+            <if test="chineseScore != null">chinese_score = #{chineseScore},</if>
+            <if test="englishScore != null">english_score = #{englishScore},</if>
+            <if test="physics != null">physics = #{physics},</if>
+            <if test="chemistryScore != null">chemistry_score = #{chemistryScore},</if>
+            <if test="historyScore != null">history_score = #{historyScore},</if>
+            <if test="politicsScore != null">politics_score = #{politicsScore},</if>
+            <if test="totalScore != null">total_score = #{totalScore},</if>
+            <if test="examId != null">exam_id = #{examId},</if>
+        </trim>
+        where name = #{name}
+    </update>
+
+    <delete id="deletePersonInformationByName" parameterType="String">
+        delete from person_information where name = #{name}
+    </delete>
+
+    <delete id="deletePersonInformationByNames" parameterType="String">
+        delete from person_information where name in 
+        <foreach item="name" collection="array" open="(" separator="," close=")">
+            #{name}
+        </foreach>
+    </delete>
+</mapper>

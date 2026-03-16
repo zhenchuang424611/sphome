@@ -12,7 +12,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 信号机报警记录对象 utc_signal_alarm
  *
- * @author ruoyi
+ *
  * @date 2024-07-19
  */
 @ApiModel(value="信号机报警记录")

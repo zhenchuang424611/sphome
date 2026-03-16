@@ -24,7 +24,7 @@ import com.ruoyi.system.service.ISysAreaService;
 /**
  * 区域管理 服务实现
  *
- * @author ruoyi
+ *
  */
 @Service
 public class SysAreaServiceImpl implements ISysAreaService

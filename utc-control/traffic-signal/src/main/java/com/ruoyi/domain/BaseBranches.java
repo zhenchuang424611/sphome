@@ -11,7 +11,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 分支信息对象 base_branches
  *
- * @author ruoyi
+ * 
  * @date 2024-06-24
  */
 @ApiModel(value="分支信息")

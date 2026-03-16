@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 信号机类型对象 ems_ts_controler_types
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @ApiModel(value="信号机类型")

@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * 路口信息Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-14
  */
 public interface BaseCrossesMapper

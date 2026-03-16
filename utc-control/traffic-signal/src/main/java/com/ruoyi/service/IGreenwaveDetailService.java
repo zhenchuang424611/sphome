@@ -6,7 +6,7 @@ import com.ruoyi.domain.GreenwaveDetail;
 /**
  * 【请填写功能名称】Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-08-21
  */
 public interface IGreenwaveDetailService

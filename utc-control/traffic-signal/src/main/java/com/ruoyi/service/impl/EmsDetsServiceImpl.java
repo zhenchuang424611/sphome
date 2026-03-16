@@ -11,7 +11,7 @@ import com.ruoyi.service.IEmsDetsService;
 /**
  * 检测器Service业务层处理
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @Service

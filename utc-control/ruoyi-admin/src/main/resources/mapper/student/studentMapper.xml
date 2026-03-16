@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.student.mapper.studentMapper">
+    
+    <resultMap type="student" id="studentResult">
+        <result property="id"    column="id"    />
+        <result property="sid"    column="sid"    />
+        <result property="age"    column="age"    />
+        <result property="address"    column="address"    />
+        <result property="count"    column="count"    />
+    </resultMap>
+
+    <sql id="selectstudentVo">
+        select id, sid, age, address, count from `2022305487`
+    </sql>
+
+    <select id="selectstudentList" parameterType="student" resultMap="studentResult">
+        <include refid="selectstudentVo"/>
+        <where>  
+            <if test="sid != null  and sid != ''"> and sid = #{sid}</if>
+            <if test="age != null "> and age = #{age}</if>
+            <if test="address != null  and address != ''"> and address = #{address}</if>
+            <if test="count != null "> and count = #{count}</if>
+        </where>
+    </select>
+    
+    <select id="selectstudentById" parameterType="Long" resultMap="studentResult">
+        <include refid="selectstudentVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertstudent" parameterType="student" useGeneratedKeys="true" keyProperty="id">
+        insert into `2022305487`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="sid != null">sid,</if>
+            <if test="age != null">age,</if>
+            <if test="address != null">address,</if>
+            <if test="count != null">count,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="sid != null">#{sid},</if>
+            <if test="age != null">#{age},</if>
+            <if test="address != null">#{address},</if>
+            <if test="count != null">#{count},</if>
+         </trim>
+    </insert>
+
+    <update id="updatestudent" parameterType="student">
+        update `2022305487`
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="sid != null">sid = #{sid},</if>
+            <if test="age != null">age = #{age},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="count != null">count = #{count},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletestudentById" parameterType="Long">
+        delete from `2022305487` where id = #{id}
+    </delete>
+
+    <delete id="deletestudentByIds" parameterType="String">
+        delete from `2022305487` where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

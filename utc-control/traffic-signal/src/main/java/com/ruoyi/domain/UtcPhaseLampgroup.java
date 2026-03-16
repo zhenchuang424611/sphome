@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 相位灯组关系对象 utc_phase_lampgroup
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @ApiModel(value="相位灯组关系")

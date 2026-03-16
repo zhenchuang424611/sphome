@@ -6,7 +6,7 @@ import com.ruoyi.domain.EmsDets;
 /**
  * 检测器Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 public interface IEmsDetsService

@@ -9,7 +9,7 @@ import io.lettuce.core.dynamic.annotation.Param;
 /**
  * 日计划与方案关系Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-28
  */
 public interface UtcPlanSchemeMapper

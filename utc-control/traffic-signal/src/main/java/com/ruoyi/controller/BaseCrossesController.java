@@ -32,7 +32,7 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 路口信息Controller
  *
- * @author ruoyi
+ *
  * @date 2024-05-14
  */
 @Api(tags ="路口信息")

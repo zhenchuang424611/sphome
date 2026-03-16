@@ -13,7 +13,7 @@ import java.util.Date;
 /**
  * 日计划与方案关系对象 utc_plan_scheme
  *
- * @author ruoyi
+ *
  * @date 2024-05-28
  */
 @ApiModel(value="日计划与方案关系")

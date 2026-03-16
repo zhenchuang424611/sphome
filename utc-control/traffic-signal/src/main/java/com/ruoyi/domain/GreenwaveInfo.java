@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * 绿波线路对象 greenwave_info
  *
- * @author ruoyi
+ *
  * @date 2024-08-21
  */
 @ApiModel(value="绿波线路")

@@ -28,7 +28,7 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 日计划Controller
  *
- * @author ruoyi
+ *
  * @date 2024-05-28
  */
 @Api(tags = "日计划")

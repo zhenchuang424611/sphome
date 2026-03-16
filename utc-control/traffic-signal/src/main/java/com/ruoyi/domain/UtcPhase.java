@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * 相位对象 utc_phase
  *
- * @author ruoyi
+ *
  * @date 2024-05-15
  */
 @ApiModel(value="相位类")

@@ -9,7 +9,7 @@ import io.lettuce.core.dynamic.annotation.Param;
 /**
  * 分支信息Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-06-24
  */
 public interface BaseBranchesMapper

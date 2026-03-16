@@ -13,7 +13,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 部门表 sys_area
  *
- * @author ruoyi
+ * 
  */
 public class SysArea extends BaseEntity
 {

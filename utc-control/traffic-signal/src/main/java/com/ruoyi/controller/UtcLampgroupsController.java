@@ -30,7 +30,7 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 信号灯组Controller
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @Api(tags = "信号灯组参数接口")

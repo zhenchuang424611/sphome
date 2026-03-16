@@ -6,7 +6,7 @@ import com.ruoyi.domain.EmsTsControlerTypes;
 /**
  * 信号机类型编码Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 public interface EmsTsControlerTypesMapper

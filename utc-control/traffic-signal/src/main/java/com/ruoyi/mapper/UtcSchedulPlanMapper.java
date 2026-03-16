@@ -6,7 +6,7 @@ import com.ruoyi.domain.UtcSchedulPlan;
 /**
  * 调度计划Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 public interface UtcSchedulPlanMapper

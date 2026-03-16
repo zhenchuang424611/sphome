@@ -6,7 +6,7 @@ import com.ruoyi.domain.EmsInfo;
 /**
  * 信号机制造商Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 public interface EmsInfoMapper

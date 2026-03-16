@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 分支信息Controller
  *
- * @author ruoyi
+ *
  * @date 2024-06-24
  */
 @Api(tags = "分支信息")

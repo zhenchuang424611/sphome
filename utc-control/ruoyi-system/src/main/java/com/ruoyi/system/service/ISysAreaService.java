@@ -7,7 +7,7 @@ import com.ruoyi.common.core.domain.entity.SysArea;
 /**
  * 部门管理 服务层
  *
- * @author ruoyi
+ *
  */
 public interface ISysAreaService
 {

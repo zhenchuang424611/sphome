@@ -9,7 +9,7 @@ import io.lettuce.core.dynamic.annotation.Param;
 /**
  * 相位灯组关系Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 public interface UtcPhaseLampgroupMapper

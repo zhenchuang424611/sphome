@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 信号机报警记录Controller
  *
- * @author ruoyi
+ *
  * @date 2024-07-19
  */
 @Api("信号机报警记录")

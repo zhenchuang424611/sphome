@@ -6,7 +6,7 @@ import com.ruoyi.domain.UtcScheme;
 /**
  * 配时方案Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 public interface UtcSchemeMapper

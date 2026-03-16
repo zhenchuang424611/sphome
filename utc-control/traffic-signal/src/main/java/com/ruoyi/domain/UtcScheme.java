@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 配时方案对象 utc_plan
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @ApiModel(value="配时方案")

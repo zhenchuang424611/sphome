@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BizEmilMapper">
+    
+    <resultMap type="BizEmil" id="BizEmilResult">
+        <result property="bookId"    column="book_id"    />
+        <result property="bookName"    column="book_name"    />
+        <result property="bookPhone"    column="book_phone"    />
+        <result property="bookBirthday"    column="book_birthday"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectBizEmilVo">
+        select book_id, book_name, book_phone, book_birthday, create_time from biz_emil
+    </sql>
+
+    <select id="selectBizEmilList" parameterType="BizEmil" resultMap="BizEmilResult">
+        <include refid="selectBizEmilVo"/>
+        <where>  
+            <if test="bookName != null  and bookName != ''"> and book_name like concat('%', #{bookName}, '%')</if>
+            <if test="bookPhone != null  and bookPhone != ''"> and book_phone = #{bookPhone}</if>
+            <if test="bookBirthday != null "> and book_birthday = #{bookBirthday}</if>
+        </where>
+    </select>
+    
+    <select id="selectBizEmilByBookId" parameterType="Long" resultMap="BizEmilResult">
+        <include refid="selectBizEmilVo"/>
+        where book_id = #{bookId}
+    </select>
+        
+    <insert id="insertBizEmil" parameterType="BizEmil" useGeneratedKeys="true" keyProperty="bookId">
+        insert into biz_emil
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="bookName != null and bookName != ''">book_name,</if>
+            <if test="bookPhone != null and bookPhone != ''">book_phone,</if>
+            <if test="bookBirthday != null">book_birthday,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="bookName != null and bookName != ''">#{bookName},</if>
+            <if test="bookPhone != null and bookPhone != ''">#{bookPhone},</if>
+            <if test="bookBirthday != null">#{bookBirthday},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBizEmil" parameterType="BizEmil">
+        update biz_emil
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="bookName != null and bookName != ''">book_name = #{bookName},</if>
+            <if test="bookPhone != null and bookPhone != ''">book_phone = #{bookPhone},</if>
+            <if test="bookBirthday != null">book_birthday = #{bookBirthday},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where book_id = #{bookId}
+    </update>
+
+    <delete id="deleteBizEmilByBookId" parameterType="Long">
+        delete from biz_emil where book_id = #{bookId}
+    </delete>
+
+    <delete id="deleteBizEmilByBookIds" parameterType="String">
+        delete from biz_emil where book_id in 
+        <foreach item="bookId" collection="array" open="(" separator="," close=")">
+            #{bookId}
+        </foreach>
+    </delete>
+</mapper>

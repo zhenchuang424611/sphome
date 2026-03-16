@@ -11,7 +11,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 【请填写功能名称】对象 greenwave_detail
  *
- * @author ruoyi
+ *
  * @date 2024-08-21
  */
 @ApiModel(value="【请填写功能名称】")

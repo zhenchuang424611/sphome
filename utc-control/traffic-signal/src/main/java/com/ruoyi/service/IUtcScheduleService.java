@@ -6,7 +6,7 @@ import com.ruoyi.domain.UtcSchedule;
 /**
  * 调度计划Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-06-04
  */
 public interface IUtcScheduleService

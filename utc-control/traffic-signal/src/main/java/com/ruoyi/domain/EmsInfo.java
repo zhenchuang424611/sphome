@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 信号机制造商对象 ems_info
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @ApiModel(value="信号机制造商")

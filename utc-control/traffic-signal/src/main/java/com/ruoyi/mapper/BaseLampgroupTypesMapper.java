@@ -6,7 +6,7 @@ import com.ruoyi.domain.BaseLampgroupTypes;
 /**
  * 灯组类型Mapper接口
  *
- * @author ruoyi
+ * 
  * @date 2024-05-20
  */
 public interface BaseLampgroupTypesMapper

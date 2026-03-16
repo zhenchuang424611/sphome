@@ -6,7 +6,7 @@ import com.ruoyi.domain.UtcPlan;
 /**
  * 日计划Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-28
  */
 public interface UtcPlanMapper

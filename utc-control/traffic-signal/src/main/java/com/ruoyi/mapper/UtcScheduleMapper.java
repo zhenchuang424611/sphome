@@ -6,7 +6,7 @@ import com.ruoyi.domain.UtcSchedule;
 /**
  * 【请填写功能名称】Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-06-04
  */
 public interface UtcScheduleMapper

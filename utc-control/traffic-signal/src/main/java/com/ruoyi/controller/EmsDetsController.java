@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 检测器Controller
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @Api(tags = "检测器接口")

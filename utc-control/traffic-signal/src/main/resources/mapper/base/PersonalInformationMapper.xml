@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.PersonalInformationMapper">
+    <resultMap id="PersonalInformationResult" type="com.ruoyi.domain.PersonalInformation">
+        <!-- 左边的property是实体类PersonalInformation.java对应的属性
+             右边的column对应数据库里面的列名-->
+        <result property="id" column="id"   />
+        <result property="name" column="name" />
+        <result property="math_score" column="math_score" />
+        <result property="chinese_score" column="chinese_score" />
+        <result property="english_score" column="english_score" />
+        <result property="biology_score" column="biology_score" />
+        <result property="physics_score" column="physics" />
+        <result property="chemistry_score" column="chemistry_score" />
+        <result property="history_score" column="history_score" />
+        <result property="geography_score" column="geography_score" />
+        <result property="politics_score" column="politics_score" />
+    </resultMap>
+
+    <sql id="selectPersonalInformationVo">
+        <!-- 实际一般把select对应的列都写了 -->
+        select *
+        from person_information
+    </sql>
+
+    <!-- 这里的id对应Mapper.java的方法名，上面的就是随便命名 -->
+    <select id="selectPersonalInformationByID" parameterType="Long" resultMap="PersonalInformationResult">
+        <include refid="selectPersonalInformationVo"/>
+        where id = #{id}
+    </select>
+
+</mapper>

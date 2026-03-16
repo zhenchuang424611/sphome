@@ -6,7 +6,7 @@ import com.ruoyi.domain.BaseBranches;
 /**
  * 分支信息Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-06-24
  */
 public interface IBaseBranchesService

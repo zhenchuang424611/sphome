@@ -6,7 +6,7 @@ import com.ruoyi.domain.BaseLanes;
 /**
  * 车道Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 public interface BaseLanesMapper

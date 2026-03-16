@@ -6,7 +6,7 @@ import com.ruoyi.domain.UtcPhase;
 /**
  * 相位Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-15
  */
 public interface IUtcPhaseService

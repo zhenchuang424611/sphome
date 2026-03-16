@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 人行道信号灯Controller
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @Api(tags = "人行道信号灯接口")

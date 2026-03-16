@@ -19,10 +19,10 @@ import io.swagger.annotations.ApiOperation;
 /**
  * 阶段相位Controller
  *
- * @author ruoyi
+ *
  * @date 2024-05-15
  */
-@Api(tags = "相位阶段接口")
+@Api("【请填写功能名称】")
 @RestController
 @RequestMapping("/system/stagePhase")
 public class ItcStagePhaseController extends BaseController

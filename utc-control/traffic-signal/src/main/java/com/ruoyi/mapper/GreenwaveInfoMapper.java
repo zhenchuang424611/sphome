@@ -6,7 +6,7 @@ import com.ruoyi.domain.GreenwaveInfo;
 /**
  * 绿波线路Mapper接口
  *
- * @author ruoyi
+ *
  * @date 2024-08-21
  */
 public interface GreenwaveInfoMapper

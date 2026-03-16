@@ -10,7 +10,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 特勤管理详细信息对象 special_server_info
  *
- * @author ruoyi
+ *
  * @date 2024-07-23
  */
 @ApiModel(value="特勤管理详细信息")

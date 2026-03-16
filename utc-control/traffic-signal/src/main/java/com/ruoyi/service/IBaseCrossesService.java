@@ -12,11 +12,13 @@ import java.util.Map;
 /**
  * 路口信息Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-14
  */
 public interface IBaseCrossesService
 {
+
+
     /**
      * 查询路口信息
      *

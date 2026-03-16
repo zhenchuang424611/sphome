@@ -6,7 +6,7 @@ import com.ruoyi.domain.UtcLampgroups;
 /**
  * 相位灯组Service接口
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 public interface IUtcLampgroupsService

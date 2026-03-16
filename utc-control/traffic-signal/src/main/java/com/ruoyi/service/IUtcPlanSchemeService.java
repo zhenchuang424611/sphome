@@ -6,7 +6,7 @@ import com.ruoyi.domain.UtcPlanScheme;
 /**
  * 日计划与方案关系Service接口
  *
- * @author ruoyi
+ * 
  * @date 2024-05-28
  */
 public interface IUtcPlanSchemeService

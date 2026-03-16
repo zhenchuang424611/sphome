@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.mapper.HistoryExamMapper">
+    
+    <resultMap type="HistoryExam" id="HistoryExamResult">
+        <result property="id"    column="id"    />
+        <result property="examName"    column="exam_name"    />
+    </resultMap>
+
+    <sql id="selectHistoryExamVo">
+        select id, exam_name from history_exam
+    </sql>
+
+    <select id="selectHistoryExamList" parameterType="HistoryExam" resultMap="HistoryExamResult">
+        <include refid="selectHistoryExamVo"/>
+        <where>  
+            <if test="examName != null  and examName != ''"> and exam_name like concat('%', #{examName}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectHistoryExamById" parameterType="Integer" resultMap="HistoryExamResult">
+        <include refid="selectHistoryExamVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertHistoryExam" parameterType="HistoryExam" useGeneratedKeys="true" keyProperty="id">
+        insert into history_exam
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="examName != null">exam_name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="examName != null">#{examName},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHistoryExam" parameterType="HistoryExam">
+        update history_exam
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="examName != null">exam_name = #{examName},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteHistoryExamById" parameterType="Integer">
+        delete from history_exam where id = #{id}
+    </delete>
+
+    <delete id="deleteHistoryExamByIds" parameterType="String">
+        delete from history_exam where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

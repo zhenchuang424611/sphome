@@ -11,7 +11,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 灯组对象 utc_lampgroups
  *
- * @author ruoyi
+ *
  * @date 2024-05-20
  */
 @ApiModel(value="灯组")

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.tree.mapper.TreeMapper">
+    
+    <resultMap type="Tree" id="TreeResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+    </resultMap>
+
+    <sql id="selectTreeVo">
+        select id, name from tree
+    </sql>
+
+    <select id="selectTreeList" parameterType="Tree" resultMap="TreeResult">
+        <include refid="selectTreeVo"/>
+        <where>  
+            <if test="name != null "> and name like concat('%', #{name}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectTreeById" parameterType="Long" resultMap="TreeResult">
+        <include refid="selectTreeVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTree" parameterType="Tree">
+        insert into tree
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTree" parameterType="Tree">
+        update tree
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTreeById" parameterType="Long">
+        delete from tree where id = #{id}
+    </delete>
+
+    <delete id="deleteTreeByIds" parameterType="String">
+        delete from tree where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

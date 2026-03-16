@@ -13,7 +13,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 /**
  * 路口信息对象 base_crosses
  *
- * @author ruoyi
+ * 
  * @date 2024-05-14
  */
 @ApiModel(value="路口信息")

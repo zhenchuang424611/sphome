@@ -25,7 +25,7 @@ import com.ruoyi.system.service.ISysAreaService;
 /**
  * 区域信息
  *
- * @author ruoyi
+ *
  */
 @RestController
 @RequestMapping("/system/area")

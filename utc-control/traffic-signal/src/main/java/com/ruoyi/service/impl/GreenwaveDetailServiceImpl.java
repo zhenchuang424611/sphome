@@ -13,7 +13,7 @@ import com.ruoyi.service.IGreenwaveDetailService;
 /**
  * 【请填写功能名称】Service业务层处理
  *
- * @author ruoyi
+ *
  * @date 2024-08-21
  */
 @Service

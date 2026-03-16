@@ -9,7 +9,7 @@ import io.lettuce.core.dynamic.annotation.Param;
 /**
  * 车道灯组Mapper接口
  *
- * @author ruoyi
+ * 
  * @date 2024-05-20
  */
 public interface UtcLaneLampgroupMapper
